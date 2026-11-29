@@ -10433,6 +10433,142 @@
         "rumor": "My cousin swears one of those piglets at the fair stood up on two legs and asked for its mum."
       },
       "fiction": true
+    },
+    {
+      "id": "party-lays-off-hirelings-leaves-chest-behind",
+      "title": "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+      "category": "Labor",
+      "author": "Brakka Stonesweat",
+      "date": "2026-11-29",
+      "excerpt": "An adventuring party laid off its hirelings for winter to save 4 silver a day. On the next delve nobody could carry the loot. The chest stayed behind.",
+      "social": "Winter layoff season is here. The Pinchpurse Company cut its torchbearer and its porter to save 4 silver a day. Two days later they left a 2,000 gold chest on Level Three because nobody had a free hand. Who in your party carries the torch?",
+      "content": "<p>Winter layoff season for hirelings started Thursday.</p>\n\n<p>The Pinchpurse Company, a four-member adventuring party licensed by Brindlemoor Adventurers' Guild, Chapter 9, laid off its torchbearer and its porter for the winter to save 4 silver a day. On Saturday the party went into the Undermaw without them, found a chest holding 2,000 gold on Level Three, and came home without it. Nobody had a hand free.</p>\n\n<p>Their notice called it \"a seasonal pause in non-combat staffing.\" That means they fired them. Two hirelings, at 2 silver a day each, three weeks before Midwinter.</p>\n\n<p>\"They said it was a slow season,\" said Wick Dunmore, a torchbearer for six years. \"The dungeon doesn't have seasons. It's dark in there in summer too. I checked.\"</p>\n\n<p>\"I carried their packs for two years,\" said Gertha Stoop, a porter. \"The fighter thanked me once. He thought I was the mule.\"</p>\n\n<p>Here is how the delve went, according to the party's own trip report, which Chapter 9 filed and I read on my lunch break, as is my right.</p>\n\n<p>The fighter held the torch in his shield hand. A goblin came around the first corner. He raised his shield out of habit and set his own eyebrows on fire. The torch went into a puddle. The wizard cast a light spell on the fighter's helmet, which helped, until every goblin on Level Three started aiming at the only glowing thing in the room.</p>\n\n<p>The rogue carried the packs. All four of them. Rope, rations, two bedrolls, a ten-foot pole, and the cleric's collection of holy symbols \"for different moods.\" Her encumbrance was so bad she moved at the speed of a tired snail. A giant rat passed her twice. It wasn't even in a hurry.</p>\n\n<p>Then they found the chest. Two thousand gold weighs about forty pounds. Nobody could lift it and still swing a sword, and the goblins were still coming. The party voted three to one to leave it. The cleric voted to leave the fighter instead.</p>\n\n<p>\"The chest has been logged as unattended salvage,\" said Deputy Registrar Pell Oddingwick of Chapter 9. Anyone can claim unattended salvage. Remember that.</p>\n\n<p>On Sunday morning a different party hired Dunmore and Stoop at 3 silver a day each, went down to Level Three, and carried the chest out by lunch. Dunmore held the torch and Stoop held the chest, so the party had both hands for swords. Funny how that works.</p>\n\n<p>Torchbearers have had a rough month. One was <a href=\"/a/loot-split-torchbearer-paid-exposure-grievance\">paid in exposure</a> earlier in November. At least this pair got a raise out of being fired.</p>\n\n<p>The Pinchpurse Company says it saved 4 silver a day. By my count it is down 2,000 gold and most of the fighter's eyebrows. They want to rehire Dunmore and Stoop in the spring. Dunmore says his rate has gone up. Stoop says she wants the fighter to carry her bag for a day first.</p>\n\n<p>Hirelings, get the contract for the whole year, in writing. The goblin on the first corner of Level Three works winters. So can you.</p>\n\n<p><em>Solidarity. And stretch your back. — Brakka</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Chest on Level Three",
+          "text": "A tight-fisted party left a chest of 2,000 gold behind in a goblin-held dungeon level and has posted it as salvage-in-waiting. Two laid-off hirelings know the exact corridor and will guide the party for a fair daily wage, but the original party wants the chest back first and will pay to make sure nobody else reaches it."
+        },
+        "npc": {
+          "name": "Mira Coldwater",
+          "role": "Out-of-work dungeon porter",
+          "want": "She wants a year-round contract in writing, not another seasonal promise.",
+          "secret": "She hid the chest's key in her own boot before the party dismissed her, so nobody opens it without her.",
+          "race": "dwarf",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Hireling Hall",
+          "text": "A drafty guild room where torchbearers and porters wait on benches to be picked for delves. In winter the benches are full and the wages chalked on the board drop by the hour.",
+          "tavern": false
+        },
+        "rumor": "I heard the goblins on Level Three have started using that abandoned chest as a throne, and they're charging a toll to look at it."
+      },
+      "fiction": true
+    },
+    {
+      "id": "failed-stealth-check-hibernating-hydra-bugbears",
+      "title": "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+      "category": "Dungeon Report",
+      "author": "Hollis Delvewright",
+      "date": "2026-11-29",
+      "excerpt": "The party tiptoed past four levels of snoring monsters. Then the rogue failed one Stealth check and woke a hibernating hydra and forty bugbears.",
+      "social": "Four levels of sleeping monsters, passed in wool socks. Then the party's rogue stepped on a ten foot pole on Level 5 and woke a hydra and forty bugbears. The hydra woke up one head at a time. Be honest: who in your party steps on the pole?",
+      "content": "<p>THE UNDERMAW, LEVEL 5, 190 FEET DOWN — The Muffled Boot Company went in Friday morning for one quiet last delve before winter, and for four levels it was quiet. Then the party's rogue failed a single Stealth check on Level 5 and woke everything on it, including a hibernating hydra and forty bugbears who had asked not to be disturbed until the thaw.</p>\n\n<p>Friday was the first day of Hibernation Week, when Chapter 9 sells half-price 'quiet season' passes on the grounds that most of the Undermaw is asleep. Most of it was. The party wrapped their boots in wool and the fighter's plate in two quilts, then crept past a troll snoring in a bathtub on Level 1 and a basilisk on Level 3 with its eyes shut, which is the only way anyone wants to meet a basilisk. On Level 4 a gelatinous cube had settled into a doorway for the season like a jelly in a mold. They went around it.</p>\n\n<p>Level 5 is where the bugbears winter. Chapter 9 calls it the dormitory, and it is bunks from wall to wall, with a hydra curled up in the middle like a dog by the fire. The party was two-thirds of the way across when the rogue, a halfling named Tamsin Brackle, set her foot on a ten-foot pole lying across the floor. It was mine. I had put it down for one moment to adjust my lantern shutter. I rolled poorly on where I put it.</p>\n\n<p>The pole flipped up and cracked against a bunk, which tipped into a bugbear, who fell on the hydra. It woke one head at a time. Wenna Tarrowby, the party's torchbearer, was first up the stairs and would like that noted. She says each head came up in a worse mood than the last. 'The fifth one just looked tired,' Tarrowby said. 'Tired is worse.'</p>\n\n<p>Hit points at the Level 4 landing: fighter 31 of 58 (the quilts came off), cleric 19 of 40, wizard 4 of 22, rogue 6 of 33. Tarrowby was at full health. The party's bard, who asked to be named, said he 'played a lullaby on the retreat' and that it 'mostly helped.' Two heads went back to sleep. The other three followed the party to Level 2.</p>\n\n<p>Deputy Registrar Pell Oddingwick of Chapter 9 said the passes were sold in good faith. 'Hibernation Week is quiet by definition,' he said. 'If a party makes it loud, the week is still quiet. The party is not.' By Saturday the bugbears had filed a noise complaint with the Guild, and Chapter 9 fined the Muffled Boots 15 gp for 'disturbing the quiet season.' Shieldwall Mutual has denied the healing claim and calls waking a hibernating hydra 'self-inflicted, and also, a hydra.'</p>\n\n<p>Brackle is not taking the blame. 'Whose pole was it?' she asked, looking straight at me. Fair question. After <a href=\"/a/long-rest-giant-badger-den-hour-seven\">the badger den business last week</a>, I have stopped buying anything with the word quiet on it. The pole stayed on Level 5 under a bunk. It is my seventeenth of the season, and I am not going back for it until spring.</p>\n\n<p><em>— H.D., filing from below</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Quiet Season Pass",
+          "text": "A guild clerk is selling cheap winter passes into a dungeon level where a hydra and a bugbear clan are hibernating, and a merchant hires the party to tiptoe through and retrieve a strongbox left on the far side. If anything wakes, the whole level follows them out."
+        },
+        "npc": {
+          "name": "Odo Quillfeather",
+          "role": "Winter Pass Clerk",
+          "want": "He wants to sell every half-price pass before the thaw so he can hit his season quota.",
+          "secret": "He knows the bugbears post a sentry who only pretends to sleep, and he has never told a buyer.",
+          "race": "gnome",
+          "gender": "male",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Dormitory",
+          "text": "A long hall of bunks where forty bugbears sleep out the winter around a curled-up hydra. The floor is littered with dropped gear from earlier parties, and every piece of it rattles.",
+          "tavern": false
+        },
+        "rumor": "They say the bugbears on the dormitory level will let you pass if you bring a lullaby, but nobody who tried can agree on which song."
+      },
+      "fiction": true
+    },
+    {
+      "id": "crystal-ball-scrying-monday-ads-necromancer",
+      "title": "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+      "category": "Technology",
+      "author": "Nyx Spindlecoil",
+      "date": "2026-11-29",
+      "excerpt": "A party bought a 9 gp crystal ball in the Scrying Monday pre-sale to spy on a necromancer. It showed 41 ads. His lair got 19 seconds. Four eyes anyway.",
+      "social": "The Thriftwell Company bought a 9 gp crystal ball in the Scrying Monday pre-sale to spy on a necromancer. Ten minutes of Scrying showed 41 ads and 19 seconds of lair. One of those seconds was his left boot. Would you pay 6 gp a month for the ad-free plan, or sit through the cloak sales?",
+      "content": "<p>Okay. OKAY. Lumenwick Glassworks opened its Scrying Monday pre-sale this weekend, and the Thriftwell Company bought a crystal ball marked down from 40 gp to 9 gp so they could spy on the necromancer they've been chasing since harvest. Every time their wizard cast Scrying, the ball showed sales. The villain's lair turned up for about two seconds at a time, in between the ads.</p>\n\n<p>I was there for the unboxing, which was gorgeous. Velvet cushion, packing straw that smelled faintly of ozone, and a rune-sealed card that read SEER LITE, AD-SUPPORTED in letters slightly smaller than a flea. The runic latency is incredible! It wakes the instant you touch it and starts telling you about boots.</p>\n\n<p>Ressa Thornquill, the party's wizard, cast Scrying at dusk on Necromancer Ilvane Corsk of the Hollowfen crypt. The glass fogged, cleared, and a beaming ad imp announced thirty percent off winter cloaks on Lantern Row. Then came a cobbler, a candle-dipper, a two-for-one on pickled eels, and finally the lair: one candle, a skeleton folding laundry, and Corsk's left boot. Then cloaks again.</p>\n\n<p>Rogue Tam Underby kept a tally on the back of a wanted poster. Ten minutes of Scrying produced 41 ads and 19 seconds of necromancer, and most of the 19 were the boot. \"I spent a fifth-level slot on footwear,\" Thornquill said. \"I could have cast it on a shoe shop and seen more of the villain.\"</p>\n\n<p>She tried again at sunrise. This time the very first ad was for a crystal ball, the same model, which is the kind of thing that makes my artificer heart sing and my wallet lie down. Worse, the Seer Lite's scrying sensor, which is supposed to be invisible and silent, hums the Lumenwick jingle. Corsk heard it, looked straight at the sensor, waved, and moved lairs before breakfast. Meanwhile, fighter Doran Mabb bought the cloak.</p>\n\n<p>Gilda Prentiss, Lumenwick's head of customer delight, said the ball works exactly as designed. \"Seer Lite puts the future within reach of every adventurer,\" she told me. \"For an uninterrupted villain, our Seer Clear plan is 6 gp a month, or 5 gp on Scrying Monday.\" So that's a subscription, sold at a discount, for a ball I already own. Fans of <a href=\"/a/crystal-ball-subscription-lumenwick-seer-review\">Lumenwick's first Seer launch</a> will remember the future cost extra then, too.</p>\n\n<p>My familiar Byte, a pseudodragon who now speaks only in ad copy, watched the whole session from my hat and said, \"Why scry for evil when you can scry for savings?\" He is not helping. Brother Tumbleberry would tell the party to walk to the crypt and knock. I refuse to agree with him in print. I will only note that the crypt has no ads.</p>\n\n<p>The Thriftwells are keeping the ball. The mana throughput really is great, and the cloak is warm. Four out of five beholder eyes.</p>\n\n<p>Damage Report: Fifth-level slots spent: 2. Ads watched: 83. Necromancers located: 0. Cloaks purchased: 1.</p>\n\n<p><em>— Nyx (they/them). Damage Report below.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Ads Between the Bones",
+          "text": "The party's new crystal ball shows sales in place of their quarry, and its humming sensor tips off whoever they scry. The glassworks clerk who sold it swears it's working as designed, but someone is paying for those ad slots, and that someone may be the villain."
+        },
+        "npc": {
+          "name": "Corbin Vale",
+          "role": "Glassworks Sales Clerk",
+          "want": "He needs to sell twelve more ad-supported crystal balls before the sale ends or he loses his commission.",
+          "secret": "The ad slots over any scrying target go to the highest bidder, and the necromancer the party hunts bought every slot over his own lair.",
+          "race": "gnome",
+          "gender": "male",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Glassworks Showroom",
+          "text": "A shop lined with forty crystal balls on velvet stands, all playing the same cloak advertisement in perfect unison. One ball near the back shows a dark crypt and nothing else, and it isn't for sale.",
+          "tavern": false
+        },
+        "rumor": "My cousin says if you scry on anybody important these days you just get a cobbler shouting about boots, so the rich folk must be paying to hide."
+      },
+      "fiction": true
+    },
+    {
+      "id": "halfling-feast-5200-over-yuletide-plumbrook",
+      "title": "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
+      "category": "Politics",
+      "author": "Ottoline Vex",
+      "date": "2026-11-29",
+      "excerpt": "The halfling whose feast for 2,000 ran 5,200 gp over was reappointed for Yuletide. The committee cast Speak with Dead on the goose first. It said no.",
+      "social": "Brindlemoor's Grand Feast was budgeted at 900 gp and ended 5,200 gp in debt. At the post-mortem the committee cast Speak with Dead on the goose and asked if it should do this again. The goose said no. Then they voted Feastwarden Plumbrook in for Yuletide anyway. Would you hand him the Yuletide purse?",
+      "content": "<p>Brindlemoor's Grand Feast committee met Saturday to review the feast, budgeted at 900 gp to feed 2,000 and finished 5,200 gp in debt, and voted to stage \"Yuletide in Brindlemoor\" next. Feastwarden Odo Plumbrook, the halfling who ran the feast, was reappointed by acclamation. Reeve Maudrey Fennick of Brindlemoor abstained.</p>\n\n<p>The agenda called the session a post-mortem, and Brindlemoor took the word literally. The committee paid a temple cleric 3 gp to cast Speak with Dead on the head table's goose, which a seer had foretold would be dry and which was. Under the spell's rules the deceased answers five questions and owes nobody a helpful reply. The goose used that allowance to the full.</p>\n\n<p>The gentleman from the Wool Hall, Feastwarden Plumbrook, took the first question from a chair. \"Did you have a nice time?\" The goose said, \"I was eaten.\" Plumbrook called this a strong start. A Burgess asked where the money went. \"Turnips,\" said the goose, which is not the whole answer but matched <a href=\"/a/feast-bill-6100-gp-plumbrook-strong-year\">the 6,100 gp bill</a> more closely than the committee's own ledger. The clerk spent the third and fourth questions confirming the spelling of the goose's name for the minutes. It did not have one. The minutes say \"Goose.\" They are accurate.</p>\n\n<p>Reeve Fennick asked the fifth. \"Should we do this again?\" The goose said, \"No.\" Then it went back to being dinner.</p>\n\n<p>Under the committee's standing rules a goose has no vote, so the motion to stage Yuletide was moved by Plumbrook, seconded by Plumbrook, and carried before anyone found the budget. Acclamation in Brindlemoor means whoever shouts loudest wins. Plumbrook shouted loudest, for himself, from the same chair. Reeve Fennick recorded her abstention and said only, \"We are aware of the debt.\" A courtier who asked not to be named because they were not authorized to be awake told me the Reeve had \"a face like a closed ledger.\"</p>\n\n<p>For the record: when the Feastwarden <a href=\"/a/halfling-feastwarden-feast-2000-brindlemoor\">first promised a feast for 2,000</a>, he had no menu. By my count his Promises Made over the following three weeks reached 47. Promises Kept stands at one: two thousand people ate. They ate turnips. His Yuletide acceptance speech added nineteen more, among them a tree \"taller than the debt\" and snow on a fixed schedule. He also pledged a toy workshop staffed by the kobolds of the Clatterhole, who have offered a surprise with springs in it. The Yuletide budget is 900 gp. \"It worked last time,\" he said.</p>\n\n<p>My colleague Grashka Ironjaw has written that acclamation is democracy at its most honest. She also called a seating chart a treaty. I have the minutes, and the minutes record one dissent from a goose, which does not count.</p>\n\n<p>The motion carried. Nobody asked the goose a sixth question.</p>\n\n<p><em>— O.V., from the gallery</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Goose's Fifth Answer",
+          "text": "A town's festival committee has reappointed its debt-ridden organizer for the winter festival, and the moneylender holding the old debt wants proof of where the gold went before more is spent. She hires the party to question the committee, read the ledgers, and, if it comes to it, cast Speak with Dead on whatever is left of the last feast."
+        },
+        "npc": {
+          "name": "Merrin Halloway",
+          "role": "Feast Committee Clerk",
+          "want": "She wants the minutes to be complete and correct, whatever the committee would prefer.",
+          "secret": "She kept a second ledger showing that 1,400 gp of the feast money paid off the organizer's cousin's tavern tab.",
+          "race": "gnome",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Committee Loft",
+          "text": "A drafty room above the guild hall where the festival committee meets around a table with one chair taller than the rest. The minute books go back forty years, and three of them are missing.",
+          "tavern": false
+        },
+        "rumor": "They say the goose had more to say after the fifth question, and the clerk wrote it down before the spell wore off."
+      },
+      "fiction": true
     }
   ]
 }

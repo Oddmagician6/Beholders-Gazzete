@@ -1,5 +1,5 @@
 {
-    "generated":  "2026-11-28",
+    "generated":  "2026-11-29",
     "writers":  [
                     {
                         "id":  "ottoline-vex",
@@ -30,8 +30,13 @@
                                            "name":  "Grashka Ironjaw"
                                        }
                                    ],
-                        "article_count":  39,
+                        "article_count":  40,
                         "articles":  [
+                                         {
+                                             "id":  "halfling-feast-5200-over-yuletide-plumbrook",
+                                             "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
+                                             "date":  "2026-11-29"
+                                         },
                                          {
                                              "id":  "tax-collector-suggestion-spell-levy-paid-twice",
                                              "title":  "Tax Collector\u0027s Suggestion Spell Has 300 Pay Their Levy Twice",
@@ -51,11 +56,6 @@
                                              "id":  "bard-suggestion-spell-900-voters-goat-rally",
                                              "title":  "Bard\u0027s Suggestion Spell Makes 900 Voters Agree With a Goat",
                                              "date":  "2026-11-19"
-                                         },
-                                         {
-                                             "id":  "red-dragon-lich-feast-invites-fire-marshal",
-                                             "title":  "Red Dragon and Lich Demand Feast Invites; Fire Marshal Says No",
-                                             "date":  "2026-11-16"
                                          }
                                      ]
                     },
@@ -199,8 +199,13 @@
                                            "name":  "Sterling Vanmoor"
                                        }
                                    ],
-                        "article_count":  39,
+                        "article_count":  40,
                         "articles":  [
+                                         {
+                                             "id":  "party-lays-off-hirelings-leaves-chest-behind",
+                                             "title":  "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+                                             "date":  "2026-11-29"
+                                         },
                                          {
                                              "id":  "adventuring-party-blackfrost-guard-store-credit",
                                              "title":  "Adventuring Party Guards Sale 19 Hours, Paid in Store Credit",
@@ -220,11 +225,6 @@
                                              "id":  "piercers-mine-guild-sends-hats-not-helmets",
                                              "title":  "Piercers Fall in Mine; Guild Sends Party Hats, Not Helmets",
                                              "date":  "2026-11-19"
-                                         },
-                                         {
-                                             "id":  "frost-giant-wages-rimeback-pass-ninefathom",
-                                             "title":  "Frost Giant Clearing Snowed-In Pass Wants Giant-Sized Wages",
-                                             "date":  "2026-11-17"
                                          }
                                      ]
                     },
@@ -253,8 +253,13 @@
                                            "name":  "Brother Wendell Tumbleberry"
                                        }
                                    ],
-                        "article_count":  41,
+                        "article_count":  42,
                         "articles":  [
+                                         {
+                                             "id":  "crystal-ball-scrying-monday-ads-necromancer",
+                                             "title":  "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+                                             "date":  "2026-11-29"
+                                         },
                                          {
                                              "id":  "potion-of-speed-blackfrost-queue-party-ages",
                                              "title":  "Potion of Speed Wins Blackfrost Queue; Party Ages a Year",
@@ -274,11 +279,6 @@
                                              "id":  "find-steed-ride-share-paladin-one-star",
                                              "title":  "Paladin\u0027s Find Steed Ride-Share Vanishes Mid-River Over 1 Star",
                                              "date":  "2026-11-21"
-                                         },
-                                         {
-                                             "id":  "salamander-oven-subscription-lapses-40-pies",
-                                             "title":  "Salamander Oven Subscription Lapses Mid-Bake; 40 Pies Half-Done",
-                                             "date":  "2026-11-19"
                                          }
                                      ]
                     },
@@ -481,8 +481,13 @@
                                            "name":  "Skritch Mudwhistle"
                                        }
                                    ],
-                        "article_count":  37,
+                        "article_count":  38,
                         "articles":  [
+                                         {
+                                             "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                             "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                             "date":  "2026-11-29"
+                                         },
                                          {
                                              "id":  "divination-dry-goose-fourth-attempt-feast-eve",
                                              "title":  "Divination Says Goose Will Be Dry. Party Fights Fate, Loses.",
@@ -502,11 +507,6 @@
                                              "id":  "carrion-crawler-skeleton-guardpost-level-two",
                                              "title":  "Carrion Crawler Takes Post After Party Evicts Skeleton Guards",
                                              "date":  "2026-11-20"
-                                         },
-                                         {
-                                             "id":  "nothic-sells-party-heist-plan-rivals",
-                                             "title":  "Nothic Sells Party\u0027s Heist Plan to Rivals for 5 Gold",
-                                             "date":  "2026-11-17"
                                          }
                                      ]
                     },
@@ -598,8 +598,18 @@
                       "short":  "Brindlemoor",
                       "type":  "place",
                       "blurb":  "A frontier market town built on top of the entrance to the Undermaw. Its economy runs on adventurers, and so does its hospital.",
-                      "appearances":  148,
+                      "appearances":  150,
                       "articles":  [
+                                       {
+                                           "id":  "halfling-feast-5200-over-yuletide-plumbrook",
+                                           "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "party-lays-off-hirelings-leaves-chest-behind",
+                                           "title":  "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+                                           "date":  "2026-11-29"
+                                       },
                                        {
                                            "id":  "giant-boar-acorn-pension-9-piglets-adopted",
                                            "title":  "Giant Boar Retires on Acorn Pension; Her 9 Piglets Adopted",
@@ -614,16 +624,6 @@
                                            "id":  "tax-collector-suggestion-spell-levy-paid-twice",
                                            "title":  "Tax Collector\u0027s Suggestion Spell Has 300 Pay Their Levy Twice",
                                            "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "adventuring-party-blackfrost-guard-store-credit",
-                                           "title":  "Adventuring Party Guards Sale 19 Hours, Paid in Store Credit",
-                                           "date":  "2026-11-27"
-                                       },
-                                       {
-                                           "id":  "doorbuster-adventuring-party-12-doors-unlocked",
-                                           "title":  "Party Kicks In 12 Doors for Doorbuster Sale; All Were Unlocked",
-                                           "date":  "2026-11-27"
                                        }
                                    ]
                   },
@@ -632,8 +632,18 @@
                       "short":  "the Guild",
                       "type":  "institution",
                       "blurb":  "A guild of heritage keepers who sue to protect old buildings and groves in the capital.",
-                      "appearances":  106,
+                      "appearances":  108,
                       "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "party-lays-off-hirelings-leaves-chest-behind",
+                                           "title":  "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+                                           "date":  "2026-11-29"
+                                       },
                                        {
                                            "id":  "doorbuster-adventuring-party-12-doors-unlocked",
                                            "title":  "Party Kicks In 12 Doors for Doorbuster Sale; All Were Unlocked",
@@ -648,16 +658,40 @@
                                            "id":  "red-dragon-feast-oven-2000-turnips-skorvath",
                                            "title":  "Red Dragon Lights Feast Oven; 2,000 Eat Turnips and Pie",
                                            "date":  "2026-11-26"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Brindlemoor Adventurers\u0027 Guild, Chapter 9",
+                      "short":  "Chapter 9",
+                      "type":  "organization",
+                      "blurb":  "The guild chapter that licenses parties to enter the Undermaw, sells the maps, and insists the maps are accurate.",
+                      "appearances":  77,
+                      "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
                                        },
                                        {
-                                           "id":  "self-stirring-cauldron-recall-stirs-cook-everstir",
-                                           "title":  "Self-Stirring Cauldron Recalled After It Stirs the Cook",
-                                           "date":  "2026-11-25"
+                                           "id":  "party-lays-off-hirelings-leaves-chest-behind",
+                                           "title":  "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+                                           "date":  "2026-11-29"
                                        },
                                        {
-                                           "id":  "halfling-cooks-strike-feast-plumbrook-cousins",
-                                           "title":  "Halfling Cooks Strike Before Feast, Led by Organizer\u0027s Cousins",
-                                           "date":  "2026-11-24"
+                                           "id":  "adventuring-party-blackfrost-guard-store-credit",
+                                           "title":  "Adventuring Party Guards Sale 19 Hours, Paid in Store Credit",
+                                           "date":  "2026-11-27"
+                                       },
+                                       {
+                                           "id":  "cleric-spell-slots-third-helpings-ghouls",
+                                           "title":  "Cleric Burns All 9 Spell Slots on Third Helpings, Then Ghouls",
+                                           "date":  "2026-11-26"
+                                       },
+                                       {
+                                           "id":  "giant-crab-feast-stuck-town-gate",
+                                           "title":  "Giant Crab for Feast Wedged in Brindlemoor Town Gate",
+                                           "date":  "2026-11-21"
                                        }
                                    ]
                   },
@@ -696,46 +730,27 @@
                                    ]
                   },
                   {
-                      "name":  "Brindlemoor Adventurers\u0027 Guild, Chapter 9",
-                      "short":  "Chapter 9",
-                      "type":  "organization",
-                      "blurb":  "The guild chapter that licenses parties to enter the Undermaw, sells the maps, and insists the maps are accurate.",
-                      "appearances":  75,
-                      "articles":  [
-                                       {
-                                           "id":  "adventuring-party-blackfrost-guard-store-credit",
-                                           "title":  "Adventuring Party Guards Sale 19 Hours, Paid in Store Credit",
-                                           "date":  "2026-11-27"
-                                       },
-                                       {
-                                           "id":  "cleric-spell-slots-third-helpings-ghouls",
-                                           "title":  "Cleric Burns All 9 Spell Slots on Third Helpings, Then Ghouls",
-                                           "date":  "2026-11-26"
-                                       },
-                                       {
-                                           "id":  "giant-crab-feast-stuck-town-gate",
-                                           "title":  "Giant Crab for Feast Wedged in Brindlemoor Town Gate",
-                                           "date":  "2026-11-21"
-                                       },
-                                       {
-                                           "id":  "carrion-crawler-skeleton-guardpost-level-two",
-                                           "title":  "Carrion Crawler Takes Post After Party Evicts Skeleton Guards",
-                                           "date":  "2026-11-20"
-                                       },
-                                       {
-                                           "id":  "nothic-sells-party-heist-plan-rivals",
-                                           "title":  "Nothic Sells Party\u0027s Heist Plan to Rivals for 5 Gold",
-                                           "date":  "2026-11-17"
-                                       }
-                                   ]
-                  },
-                  {
                       "name":  "The Copper Bucket Company",
                       "short":  "the Company",
                       "type":  "organization",
                       "blurb":  "A Brindlemoor adventuring party that brought a sack of shrieker mushrooms home from the Undermaw to sell, and kept Tanner\u0027s Row awake for four nights.",
-                      "appearances":  63,
+                      "appearances":  66,
                       "articles":  [
+                                       {
+                                           "id":  "crystal-ball-scrying-monday-ads-necromancer",
+                                           "title":  "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "party-lays-off-hirelings-leaves-chest-behind",
+                                           "title":  "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+                                           "date":  "2026-11-29"
+                                       },
                                        {
                                            "id":  "healing-potions-hangover-temple-queue-last-round",
                                            "title":  "Party Uses Healing Potions on Hangovers, Waits in Temple Queue",
@@ -745,21 +760,6 @@
                                            "id":  "music-box-yule-gift-adventuring-party-ambushed",
                                            "title":  "Yule Music Box Won\u0027t Stop; Couriers Ambushed for 9 Days",
                                            "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "tax-collector-suggestion-spell-levy-paid-twice",
-                                           "title":  "Tax Collector\u0027s Suggestion Spell Has 300 Pay Their Levy Twice",
-                                           "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "adventuring-party-blackfrost-guard-store-credit",
-                                           "title":  "Adventuring Party Guards Sale 19 Hours, Paid in Store Credit",
-                                           "date":  "2026-11-27"
-                                       },
-                                       {
-                                           "id":  "doorbuster-adventuring-party-12-doors-unlocked",
-                                           "title":  "Party Kicks In 12 Doors for Doorbuster Sale; All Were Unlocked",
-                                           "date":  "2026-11-27"
                                        }
                                    ]
                   },
@@ -768,8 +768,13 @@
                       "short":  "Reeve Fennick",
                       "type":  "person",
                       "blurb":  "Brindlemoor\u0027s chief magistrate. Signs every dungeon permit, every bounty, and every apology to the farmers downwind.",
-                      "appearances":  60,
+                      "appearances":  61,
                       "articles":  [
+                                       {
+                                           "id":  "halfling-feast-5200-over-yuletide-plumbrook",
+                                           "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
+                                           "date":  "2026-11-29"
+                                       },
                                        {
                                            "id":  "giant-boar-acorn-pension-9-piglets-adopted",
                                            "title":  "Giant Boar Retires on Acorn Pension; Her 9 Piglets Adopted",
@@ -789,11 +794,6 @@
                                            "id":  "arcane-lock-council-chamber-password-goat",
                                            "title":  "Wizard\u0027s Arcane Lock Seals Council Out; Nobody Wrote Password",
                                            "date":  "2026-11-22"
-                                       },
-                                       {
-                                           "id":  "salamander-oven-subscription-lapses-40-pies",
-                                           "title":  "Salamander Oven Subscription Lapses Mid-Bake; 40 Pies Half-Done",
-                                           "date":  "2026-11-19"
                                        }
                                    ]
                   },
@@ -802,8 +802,18 @@
                       "short":  "the Undermaw",
                       "type":  "place",
                       "blurb":  "The dungeon under Brindlemoor. Its levels are numbered, its bottom has never been found, and the Guild calls it mostly cleared.",
-                      "appearances":  59,
+                      "appearances":  61,
                       "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "party-lays-off-hirelings-leaves-chest-behind",
+                                           "title":  "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+                                           "date":  "2026-11-29"
+                                       },
                                        {
                                            "id":  "healing-potions-hangover-temple-queue-last-round",
                                            "title":  "Party Uses Healing Potions on Hangovers, Waits in Temple Queue",
@@ -818,16 +828,6 @@
                                            "id":  "cleric-spell-slots-third-helpings-ghouls",
                                            "title":  "Cleric Burns All 9 Spell Slots on Third Helpings, Then Ghouls",
                                            "date":  "2026-11-26"
-                                       },
-                                       {
-                                           "id":  "earth-elemental-snow-shovellers-picket-party",
-                                           "title":  "Party\u0027s Earth Elemental Clears Snow, Cobbles and Half a Wall",
-                                           "date":  "2026-11-22"
-                                       },
-                                       {
-                                           "id":  "unidentified-potions-identify-fee-pinchpenny-company",
-                                           "title":  "Party Drinks 6 Unidentified Potions to Skip the Identify Fee",
-                                           "date":  "2026-11-22"
                                        }
                                    ]
                   },
@@ -836,8 +836,18 @@
                       "short":  "Oddingwick",
                       "type":  "person",
                       "blurb":  "Chapter 9\u0027s spokesman on permits, openings and corrections. He has announced the opening of Level Seven more times than he has seen it.",
-                      "appearances":  52,
+                      "appearances":  54,
                       "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "party-lays-off-hirelings-leaves-chest-behind",
+                                           "title":  "Party Lays Off Hirelings to Save 4 Silver, Leaves Chest Behind",
+                                           "date":  "2026-11-29"
+                                       },
                                        {
                                            "id":  "carrion-crawler-skeleton-guardpost-level-two",
                                            "title":  "Carrion Crawler Takes Post After Party Evicts Skeleton Guards",
@@ -852,16 +862,6 @@
                                            "id":  "paladin-frees-41-prisoners-party-pays",
                                            "title":  "Paladin Frees 41 Prisoners; Party Pays Road Home",
                                            "date":  "2026-11-08"
-                                       },
-                                       {
-                                           "id":  "skeleton-guards-walk-off-undermaw-level-two",
-                                           "title":  "Skeleton Guards Walk Off Level Two After 400 Years on Post",
-                                           "date":  "2026-11-08"
-                                       },
-                                       {
-                                           "id":  "adventuring-party-glowing-mushrooms-no-rations-wendell",
-                                           "title":  "Adventuring Party Eats Glowing Mushrooms, Forgot Rations",
-                                           "date":  "2026-11-07"
                                        }
                                    ]
                   },
@@ -968,6 +968,40 @@
                                    ]
                   },
                   {
+                      "name":  "Shieldwall Mutual Assurance Society",
+                      "short":  "Shieldwall Mutual",
+                      "type":  "organization",
+                      "blurb":  "Brindlemoor\u0027s adventurer insurer. Covers death, dismemberment, and curses, except the ones that are your own fault, which is most of them.",
+                      "appearances":  36,
+                      "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "gricks-feast-dinner-unsearched-room-long-rest",
+                                           "title":  "Gricks Eat Party\u0027s Feast Dinner in Room Nobody Searched",
+                                           "date":  "2026-11-23"
+                                       },
+                                       {
+                                           "id":  "owlbear-cub-future-mount-copper-saddle",
+                                           "title":  "Party Adopts Owlbear Cub as \u0027Future Mount\u0027; Clinic Visits: 11",
+                                           "date":  "2026-11-14"
+                                       },
+                                       {
+                                           "id":  "cursed-ring-fighter-invests-party-loot",
+                                           "title":  "Cursed Ring Bought As-Is Makes Fighter Invest Party\u0027s Loot",
+                                           "date":  "2026-11-13"
+                                       },
+                                       {
+                                           "id":  "prophecies-contradict-all-come-true-fourth-attempt",
+                                           "title":  "13 Prophecies Contradict Each Other. All 13 Come True.",
+                                           "date":  "2026-11-13"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "the City Watch",
                       "short":  "the Watch",
                       "type":  "institution",
@@ -998,40 +1032,6 @@
                                            "id":  "locate-object-stolen-sword-watch-evidence-room",
                                            "title":  "Locate Object Finds Stolen Sword in Watch Evidence Room",
                                            "date":  "2026-11-25"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "Shieldwall Mutual Assurance Society",
-                      "short":  "Shieldwall Mutual",
-                      "type":  "organization",
-                      "blurb":  "Brindlemoor\u0027s adventurer insurer. Covers death, dismemberment, and curses, except the ones that are your own fault, which is most of them.",
-                      "appearances":  35,
-                      "articles":  [
-                                       {
-                                           "id":  "gricks-feast-dinner-unsearched-room-long-rest",
-                                           "title":  "Gricks Eat Party\u0027s Feast Dinner in Room Nobody Searched",
-                                           "date":  "2026-11-23"
-                                       },
-                                       {
-                                           "id":  "owlbear-cub-future-mount-copper-saddle",
-                                           "title":  "Party Adopts Owlbear Cub as \u0027Future Mount\u0027; Clinic Visits: 11",
-                                           "date":  "2026-11-14"
-                                       },
-                                       {
-                                           "id":  "cursed-ring-fighter-invests-party-loot",
-                                           "title":  "Cursed Ring Bought As-Is Makes Fighter Invest Party\u0027s Loot",
-                                           "date":  "2026-11-13"
-                                       },
-                                       {
-                                           "id":  "prophecies-contradict-all-come-true-fourth-attempt",
-                                           "title":  "13 Prophecies Contradict Each Other. All 13 Come True.",
-                                           "date":  "2026-11-13"
-                                       },
-                                       {
-                                           "id":  "reincarnate-spell-upgrade-fighter-badger-second-spring",
-                                           "title":  "Party Pays 450 gp Reincarnate Upgrade; Fighter Is a Badger",
-                                           "date":  "2026-11-10"
                                        }
                                    ]
                   },
@@ -1176,8 +1176,13 @@
                       "short":  "Plumbrook",
                       "type":  "person",
                       "blurb":  "A Brindlemoor halfling appointed Feastwarden of the Grand Feast. He has promised to feed 2,000 people and has never once doubted it.",
-                      "appearances":  21,
+                      "appearances":  22,
                       "articles":  [
+                                       {
+                                           "id":  "halfling-feast-5200-over-yuletide-plumbrook",
+                                           "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
+                                           "date":  "2026-11-29"
+                                       },
                                        {
                                            "id":  "giant-boar-acorn-pension-9-piglets-adopted",
                                            "title":  "Giant Boar Retires on Acorn Pension; Her 9 Piglets Adopted",
@@ -1197,11 +1202,6 @@
                                            "id":  "red-dragon-feast-oven-2000-turnips-skorvath",
                                            "title":  "Red Dragon Lights Feast Oven; 2,000 Eat Turnips and Pie",
                                            "date":  "2026-11-26"
-                                       },
-                                       {
-                                           "id":  "adventuring-party-guard-feast-eats-third-tasting",
-                                           "title":  "Adventuring Party Hired to Guard Feast Eats a Third of It",
-                                           "date":  "2026-11-25"
                                        }
                                    ]
                   },
@@ -4845,6 +4845,30 @@
                                    ]
                   },
                   {
+                      "name":  "Lantern Row",
+                      "short":  "Lantern Row",
+                      "type":  "place",
+                      "blurb":  "A crooked shopping lane in Brindlemoor lined with chandlers, cobblers, and bookbinders. Since Blackfrost Friday every doorway carries a sign reading PLEASE TRY THE HANDLE.",
+                      "appearances":  3,
+                      "articles":  [
+                                       {
+                                           "id":  "crystal-ball-scrying-monday-ads-necromancer",
+                                           "title":  "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "doorbuster-adventuring-party-12-doors-unlocked",
+                                           "title":  "Party Kicks In 12 Doors for Doorbuster Sale; All Were Unlocked",
+                                           "date":  "2026-11-27"
+                                       },
+                                       {
+                                           "id":  "locate-object-stolen-sword-watch-evidence-room",
+                                           "title":  "Locate Object Finds Stolen Sword in Watch Evidence Room",
+                                           "date":  "2026-11-25"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "Lost Angels",
                       "short":  "Lost Angels",
                       "type":  "city",
@@ -4865,6 +4889,30 @@
                                            "id":  "golden-coast-clerks-call-first-strike-margrave-rolls-initiative",
                                            "title":  "Golden Coast Clerks Call First Strike; Margrave Rolls for Initiative",
                                            "date":  "2026-10-10"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Lumenwick Glassworks",
+                      "short":  "Lumenwick",
+                      "type":  "organization",
+                      "blurb":  "A Brindlemoor glassworks that makes crystal balls and sells the future by the month.",
+                      "appearances":  3,
+                      "articles":  [
+                                       {
+                                           "id":  "crystal-ball-scrying-monday-ads-necromancer",
+                                           "title":  "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "potion-of-speed-blackfrost-queue-party-ages",
+                                           "title":  "Potion of Speed Wins Blackfrost Queue; Party Ages a Year",
+                                           "date":  "2026-11-27"
+                                       },
+                                       {
+                                           "id":  "crystal-ball-subscription-lumenwick-seer-review",
+                                           "title":  "Crystal Ball Launches at 40 gp, Future Costs Extra",
+                                           "date":  "2026-10-27"
                                        }
                                    ]
                   },
@@ -5177,6 +5225,30 @@
                                            "id":  "robotaxi-school-zone-speeding-probe-teslarc-muskrat",
                                            "title":  "Robotaxi School-Zone Probe Hits 1,000 Teslarc Coaches",
                                            "date":  "2026-10-13"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "the Clatterhole",
+                      "short":  "the Clatterhole",
+                      "type":  "organization",
+                      "blurb":  "A small kobold warren under an old cooperage on Tanner\u0027s Row, behind a door the size of a breadbox. Its kobolds are earnest, polite, and very fond of harmless traps.",
+                      "appearances":  3,
+                      "articles":  [
+                                       {
+                                           "id":  "halfling-feast-5200-over-yuletide-plumbrook",
+                                           "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "giant-boar-acorn-pension-9-piglets-adopted",
+                                           "title":  "Giant Boar Retires on Acorn Pension; Her 9 Piglets Adopted",
+                                           "date":  "2026-11-28"
+                                       },
+                                       {
+                                           "id":  "kobolds-120-feast-pies-thank-you-notes",
+                                           "title":  "Kobolds Take 120 Feast Pies, Leave Thank-You Notes",
+                                           "date":  "2026-11-22"
                                        }
                                    ]
                   },
@@ -6124,25 +6196,6 @@
                                    ]
                   },
                   {
-                      "name":  "Lantern Row",
-                      "short":  "Lantern Row",
-                      "type":  "place",
-                      "blurb":  "A crooked shopping lane in Brindlemoor lined with chandlers, cobblers, and bookbinders. Since Blackfrost Friday every doorway carries a sign reading PLEASE TRY THE HANDLE.",
-                      "appearances":  2,
-                      "articles":  [
-                                       {
-                                           "id":  "doorbuster-adventuring-party-12-doors-unlocked",
-                                           "title":  "Party Kicks In 12 Doors for Doorbuster Sale; All Were Unlocked",
-                                           "date":  "2026-11-27"
-                                       },
-                                       {
-                                           "id":  "locate-object-stolen-sword-watch-evidence-room",
-                                           "title":  "Locate Object Finds Stolen Sword in Watch Evidence Room",
-                                           "date":  "2026-11-25"
-                                       }
-                                   ]
-                  },
-                  {
                       "name":  "Ledgerhall Counting House",
                       "short":  "Ledgerhall",
                       "type":  "organization",
@@ -6177,25 +6230,6 @@
                                            "id":  "golden-coast-clerks-call-first-strike-margrave-rolls-initiative",
                                            "title":  "Golden Coast Clerks Call First Strike; Margrave Rolls for Initiative",
                                            "date":  "2026-10-10"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "Lumenwick Glassworks",
-                      "short":  "Lumenwick",
-                      "type":  "organization",
-                      "blurb":  "A Brindlemoor glassworks that makes crystal balls and sells the future by the month.",
-                      "appearances":  2,
-                      "articles":  [
-                                       {
-                                           "id":  "potion-of-speed-blackfrost-queue-party-ages",
-                                           "title":  "Potion of Speed Wins Blackfrost Queue; Party Ages a Year",
-                                           "date":  "2026-11-27"
-                                       },
-                                       {
-                                           "id":  "crystal-ball-subscription-lumenwick-seer-review",
-                                           "title":  "Crystal Ball Launches at 40 gp, Future Costs Extra",
-                                           "date":  "2026-10-27"
                                        }
                                    ]
                   },
@@ -6746,25 +6780,6 @@
                                        {
                                            "id":  "earth-elemental-snow-shovellers-picket-party",
                                            "title":  "Party\u0027s Earth Elemental Clears Snow, Cobbles and Half a Wall",
-                                           "date":  "2026-11-22"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "the Clatterhole",
-                      "short":  "the Clatterhole",
-                      "type":  "organization",
-                      "blurb":  "A small kobold warren under an old cooperage on Tanner\u0027s Row, behind a door the size of a breadbox. Its kobolds are earnest, polite, and very fond of harmless traps.",
-                      "appearances":  2,
-                      "articles":  [
-                                       {
-                                           "id":  "giant-boar-acorn-pension-9-piglets-adopted",
-                                           "title":  "Giant Boar Retires on Acorn Pension; Her 9 Piglets Adopted",
-                                           "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "kobolds-120-feast-pies-thank-you-notes",
-                                           "title":  "Kobolds Take 120 Feast Pies, Leave Thank-You Notes",
                                            "date":  "2026-11-22"
                                        }
                                    ]
@@ -7321,6 +7336,25 @@
                                    ]
                   },
                   {
+                      "name":  "the Wool Hall",
+                      "short":  "the Wool Hall",
+                      "type":  "place",
+                      "blurb":  "A Brindlemoor guild hall off the Town Green where the Grand Feast\u0027s provisions are stacked to the rafters. Its door locks from the inside.",
+                      "appearances":  2,
+                      "articles":  [
+                                       {
+                                           "id":  "halfling-feast-5200-over-yuletide-plumbrook",
+                                           "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "adventuring-party-guard-feast-eats-third-tasting",
+                                           "title":  "Adventuring Party Hired to Guard Feast Eats a Third of It",
+                                           "date":  "2026-11-25"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "the Worldly Economy Conclave",
                       "short":  "the Conclave",
                       "type":  "institution",
@@ -7393,6 +7427,25 @@
                                            "id":  "bag-of-holding-unlimited-storage-voidpocket-review",
                                            "title":  "Bag of Holding \u0027Unlimited\u0027 Plan: 12 gp Buys 500 Pounds",
                                            "date":  "2026-11-05"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Wenna Tarrowby",
+                      "short":  "Tarrowby",
+                      "type":  "person",
+                      "blurb":  "A halfling torchbearer for hire in Brindlemoor with six years of eyebrows, one fewer than she started with.",
+                      "appearances":  2,
+                      "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       },
+                                       {
+                                           "id":  "loot-split-torchbearer-paid-exposure-grievance",
+                                           "title":  "Loot Split Dispute: Torchbearer Paid in \u0027Exposure\u0027",
+                                           "date":  "2026-11-02"
                                        }
                                    ]
                   },
@@ -9068,6 +9121,20 @@
                                    ]
                   },
                   {
+                      "name":  "Hibernation Week",
+                      "short":  "Hibernation Week",
+                      "type":  "event",
+                      "blurb":  "The start of the Undermaw\u0027s quiet season, when Chapter 9 sells half-price delve passes because most of the monsters are asleep.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "High Cleric Errica Swartsword",
                       "short":  "Swartsword",
                       "type":  "person",
@@ -10160,6 +10227,20 @@
                                    ]
                   },
                   {
+                      "name":  "Necromancer Ilvane Corsk",
+                      "short":  "Corsk",
+                      "type":  "person",
+                      "blurb":  "A necromancer of the Hollowfen crypt, wanted in Brindlemoor, whose skeletons do his laundry. Known to wave at scrying sensors.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "crystal-ball-scrying-monday-ads-necromancer",
+                                           "title":  "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+                                           "date":  "2026-11-29"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "Nemotome",
                       "short":  "Nemotome",
                       "type":  "product",
@@ -10562,6 +10643,20 @@
                                            "id":  "city-workers-strike-vote-portmantle-93-percent",
                                            "title":  "Portmantle City Workers Vote 93% to Strike",
                                            "date":  "2026-10-22"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Scrying Monday",
+                      "short":  "Scrying Monday",
+                      "type":  "event",
+                      "blurb":  "Brindlemoor\u0027s sale day for magic items, the Monday after Blackfrost Friday, when the glassworks mark down crystal balls and the ads go up.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "crystal-ball-scrying-monday-ads-necromancer",
+                                           "title":  "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+                                           "date":  "2026-11-29"
                                        }
                                    ]
                   },
@@ -12050,6 +12145,20 @@
                                    ]
                   },
                   {
+                      "name":  "the Muffled Boot Company",
+                      "short":  "the Muffled Boots",
+                      "type":  "organization",
+                      "blurb":  "A four-member Brindlemoor adventuring party that crept past four levels of hibernating Undermaw monsters in wool socks and woke the fifth.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "failed-stealth-check-hibernating-hydra-bugbears",
+                                           "title":  "Failed Stealth Check Wakes Hibernating Hydra and 40 Bugbears",
+                                           "date":  "2026-11-29"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "the Navvies\u0027 Lodge 483",
                       "short":  "the Navvies\u0027 Lodge",
                       "type":  "institution",
@@ -12624,6 +12733,20 @@
                                    ]
                   },
                   {
+                      "name":  "the Thriftwell Company",
+                      "short":  "the Thriftwells",
+                      "type":  "organization",
+                      "blurb":  "A four-member Brindlemoor adventuring party hunting the necromancer Ilvane Corsk with a 9 gp ad-supported crystal ball.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "crystal-ball-scrying-monday-ads-necromancer",
+                                           "title":  "Cut-Price Crystal Ball Scries the Villain, Shows Only Ads",
+                                           "date":  "2026-11-29"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "The Tin Whistle Company",
                       "short":  "the Tin Whistle Company",
                       "type":  "organization",
@@ -12816,20 +12939,6 @@
                                            "id":  "druid-goodberry-3-cp-farmers-bread-tax",
                                            "title":  "Druid Sells Goodberries for 3 cp; Farmers Demand Bread Tax",
                                            "date":  "2026-11-09"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "the Wool Hall",
-                      "short":  "the Wool Hall",
-                      "type":  "place",
-                      "blurb":  "A Brindlemoor guild hall off the Town Green where the Grand Feast\u0027s provisions are stacked to the rafters. Its door locks from the inside.",
-                      "appearances":  1,
-                      "articles":  [
-                                       {
-                                           "id":  "adventuring-party-guard-feast-eats-third-tasting",
-                                           "title":  "Adventuring Party Hired to Guard Feast Eats a Third of It",
-                                           "date":  "2026-11-25"
                                        }
                                    ]
                   },
@@ -13166,20 +13275,6 @@
                                            "id":  "bank-earnings-equities-trading-72-goldmane",
                                            "title":  "Bank Earnings: Goldmane Equities Trading Up 72%",
                                            "date":  "2026-10-18"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "Wenna Tarrowby",
-                      "short":  "Tarrowby",
-                      "type":  "person",
-                      "blurb":  "A halfling torchbearer for hire in Brindlemoor with six years of eyebrows, one fewer than she started with.",
-                      "appearances":  1,
-                      "articles":  [
-                                       {
-                                           "id":  "loot-split-torchbearer-paid-exposure-grievance",
-                                           "title":  "Loot Split Dispute: Torchbearer Paid in \u0027Exposure\u0027",
-                                           "date":  "2026-11-02"
                                        }
                                    ]
                   },
