@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER (F48): player handouts, page-free.
    Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), shop
-   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), cipher notes (F79, with an optional key sheet), decrees (F80, a town ruler's order, sealed), and treasure maps (F81, a torn scrap with a drawn map, a clue, and a note on the back). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
+   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), cipher notes (F79, with an optional key sheet), decrees (F80, a town ruler's order, sealed), treasure maps (F81, a torn scrap with a drawn map, a clue, and a note on the back), and tickets (F82: an invitation, a passage ticket, or a pass, 1–8 cards to a sheet). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
    has, handoutClean() trims anything (a save, a backup) to that shape, handoutSheetHtml()
    draws it in the parchment style of handouts.css (escaped, so typed text is safe), and
    handoutText() is the plain text for Copy.
@@ -26,7 +26,8 @@ const HANDOUT_TYPES = {
     paper: { icon: '📰', label: 'Broadsheet' },
     cipher: { icon: '🔐', label: 'Cipher Note' },
     decree: { icon: '📯', label: 'Decree' },
-    map: { icon: '🗺️', label: 'Treasure Map' }
+    map: { icon: '🗺️', label: 'Treasure Map' },
+    ticket: { icon: '🎟️', label: 'Ticket or Pass' }
 };
 
 // The woodcuts in img/woodcut/ a broadsheet's lead story and ads can carry, as [value, label] picker options.
@@ -181,6 +182,21 @@ const HANDOUT_FIELDS = {
         { k: 'backText', label: 'The note on the back', max: 700, area: true, rows: 5 },
         { k: 'backSign', label: 'Signed', max: 60 },
         { k: 'backLabel', label: 'Above the note on the back', max: 40, keep: true, more: true }
+    ],
+    // F82: a small card, printed 1–8 to a sheet. The kind sets its look (and a blank one's labels); its lines
+    // are a list of label and fill-in pairs, so every word on it is yours. late: on the form after the lines.
+    ticket: [
+        { k: 'style', label: 'Kind of card', options: [['invite', 'An invitation'], ['passage', 'A passage ticket'], ['pass', 'A pass or writ']] },
+        { k: 'copies', label: 'Copies on the sheet', options: Array.from({ length: 8 }, (_, i) => [String(i + 1), String(i + 1)]), keep: true },
+        { k: 'head', label: 'Top line', max: 60 },
+        { k: 'title', label: 'Big line', max: 70 },
+        { k: 'text', label: 'Wording', max: 280, area: true, rows: 3 },
+        { k: 'no', label: 'Number', max: 12, late: true },
+        { k: 'stub', label: 'A tear-off stub with the number', check: true, late: true },
+        { k: 'sign', label: 'Signed', max: 60, late: true },
+        { k: 'seal', label: 'Wax seal', options: HANDOUT_SEAL_OPTIONS, late: true },
+        { k: 'foot', label: 'Small print', max: 140, late: true },
+        { k: 'noLabel', label: 'Number label', max: 20, keep: true, more: true }
     ]
 };
 
@@ -210,6 +226,10 @@ const HANDOUT_LISTS = {
     paper: { key: 'stories', min: 1, max: 4, add: '➕ Add a Story', one: 'Story', fields: [
         { k: 'head', label: 'Headline', max: 80 },
         { k: 'text', label: 'Story', max: 600, area: true }
+    ] },
+    ticket: { key: 'lines', min: 1, max: 6, add: '➕ Add a Line', one: 'Line', fields: [
+        { k: 'label', label: 'Label', max: 24 },
+        { k: 'text', label: 'Filled in (empty: a line to write on)', max: 90 }
     ] }
 };
 
@@ -266,9 +286,21 @@ function handoutBlank(t) {
         paper: { name: 'The Town Crier', price: 'One copper', cols: '3', ears: true, adsLabel: 'Notices & Advertisements' },
         cipher: { code: 'caesar', shift: '3', keyLabel: 'The key (for the DM)', plainLabel: 'The message reads' },
         decree: { head: 'Proclamation', seal: 'red', ribbon: true, byLabel: 'By order of' },
-        map: { drawing: 'dungeon', shape: '1', x: true, compass: true, backLabel: 'On the back' }
+        map: { drawing: 'dungeon', shape: '1', x: true, compass: true, backLabel: 'On the back' },
+        ticket: hoTicketStart('invite')
     }[t];
     return handoutClean(t, start);
+}
+
+// A blank ticket of one kind: its top line, its labels with nothing filled in, and its small print.
+const HANDOUT_TICKET_STARTS = {
+    invite: { head: 'You Are Invited', lines: ['When', 'Where', 'Dress', 'Reply to'], seal: 'red', stub: false, foot: 'Admits the bearer and one guest.' },
+    passage: { head: 'Passage Ticket', lines: ['From', 'To', 'Departs', 'Berth', 'Fare'], seal: '', stub: true, foot: 'Not transferable. Keep it until journey\'s end.' },
+    pass: { head: 'Writ of Passage', lines: ['Bearer', 'May enter', 'Good until'], seal: 'red', stub: false, foot: 'To be shown on demand to any officer of the watch.' }
+};
+function hoTicketStart(style) {
+    const s = HANDOUT_TICKET_STARTS[style] || HANDOUT_TICKET_STARTS.invite;
+    return { style: HANDOUT_TICKET_STARTS[style] ? style : 'invite', copies: '4', ...s, lines: s.lines.map(label => ({ label, text: '' })), noLabel: 'No.' };
 }
 
 // ── Sources: a rolled NPC, quest, or shop, replayed from its link ──
@@ -278,7 +310,7 @@ function handoutBlank(t) {
 // long: keys whose value may run past 40 characters (a one-shot's kept parts, an article id).
 const HANDOUT_SOURCES = {
     npc: { icon: '🎭', label: 'NPC', fills: ['wanted', 'letter'], keys: ['race', 'profession', 'age', 'gender', 'cls', 'level', 'lock', 'world'], text: ['name', 'role', 'faith'], page: 'npc-generator' },
-    quest: { icon: '📜', label: 'quest', fills: ['board', 'letter', 'guild', 'cipher'], keys: ['lvl', 'n', 'job', 'world', 'rules'], text: ['town'], page: 'toolbox?tab=quest' },
+    quest: { icon: '📜', label: 'quest', fills: ['board', 'letter', 'guild', 'cipher', 'ticket'], keys: ['lvl', 'n', 'job', 'world', 'rules'], text: ['town'], page: 'toolbox?tab=quest' },
     // at: the market's 15-minute slot the price list was filled in (added when the link has none), so the
     // list reopens with the prices it was made with, as the shop showed them then.
     shop: { icon: '🏪', label: 'shop', fills: ['prices'], keys: ['type', 'wealth', 'at'], text: ['name'], page: 'shop' },
@@ -286,7 +318,7 @@ const HANDOUT_SOURCES = {
     oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild', 'cipher'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' },
     // A Worldbuilder town (F78): the Town tab's own keys, its linked pantheon's, and its continent's (kept only for the
     // link back), plus gov=, the rule a continent's realm gave it (rollTown's opts.govs), so no continent needs rolling here.
-    town: { icon: '🏘️', label: 'town', fills: ['paper', 'decree'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
+    town: { icon: '🏘️', label: 'town', fills: ['paper', 'decree', 'ticket'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
         'cont', 'csize', 'cland', 'cnat', 'ctown'], text: [], page: 'worldbuilder?tab=town' },
     // A Worldbuilder site (F81): the Sites tab's own keys (hold= is who should hold it, from the Continent's lairs).
     site: { icon: '🏚️', label: 'site', fills: ['map'], keys: ['kind', 'size', 'level', 'party', 'hold'], text: [], page: 'worldbuilder?tab=sites' }
@@ -1041,6 +1073,124 @@ function hoMapFromSite(s) {
     };
 }
 
+// ── Tickets (F82): an invitation to a town's ball, a ferry or coach ticket out of it, or a pass ──
+// In these lines {town}, {Title} (its ruler's title), {district}, {god} (its temple's), {watch}, {years} (since its founding).
+const HANDOUT_TICKET_INVITE_HEADS = ['You Are Invited', 'The Honour of Your Company', 'By Invitation Only', 'An Invitation', 'Your Presence Is Requested'];
+const HANDOUT_TICKET_EVENTS = ['The Midwinter Masked Ball', 'A Banquet for {years} Years of {town}', 'The Harvest Feast', 'A Garden Party', 'The Hunt Breakfast',
+    'A Night of Music and Dancing', 'The Lantern Ball', 'A Supper for the Heroes of {town}', 'The Betrothal Feast of the {Title}\'s Heir', 'A Wake, with Dancing',
+    'The Vintners\' Ball', 'A Feast in Honour of {god}', 'The Spring Fair Banquet', 'Card Night at the {Title}\'s', 'A Recital, Followed by Supper'];
+const HANDOUT_TICKET_EVENTS_WATER = ['The River Regatta', 'A Supper Aboard the {Title}\'s Barge'];
+const HANDOUT_TICKET_EXTRA = ['There will be music.', 'Dancing until the candles give out.', 'Supper at the ninth bell.', 'The wine is from the {Title}\'s own cellar.',
+    'Leave your swords with the steward.', 'There will be a short speech. Possibly two.', '', '', ''];
+const HANDOUT_TICKET_DAYS = ['The first day of the Thaw', 'The third day of Harvest', 'The eve of the Midsummer Fair', 'The seventh day of the Long Frost',
+    'The feast day of the founding', 'The twelfth day of Sowing', 'The last day of the Reaping', 'The second day of the Rains', 'The ninth day of Leaf-Fall',
+    'The night of the full moon', 'The next market day'];
+const HANDOUT_TICKET_BELLS = ['sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+const HANDOUT_TICKET_DRESS = ['Masks required', 'Your finest, or your cleanest', 'Formal. Armor is not formal.', 'Something that won\'t show wine', 'Festival colors',
+    'Whatever you were knighted in', 'Hunting clothes, and boots', 'Black, for mourning, and dancing shoes'];
+const HANDOUT_TICKET_REPLY = ['The steward, before the tenday is out', 'The host\'s secretary, in writing', 'No reply needed. Simply come.', 'The steward, by return of messenger',
+    'The house, by the next market day'];
+const HANDOUT_TICKET_INVITE_FOOTS = ['Admits the bearer and one guest.', 'Admits the bearer only. Not transferable.', 'Present this card at the door.',
+    'Guests are asked not to bring their own entertainment.', 'Carriages at the second bell after midnight.'];
+// Passage by water (a river, harbor, or marsh town) or by road.
+const HANDOUT_TICKET_BOATS = ['The Mudlark', 'The Patient Heron', 'The Saucy Gull', 'The Duchess of {town}', 'The Second Chance', 'The Fat Goose', 'The Lucky Eel',
+    'The Grey Widow', 'The Merry Oar', 'The Brave Little Kettle'];
+const HANDOUT_TICKET_COACHES = ['The {town} Flyer', 'The Night Mail', 'The Red Coach', 'The Old Reliable', 'The Morning Coach', 'The Highway Belle', 'The Swift Badger',
+    'The Lantern Coach'];
+const HANDOUT_TICKET_LINES = { water: ['{town} Ferry Company', '{town} Packet Line', 'Barge & Ferry Office, {town}', 'The Guild of {town} Boatmen'],
+    road: ['{town} Coaching Company', 'The Post Road Coaches', 'Coaching Office, {town}', 'The {town} Mail'] };
+const HANDOUT_TICKET_TERMS = {
+    water: ['Passengers bring their own food. The company is not answerable for weather, sea serpents, or seasickness.', 'Luggage at the owner\'s risk. No livestock below decks.',
+        'The captain\'s word is law aboard. Cheerfully given.', 'Passengers who fall overboard will be waited for, within reason.'],
+    road: ['Passengers bring their own food. The company is not answerable for weather, wolves, or highwaymen.', 'One bag each. Chickens ride on the roof.',
+        'Passengers may be asked to get out and push on hills.', 'The coach waits for no one, and the driver means it.']
+};
+const HANDOUT_TICKET_BERTHS = { water: ['Deck, aft', 'Cabin 3', 'Hammock 12', 'Below decks, by the cargo', 'The captain\'s table (paid extra)', 'Deck, wherever is dry'],
+    road: ['Inside, facing forward', 'Inside, by the window', 'On the roof', 'Beside the driver', 'Inside, facing back'] };
+const HANDOUT_TICKET_LEAVES = { water: ['At first light, tide permitting', 'The sixth bell, if the river allows', 'Dawn on market day', 'When the captain is sober'],
+    road: ['At first light, from the coaching inn', 'The sixth bell, sharp', 'Dawn on market day', 'Noon, from the market cross'] };
+const HANDOUT_TICKET_PASSAGE_FOOTS = ['Not transferable. Keep it until journey\'s end.', 'Show on boarding. No refunds for dragons.', 'Good for one passage only.',
+    'A lost ticket is paid for twice.'];
+const HANDOUT_TICKET_PASS_HEADS = ['Writ of Passage', 'Safe Conduct', 'Pass', 'Warrant of Entry', 'Letter of Passage'];
+const HANDOUT_TICKET_UNTIL = ['The next full moon', 'The end of the tenday', 'The end of the season', 'Revoked', 'The business is done'];
+const HANDOUT_TICKET_PASS_FOOTS = ['To be shown on demand to any officer of {watch}.', 'Forging this writ is a hanging matter.', 'Not good if torn, stained, or eaten.',
+    'To be handed back when the business is done.'];
+const HANDOUT_TICKET_WATER = ['river', 'coast', 'marsh'];
+// Words a hamlet's card goes without (it has no market, gates, cells, curfew, archive, or temple vaults).
+const HANDOUT_TICKET_TOWNISH = /market|gate|cells|curfew|archive|vaults|coaching inn/i;
+
+// A ticket's lines from [label, text] pairs, and a serial number of so many digits.
+const hoTicketLines = pairs => pairs.map(([label, text]) => ({ label, text }));
+const hoTicketNo = digits => String(randomInt(1, 10 ** digits - 1)).padStart(digits, '0');
+const hoNoNick = name => String(name || '').replace(/\s*"[^"]*"/g, '');
+
+// A town's card: an invitation from its ruler or one of its people, passage out by boat or coach, or a pass
+// the ruler signed. Runs inside a withSeed.
+function hoTicketFromTown(tw, ctx) {
+    const hamlet = tw.size === 'hamlet', title = tw.leader.title, ruler = hoNoNick(tw.leader.npc.name);
+    const district = randomArray(tw.districts).name, god = (typeof townDeity === 'function' && townDeity(tw, ctx) || {}).name || 'the gods';
+    const watch = hamlet ? '' : tw.watch.name;
+    const fill = s => s.replace(/\{town\}/g, tw.name).replace(/\{Title\}/g, title).replace(/\{district\}/g, district).replace(/\{god\}/g, god)
+        .replace(/\{watch\}/g, watch).replace(/\{years\}/g, tw.founded.years);
+    const ok = (s, max) => fill(s).length <= max && (!hamlet || !HANDOUT_TICKET_TOWNISH.test(s));
+    const water = HANDOUT_TICKET_WATER.includes(tw.setting);
+    const style = randomArray(['invite', 'invite', 'invite', 'passage', 'passage', 'pass', 'pass']);
+    if (style === 'invite') {
+        // The ruler hosts most balls; now and then one of the town's people does.
+        const byRuler = rand() < 0.65 || !tw.people.length;
+        const other = byRuler ? null : hoNoNick(randomArray(tw.people).npc.name);
+        const host = byRuler ? `${title} ${ruler}` : other;
+        const events = [...HANDOUT_TICKET_EVENTS, ...water ? HANDOUT_TICKET_EVENTS_WATER : []].filter(e => ok(e, 70));
+        const tavern = tw.taverns.length && typeof townTavern === 'function' ? townTavern(randomArray(tw.taverns)).name : '';
+        const at = hamlet ? '' : `, ${district}`;   // a hamlet is its own one district
+        const where = [byRuler ? `The ${title}'s hall` : `${other}'s house${at}`, ...tavern ? [tavern + at] : [],
+            hamlet ? 'The green' : `The great hall, ${district}`, `The temple of ${god}`].filter(w => w.length <= 90);
+        return {
+            style, head: randomArray(HANDOUT_TICKET_INVITE_HEADS), title: fill(randomArray(events)),
+            text: `${host} requests the pleasure of your company${randomArray(['', ' and that of one guest', ' and your companions'])}. ${fill(randomArray(HANDOUT_TICKET_EXTRA))}`.trim(),
+            lines: hoTicketLines([['When', `${randomArray(HANDOUT_TICKET_DAYS.filter(d => ok(d, 90)))}, at the ${randomArray(HANDOUT_TICKET_BELLS)} bell`], ['Where', randomArray(where)],
+                ['Dress', randomArray(HANDOUT_TICKET_DRESS)], ['Reply to', randomArray(HANDOUT_TICKET_REPLY.filter(r => ok(r, 90)))]]),
+            no: rand() < 0.3 ? hoTicketNo(2) : '', stub: false, sign: byRuler ? ruler : other, seal: randomArray(Object.keys(HANDOUT_SEALS)),
+            foot: randomArray(HANDOUT_TICKET_INVITE_FOOTS)
+        };
+    }
+    if (style === 'passage') {
+        const way = water ? 'water' : 'road';
+        let to = townName(randomArray(TOWN_SETTING_KEYS));
+        for (let k = 0; to === tw.name && k < 10; k++) to = townName(randomArray(TOWN_SETTING_KEYS));
+        const mult = { poor: 0.5, prosperous: 2 }[tw.wealth] || 1, fare = Math.round(randomArray([0.5, 1, 2, 3, 5, 10]) * mult * 100) / 100;
+        const head = fill(randomArray(HANDOUT_TICKET_LINES[way]));
+        return {
+            style, head: head.length <= 60 ? head : 'Passage Ticket', title: fill(randomArray((water ? HANDOUT_TICKET_BOATS : HANDOUT_TICKET_COACHES).filter(v => ok(v, 70)))),
+            text: randomArray(HANDOUT_TICKET_TERMS[way]),
+            lines: hoTicketLines([['From', tw.name], ['To', to], ['Departs', randomArray(HANDOUT_TICKET_LEAVES[way].filter(d => ok(d, 90)))],
+                [water ? 'Berth' : 'Seat', randomArray(HANDOUT_TICKET_BERTHS[way])], ['Fare', `${formatCoins(fare)}, paid`]]),
+            no: hoTicketNo(4), stub: true, sign: '', seal: '', foot: randomArray(HANDOUT_TICKET_PASSAGE_FOOTS)
+        };
+    }
+    const enter = [`${hoCap(district)}, at any hour`, `The ${title}'s hall`, 'The town after curfew', 'The cells, to speak with the prisoner', `The vaults under the temple of ${god}`,
+        'The gates, at any hour', 'The archive and its records'].filter(e => ok(e, 90));
+    return {
+        style, head: randomArray(HANDOUT_TICKET_PASS_HEADS), title: tw.name.slice(0, 70),
+        text: `Let the bearer pass without hindrance, on the business of the ${title}${watch ? `, and let ${watch} give them such help as they ask` : ''}.`,
+        lines: hoTicketLines([['Bearer', ''], ['May enter', randomArray(enter)], ['Good until', randomArray(HANDOUT_TICKET_UNTIL)]]),
+        no: rand() < 0.5 ? hoTicketNo(3) : '', stub: false, sign: ruler, seal: randomArray(Object.keys(HANDOUT_SEALS)),
+        foot: fill(randomArray(HANDOUT_TICKET_PASS_FOOTS.filter(f => watch || !/\{watch\}/.test(f))))
+    };
+}
+
+// A quest's card: a pass its client signs, for the place the job is. Runs inside a withSeed.
+function hoTicketFromQuest(q) {
+    const g = q.giver, place = hoCap(q.place), role = String(g.profession || '').toLowerCase();
+    return {
+        style: 'pass', head: randomArray(HANDOUT_TICKET_PASS_HEADS), title: q.title.slice(0, 70),
+        text: `Let the bearer pass without hindrance, on the business of ${hoNoNick(g.name)}${role ? `, ${role}` : ''}. ${randomArray(['Whatever they ask for, put it on my account.', 'They speak for me.', 'Help them, and you help me.', ''])}`.trim(),
+        lines: hoTicketLines([['Bearer', ''], ['Bound for', place.length <= 90 ? place : ''], ['Good until', randomArray(HANDOUT_TICKET_UNTIL)]]),
+        no: rand() < 0.5 ? hoTicketNo(3) : '', stub: false, sign: hoNoNick(g.name), seal: randomArray(Object.keys(HANDOUT_SEALS)),
+        foot: randomArray(HANDOUT_TICKET_PASS_FOOTS.slice(1))
+    };
+}
+
 // ── From a roll ───────────────────────────────────────────
 function hoNpcLook(n) {
     const sentence = t => { t = hoCap(String(t || '').trim()); return t && !/[.!?]$/.test(t) ? t + '.' : t; };
@@ -1152,6 +1302,8 @@ function handoutFromSource(t, src) {
             h = { ...hoDecreeFromTown(src.town, src.ctx), byLabel: 'By order of' };
         } else if (src.site && t === 'map') {
             h = hoMapFromSite(src.site);
+        } else if (t === 'ticket' && (src.town || src.quest)) {
+            h = { ...src.town ? hoTicketFromTown(src.town, src.ctx) : hoTicketFromQuest(src.quest), copies: '4', noLabel: 'No.' };
         } else if (src.shop && t === 'prices') {
             const s = src.shop, def = SHOP_TYPES[s.type];
             h = {
@@ -1563,6 +1715,25 @@ function handoutSheetHtml(h, ink = false) {
             <div class="ho-hand ho-m-backtext">${hoParas(h.backText) || '<p class="ho-faint">…</p>'}</div>
             ${h.backSign ? `<div class="ho-hand ho-m-sign">${hoEsc(h.backSign)}</div>` : ''}`);
     }
+    if (h.t === 'ticket') {
+        // One card, drawn copies times; a stub (when on) carries the number torn off at the door.
+        const n = Number(h.copies) || 1, lines = h.lines.filter(l => l.label || l.text);
+        const no = h.no ? `<span class="ho-t-no">${h.noLabel ? `<span class="ho-t-nolabel">${hoEsc(h.noLabel)}</span> ` : ''}${hoEsc(h.no)}</span>` : '';
+        const seal = hoSealSvg(h.seal, hoInitial(h.sign) || '✦');
+        const close = h.sign || seal || no && !h.stub;
+        const card = `<div class="ho-sheet ho-t-card ho-t-${h.style}${h.stub ? ' ho-t-stubbed' : ''}${ink ? ' ho-ink' : ''}">
+            ${h.stub ? `<div class="ho-t-stub">${h.head ? `<span class="ho-t-stubhead">${hoEsc(h.head)}</span>` : ''}${no}</div>` : ''}
+            <div class="ho-t-main">
+                ${h.head ? `<div class="ho-t-head">${hoEsc(h.head)}</div>` : ''}
+                ${h.title ? `<div class="ho-t-title">${hoEsc(h.title)}</div>` : ''}
+                ${h.text.trim() ? `<div class="ho-t-text">${hoParas(h.text)}</div>` : ''}
+                ${lines.length ? `<div class="ho-t-lines">${lines.map(l => `<div class="ho-t-line">${l.label ? `<span class="ho-t-label">${hoEsc(l.label)}</span>` : ''}<span class="ho-hand ho-t-fill">${hoEsc(l.text) || '&nbsp;'}</span></div>`).join('')}</div>` : ''}
+                ${close ? `<div class="ho-t-close">${h.stub ? '' : no}<span class="ho-hand ho-t-sign">${hoEsc(h.sign)}</span>${seal}</div>` : ''}
+                ${h.foot ? `<div class="ho-t-foot">${hoEsc(h.foot)}</div>` : ''}
+            </div>
+        </div>`;
+        return `<div class="ho-tickets${n > 1 ? ' ho-t-many' : ''}">${card.repeat(n)}</div>`;
+    }
     if (h.t === 'prices') {
         return sheet('prices', `
             <div class="ho-prices-name">${hoEsc(h.name || 'Price List')}</div>
@@ -1681,6 +1852,17 @@ function handoutText(h) {
             if (h.backText.trim()) lines.push(h.backText.trim().replace(/\n{2,}/g, '\n\n'));
             if (h.backSign) lines.push('', h.backSign);
         }
+    } else if (h.t === 'ticket') {
+        // One card's words (the sheet repeats it).
+        if (h.head) lines.push(h.head.toUpperCase());
+        if (h.title) lines.push(h.title);
+        if (h.text.trim()) lines.push('', h.text.trim().replace(/\n{2,}/g, '\n\n'));
+        const rows = h.lines.filter(l => l.label || l.text);
+        if (rows.length) lines.push('');
+        rows.forEach(l => lines.push(`${l.label ? `${l.label}: ` : ''}${l.text || '____________'}`));
+        if (h.no) lines.push('', `${h.noLabel ? `${h.noLabel} ` : ''}${h.no}`);
+        if (h.sign) lines.push('', h.sign);
+        if (h.foot) lines.push('', h.foot);
     }
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }

@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER PAGE (F48)
    The form and live preview for handout-engine.js. One handout of each type is kept
-   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices, guild, paper, cipher, decree, map } }),
+   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices, guild, paper, cipher, decree, map, ticket } }),
    so switching types or reloading keeps what you typed.
    A field marked keep (a guild's name, labels, and grades) is the sheet's own wording: filling a
    handout from a roll or a link leaves it as you set it, and it doesn't count as an edit.
@@ -110,7 +110,9 @@ async function hoReadySources(froms = []) {
 // all: the sheet's own wording (keep fields) counts too; else only what a roll would fill.
 function hoIsBlank(t, all = false) {
     const strip = h => { const { src, ...rest } = h; if (!all) HANDOUT_FIELDS[t].forEach(f => { if (f.keep) delete rest[f.k]; }); return rest; };
-    return JSON.stringify(strip(ho.forms[t])) === JSON.stringify(strip(handoutBlank(t)));
+    // A ticket switched to another kind while blank is still blank (its kind's own labels, F82).
+    const blank = t === 'ticket' ? handoutClean(t, { ...hoTicketStart(ho.forms[t].style), copies: ho.forms[t].copies, noLabel: ho.forms[t].noLabel }) : handoutBlank(t);
+    return JSON.stringify(strip(ho.forms[t])) === JSON.stringify(strip(blank));
 }
 
 function hoFlash(text) {
@@ -290,7 +292,7 @@ function hoSetType(t) {
 // A new roll of the kind this handout is filled from.
 async function hoRoll() {
     const party = typeof loadParty === 'function' ? loadParty() : [];
-    const t = ho.t, from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest', paper: 'town', cipher: 'quest', decree: 'town', map: 'site' }[t];
+    const t = ho.t, from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest', paper: 'town', cipher: 'quest', decree: 'town', map: 'site', ticket: 'town' }[t];
     if (Object.hasOwn(HO_SCRIPTS, from)) await hoReadySources([from]);
     if (t !== ho.t) return;   // the type changed while the engines came in
     const q = new URLSearchParams({ from, seed: newSeed() });
@@ -338,6 +340,12 @@ function hoIsEdited() {
     return !fresh || JSON.stringify(fresh) !== JSON.stringify(h);
 }
 
+// A ticket still as its kind's blank start left it (the copies and the number label aside).
+function hoTicketUntouched(h) {
+    const strip = x => { const { src, copies, noLabel, ...rest } = x; return JSON.stringify(rest); };
+    return !h.src && strip(h) === strip(handoutClean('ticket', hoTicketStart(h.style)));
+}
+
 // Typing: change the field, redraw the sheet (not the form, so the cursor stays put).
 function hoOnInput(e) {
     const el = e.target;
@@ -348,6 +356,12 @@ function hoOnInput(e) {
     const fields = row ? list.fields : HANDOUT_FIELDS[ho.t];
     const f = fields.find(x => x.k === el.dataset.k);
     if (!f || !target) return;
+    // A ticket nobody has filled in yet takes the new kind's own labels and small print (F82).
+    if (ho.t === 'ticket' && f.k === 'style' && !row && hoTicketUntouched(h)) {
+        ho.forms.ticket = handoutClean('ticket', { ...hoTicketStart(el.value), copies: h.copies, noLabel: h.noLabel });
+        hoRender(null);
+        return;
+    }
     target[f.k] = hoField(f, f.check ? el.checked : el.value);
     if (f.gp) {
         const hint = document.querySelector(`[data-coins="${el.id}"]`);
