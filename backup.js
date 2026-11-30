@@ -185,7 +185,8 @@ const BACKUP_KEYS = [
     {
         key: 'gazette-handouts', tool: '📜 Handout Maker', href: 'handouts', what: 'Handouts',
         // Typed text, escaped by the page; handoutClean() trims each handout to its shape on load.
-        clean: v => bkWhole(v, h => bkObj(h) && bkObj(h.forms) && Object.keys(h.forms).length <= 4
+        // One form per kind: 5 kinds now (F77 added the guild request), room for the ROADMAP's next ones.
+        clean: v => bkWhole(v, h => bkObj(h) && bkObj(h.forms) && Object.keys(h.forms).length <= 16
             && Object.values(h.forms).every(bkObj) && (h.t === undefined || typeof h.t === 'string'), false),
         count: v => bkN(Object.keys(v.forms).length, 'handout')
     },

@@ -1,7 +1,7 @@
 /* ============================================
-   HANDOUT MAKER (F48): four player handouts, page-free.
-   Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), and shop
-   price lists. A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
+   HANDOUT MAKER (F48): player handouts, page-free.
+   Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), shop
+   price lists, and guild request slips (F77, every printed word a field). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
    has, handoutClean() trims anything (a save, a backup) to that shape, handoutSheetHtml()
    draws it in the parchment style of handouts.css (escaped, so typed text is safe), and
    handoutText() is the plain text for Copy.
@@ -10,7 +10,8 @@
    (crime, reward, letter lines, other notices) roll from deriveSeed(source seed, t), so a
    link always fills the same handout. Coin amounts are gp numbers shown with formatCoins().
    Needs rng.js, coins.js, npc-data.js; quests need monsters-data.js, encounter-engine.js,
-   quest-engine.js; shops need market-data.js, names-data.js, shop-engine.js.
+   quest-engine.js; shops need market-data.js, names-data.js, shop-engine.js; one-shots need
+   oneshot-engine.js and the engines it lists (the Handout Maker loads them when a link names one).
    The tables here are the Gazette's own.
    ============================================ */
 
@@ -18,7 +19,8 @@ const HANDOUT_TYPES = {
     wanted: { icon: '🪧', label: 'Wanted Poster' },
     letter: { icon: '✉️', label: 'Letter' },
     board: { icon: '📌', label: 'Bounty Board' },
-    prices: { icon: '🏷️', label: 'Price List' }
+    prices: { icon: '🏷️', label: 'Price List' },
+    guild: { icon: '🧭', label: 'Guild Request' }
 };
 
 // Wanted-poster sketches in img/wanted/, one per race and gender, as [value, label] picker options.
@@ -31,7 +33,10 @@ const HANDOUT_LIKENESSES = [['', 'None (an empty box)'], ...[
 const HANDOUT_SEALS = { red: '#8b1d1d', black: '#26211c', green: '#2f5a35', blue: '#24406b', gold: '#a37c1c' };
 
 // k: field, label, max: length, area: a textarea, gp: a coin amount, check: a tick box,
-// options: [value, label] pairs for a picker (the first is the default).
+// options: [value, label] pairs for a picker (the first is the default); named: the fields
+// whose text names a picker's options on the form (the guild's grades).
+// keep: the sheet's own wording (a guild's name, labels, grades), which a roll or a link leaves as you set it;
+// more: it sits in the form's folded "Labels and wording" part.
 const HANDOUT_FIELDS = {
     wanted: [
         { k: 'terms', label: 'Wanted', options: [['Dead or Alive', 'Dead or Alive'], ['Alive', 'Alive'], ['Alive, Preferably', 'Alive, preferably'], ['For Questioning', 'For questioning'], ['', '(nothing)']] },
@@ -63,7 +68,49 @@ const HANDOUT_FIELDS = {
         { k: 'sub', label: 'Under the name', max: 120 },
         { k: 'note', label: 'Notice', max: 240, area: true },
         { k: 'foot', label: 'Small print', max: 160 }
+    ],
+    guild: [
+        { k: 'name', label: 'Guild', max: 60, keep: true },
+        { k: 'sub', label: 'Under the name', max: 90, keep: true },
+        { k: 'no', label: 'Request number', max: 12 },
+        { k: 'by', label: 'Filed by', max: 100 },
+        { k: 'place', label: 'Place', max: 100 },
+        { k: 'ask', label: 'The request', max: 900, area: true, rows: 6 },
+        { k: 'stamp', label: 'Stamp (empty: no stamp)', max: 40, keep: true },
+        { k: 'fee', label: 'Fee enclosed', max: 80 },
+        { k: 'grade', label: 'Graded', options: [['', 'Not graded yet'], ['1', 'Grade 1'], ['2', 'Grade 2'], ['3', 'Grade 3'], ['4', 'Grade 4']],
+            named: ['grade1', 'grade2', 'grade3', 'grade4'] },
+        { k: 'c1', label: 'Clerk line 1', max: 40 },
+        { k: 'c2', label: 'Clerk line 2', max: 40 },
+        { k: 'c3', label: 'Clerk line 3', max: 40 },
+        { k: 'c4', label: 'Clerk line 4', max: 40 },
+        { k: 'noLabel', label: 'Number label', max: 30, keep: true, more: true },
+        { k: 'byLabel', label: 'Filed-by label', max: 30, keep: true, more: true },
+        { k: 'placeLabel', label: 'Place label', max: 30, keep: true, more: true },
+        { k: 'askLabel', label: 'Request label', max: 90, keep: true, more: true },
+        { k: 'feeLabel', label: 'Fee label', max: 30, keep: true, more: true },
+        { k: 'gradeLabel', label: 'Grade label', max: 30, keep: true, more: true },
+        { k: 'grade1', label: 'Grade 1', max: 20, keep: true, more: true },
+        { k: 'grade2', label: 'Grade 2', max: 20, keep: true, more: true },
+        { k: 'grade3', label: 'Grade 3', max: 20, keep: true, more: true },
+        { k: 'grade4', label: 'Grade 4', max: 20, keep: true, more: true },
+        { k: 'clerkLabel', label: 'Clerk block heading', max: 40, keep: true, more: true },
+        { k: 'c1Label', label: 'Clerk line 1 label', max: 30, keep: true, more: true },
+        { k: 'c2Label', label: 'Clerk line 2 label', max: 30, keep: true, more: true },
+        { k: 'c3Label', label: 'Clerk line 3 label', max: 30, keep: true, more: true },
+        { k: 'c4Label', label: 'Clerk line 4 label', max: 30, keep: true, more: true },
+        { k: 'foot', label: 'Small print', max: 200, area: true, rows: 2, keep: true, more: true }
     ]
+};
+
+// The guild slip's wording as the user's sample has it (The Lodestar Company of Sevenquays, from the
+// user's own one-shot world; newsroom/lore.json). Every word is a field, so a DM can rename any of it.
+const HANDOUT_GUILD_WORDS = {
+    name: 'The Lodestar Company', sub: 'Sevenquays · Request for Service', stamp: 'Fee held on completion',
+    noLabel: 'Request No.', byLabel: 'Filed by', placeLabel: 'Place', askLabel: 'Nature of the request, in the client\'s own words',
+    feeLabel: 'Fee enclosed', gradeLabel: 'Graded', grade1: 'Copper', grade2: 'Silver', grade3: 'Gold', grade4: 'Sealed',
+    clerkLabel: 'For the clerk', c1Label: 'Taken by', c2Label: 'Posted', c3Label: 'Report filed', c4Label: 'Re-graded',
+    foot: 'Post to the board of its grade. The Company considers every request properly filed.'
 };
 
 // The repeating parts: a board's notices and a price list's items.
@@ -129,7 +176,8 @@ function handoutBlank(t) {
         wanted: { terms: 'Dead or Alive', portrait: true, issuer: 'By order of the Watch' },
         letter: { close: 'Yours,', seal: 'red' },
         board: { title: 'Notices & Bounties' },
-        prices: { foot: 'Prices change with the market bell.' }
+        prices: { foot: 'Prices change with the market bell.' },
+        guild: HANDOUT_GUILD_WORDS
     }[t];
     return handoutClean(t, start);
 }
@@ -138,13 +186,20 @@ function handoutBlank(t) {
 // from -> the handouts it can fill (the first is where its "Make a Handout" link lands)
 // and the URL keys its link uses besides the seed.
 // text: keys that take one free-text value (a given name, a shop's sign), checked again by the roll that reads them.
+// long: keys whose value may run past 40 characters (a one-shot's kept parts, an article id).
 const HANDOUT_SOURCES = {
     npc: { icon: '🎭', label: 'NPC', fills: ['wanted', 'letter'], keys: ['race', 'profession', 'age', 'gender', 'cls', 'level', 'lock', 'world'], text: ['name', 'role', 'faith'], page: 'npc-generator' },
-    quest: { icon: '📜', label: 'quest', fills: ['board', 'letter'], keys: ['lvl', 'n', 'job', 'world', 'rules'], text: ['town'], page: 'toolbox?tab=quest' },
+    quest: { icon: '📜', label: 'quest', fills: ['board', 'letter', 'guild'], keys: ['lvl', 'n', 'job', 'world', 'rules'], text: ['town'], page: 'toolbox?tab=quest' },
     // at: the market's 15-minute slot the price list was filled in (added when the link has none), so the
     // list reopens with the prices it was made with, as the shop showed them then.
-    shop: { icon: '🏪', label: 'shop', fills: ['prices'], keys: ['type', 'wealth', 'at'], text: ['name'], page: 'shop' }
+    shop: { icon: '🏪', label: 'shop', fills: ['prices'], keys: ['type', 'wealth', 'at'], text: ['name'], page: 'shop' },
+    // A One-Shot Generator adventure (its address: seed, level, party, len, tone, kind, set, art). Only the D&D page links here.
+    oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' }
 };
+
+// The article campaign blocks a one-shot link's art= names, by id, as osArticleGiven made them
+// (the Handout Maker fetches them before it replays the link; one missing rolls as the One-Shot page does offline).
+const hoOneShotGiven = {};
 
 // The market slot a shop's price list reads: the link's at=, else now's.
 function hoMarketSlot(v) {
@@ -164,7 +219,9 @@ function handoutSourceParams(p) {
     const from = p.get('from'), def = Object.hasOwn(HANDOUT_SOURCES, from) ? HANDOUT_SOURCES[from] : null, seed = parseSeed(p.get('seed'));
     if (!def || !seed) return null;
     const q = new URLSearchParams({ from, seed });
-    def.keys.forEach(k => k !== 'at' && p.getAll(k).slice(0, NPC_PARTS.length).forEach(v => { if (/^[\w.-]{1,40}$/.test(v)) q.append(k, v); }));
+    def.keys.forEach(k => k !== 'at' && p.getAll(k).slice(0, NPC_PARTS.length).forEach(v => {
+        if (def.long && def.long.includes(k) ? /^[\w.,-]{1,300}$/.test(v) : /^[\w.-]{1,40}$/.test(v)) q.append(k, v);
+    }));
     def.text.forEach(k => { const v = hoTextParam(p.get(k)); if (v) q.set(k, v); });
     if (from === 'shop') q.set('at', hoMarketSlot(p.get('at')));
     return { from, seed, p: q, query: q.toString() };
@@ -209,6 +266,18 @@ function handoutSource(src) {
             if (sign && sign.length <= 60) shop.name = sign;
             shop.at = hoMarketSlot(p.get('at'));
             return { ...src, shop, title: shop.name };
+        }
+        if (src.from === 'oneshot') {
+            if (typeof rollOneShot !== 'function') return null;
+            // As the One-Shot page reads its own address (osFromUrl).
+            const { set, pin } = osParseSet(p.get('set'));
+            const art = p.get('art'), len = p.get('len'), tone = p.get('tone'), kind = p.get('kind');
+            const oneshot = rollOneShot(src.seed, {
+                level: p.get('level') ? osClamp(p.get('level'), 1, 20, 3) : 3, party: p.get('party') ? osClamp(p.get('party'), 1, 8, 4) : 4,
+                length: Object.hasOwn(OS_LENGTHS, len) ? len : 'standard', tone: Object.hasOwn(OS_TONES, tone) ? tone : '',
+                kind: Object.hasOwn(SITE_KINDS, kind) ? kind : '', given: art && Object.hasOwn(hoOneShotGiven, art) ? hoOneShotGiven[art] : null
+            }, set, pin);
+            return { ...src, oneshot, title: oneshot.title };
         }
     } catch (e) {
         return null;
@@ -307,6 +376,54 @@ const HANDOUT_SHOP_FOOT = [
     'Haggling welcome. Winning not guaranteed.', 'No refunds on anything that has been cursed, eaten, or set on fire.',
     'Payment in coin only. Teeth, scales, and promises are not coin.'
 ];
+
+// ── Guild request slips (F77) ──
+// A client's plea starts with one of these and ends with one of the closes.
+const HANDOUT_GUILD_OPEN = [
+    'I don\'t write much, so I\'ll be plain.', 'Begging your pardon for the hand. The clerk said my own words would do.',
+    'Nobody else will listen, so I\'m writing it down for you.', 'I was told you take any job if the fee is honest. Mine is.',
+    'I\'ve stood at this counter an hour working out how to put it.', 'The short of it is this.',
+    'My neighbor says you\'re the people for this. I hope she\'s right.', 'I\'d rather not be asking, but here I am.',
+    'Please read this all the way through. It gets worse at the end.', 'I can\'t say all of it here. What I can say is this.'
+];
+const HANDOUT_GUILD_ASK = ['Please', 'I need someone to', 'We need someone to', 'Send somebody to', 'I\'m asking you to'];
+// Before a one-shot's "<villain> dealt with and <item> brought back from <site>".
+const HANDOUT_GUILD_WANT = ['I need', 'I want', 'We need', 'All I ask is', 'I\'m paying to have'];
+const HANDOUT_GUILD_CLOSE = [
+    'Fee enclosed. It is what I have.', 'Please send someone soon.', 'Please send someone. Anyone.', 'I\'ll be waiting by the door.',
+    'I can find a little more when it\'s done.', 'Send someone who can keep quiet about it.', 'I\'ve paid in full. Please don\'t make me regret it.',
+    'Ask for me at the counter. They know my face by now.', 'Whoever comes, tell them to hurry.', 'I\'ll pray for whoever takes it.'
+];
+// How the fee came in, by grade (1 Copper .. 4 Sealed): '' is just the sum.
+const HANDOUT_GUILD_FEE = {
+    1: [', mostly in copper', ', in a knotted sock', ', counted out twice', ', in a jam jar', ', some of it in buttons', ''],
+    2: [', in silver', ', in a leather purse', ', short two silver', ''],
+    3: [', in gold', ', half now, half on return', ', by banker\'s note', ''],
+    4: [', in a sealed purse', ', by sealed draft', ', unopened and uncounted', '']
+};
+// The grade a fee earns: under 100 gp Copper, under 1,000 Silver, under 10,000 Gold, then Sealed.
+const hoGuildGrade = gp => gp < 100 ? '1' : gp < 1000 ? '2' : gp < 10000 ? '3' : '4';
+// A line to follow other words: no closing stop, and a small first letter unless it opens with a name.
+function hoLower(s, names = []) {
+    s = String(s || '').trim();
+    return names.some(n => n && s.startsWith(n)) ? s : s.replace(/^\p{Lu}(?!\p{Lu})/u, c => c.toLowerCase());
+}
+
+// A client's job in their own voice: what they ask (whole sentences), then when, what happens if nobody
+// comes, and a close. The client's own name in it reads "my" ("Sable's good name" -> "my good name").
+// names: the names a line may start with, which keep their capital.
+const hoStop = s => /[.!?]["”']?$/.test(s) ? s : s + '.';
+function hoGuildPlea(ask, { client = '', names = [], deadline = '', stakes = '' } = {}) {
+    const mine = s => client ? String(s || '').split(`${client}'s `).join('my ') : String(s || '');
+    const lines = [randomArray(HANDOUT_GUILD_OPEN), mine(ask)];
+    deadline = mine(deadline);
+    // "No rush, but…" and "Whenever, but…" stand alone; "As the job says" adds nothing to the job.
+    if (/^(no rush|whenever)/i.test(deadline)) lines.push(hoStop(deadline));
+    else if (deadline && !/^as the job says/i.test(deadline)) lines.push(hoStop(`It has to be done ${hoLower(deadline, names)}`));
+    if (stakes) lines.push(hoStop(`If nobody comes, ${hoLower(mine(stakes), names)}`));
+    lines.push(randomArray(HANDOUT_GUILD_CLOSE));
+    return lines.join(' ');
+}
 
 // ── Newer lines (E7) ──────────────────────────────────────
 // A filled handout rolls its words from the tables above first; a later draw (deriveSeed(seed, 'handout-<t>.more'))
@@ -445,6 +562,30 @@ function handoutFromSource(t, src) {
             small = Array.from({ length: fill }, () => ({ ...pool.splice(Math.floor(rand() * pool.length), 1)[0] }));
             const notices = [hoQuestNotice(q), ...jobs, ...small].slice(0, HANDOUT_LISTS.board.max);
             h = { title: randomArray(HANDOUT_BOARD_TITLES), notices };
+        } else if (t === 'guild' && (src.quest || src.oneshot)) {
+            // The client, where the trouble is, their plea, the fee, and its grade; the sheet's wording is the blank's.
+            let by, place, ask, gp;
+            if (src.quest) {
+                const q = src.quest, g = q.giver;
+                by = `${g.name}, ${String(g.profession || '').toLowerCase()}`;
+                place = hoCap(q.place) + (q.realms && q.realms.city ? `, near ${q.realms.city}` : '');
+                const first = g.firstName || g.name.split(' ')[0];
+                const said = q.task.trim().split(/(?<=[.!?])\s+/);
+                ask = hoGuildPlea([hoStop(`${randomArray(HANDOUT_GUILD_ASK)} ${hoLower(said[0], [first]).replace(/\.$/, '')}`), ...said.slice(1)].join(' '),
+                    { client: first, names: [first, g.name], deadline: q.deadline, stakes: q.stakes });
+                gp = q.reward.gp;
+            } else {
+                const o = src.oneshot, names = [o.villain.name, o.town, o.site.name, o.patron.name];
+                by = `${o.patron.name}, ${o.patron.role}`;
+                place = `${o.site.name}, out from ${o.town}`;
+                // An article's job is its own sentence; a rolled one is what the patron wants done.
+                ask = hoGuildPlea(o.given ? o.job : `${randomArray(HANDOUT_GUILD_WANT)} ${o.villain.name} dealt with and ${o.item} brought back from ${o.site.name}.`,
+                    { client: o.patron.name, names, deadline: o.given ? '' : o.deadline, stakes: o.late });
+                gp = o.reward;
+            }
+            const grade = hoGuildGrade(gp);
+            h = { ...HANDOUT_GUILD_WORDS, no: String(randomInt(1, 9999)).padStart(4, '0'), by, place, ask,
+                fee: formatCoins(gp) + randomArray(HANDOUT_GUILD_FEE[grade]), grade, c1: '', c2: '', c3: '', c4: '' };
         } else if (src.shop && t === 'prices') {
             const s = src.shop, def = SHOP_TYPES[s.type];
             h = {
@@ -521,6 +662,16 @@ function hoSealSvg(color, initial) {
     </svg>`;
 }
 
+// The guild's compass star: four long points and four short over a ring.
+function hoCompassSvg() {
+    const pt = (a, r) => `${(50 + r * Math.sin(a)).toFixed(1)},${(50 - r * Math.cos(a)).toFixed(1)}`;
+    const star = Array.from({ length: 16 }, (_, i) => pt(i * Math.PI / 8, i % 4 === 0 ? 48 : i % 2 ? 10 : 30)).join(' ');
+    return `<svg class="ho-g-star" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <polygon points="${star}" fill="currentColor"/>
+    </svg>`;
+}
+
 const hoInitial = name => (String(name || '').trim().match(/\p{L}/u) || [''])[0].toUpperCase();
 
 // The handout as a sheet. ink: a plain white sheet that saves printer ink.
@@ -567,6 +718,39 @@ function handoutSheetHtml(h, ink = false) {
                 </div>`).join('')}
             </div>`);
     }
+    if (h.t === 'guild') {
+        const label = text => text ? `<div class="ho-g-label">${hoEsc(text)}</div>` : '';
+        const line = (lab, v) => `<div class="ho-g-field">${label(lab)}<div class="ho-hand ho-g-line">${hoEsc(v) || '&nbsp;'}</div></div>`;
+        const grades = [1, 2, 3, 4].filter(i => h['grade' + i]).map(i =>
+            `<span class="ho-g-grade"><span class="ho-g-box${h.grade === String(i) ? ' ho-g-ticked' : ''}" aria-hidden="true"></span>${hoEsc(h['grade' + i])}</span>`).join('');
+        const clerk = [1, 2, 3, 4].map(i => [h[`c${i}Label`], h['c' + i]]).filter(([l, v]) => l || v);
+        return sheet('guild', `
+            <span class="ho-g-hole" aria-hidden="true"></span>
+            <div class="ho-g-head">
+                ${hoCompassSvg()}
+                <div class="ho-g-title">
+                    ${h.name ? `<div class="ho-g-name">${hoEsc(h.name)}</div>` : ''}
+                    ${h.sub ? `<div class="ho-g-sub">${hoEsc(h.sub)}</div>` : ''}
+                </div>
+                ${h.noLabel || h.no ? `<div class="ho-g-no">${label(h.noLabel)}${h.no ? `<div class="ho-g-num">${hoEsc(h.no)}</div>` : ''}</div>` : ''}
+            </div>
+            <div class="ho-g-pair">${line(h.byLabel, h.by)}${line(h.placeLabel, h.place)}</div>
+            <div class="ho-g-askwrap">
+                ${label(h.askLabel)}
+                <div class="ho-g-ask${h.stamp ? ' ho-g-stamped' : ''}">
+                    <div class="ho-hand ho-g-plea">${hoParas(h.ask)}</div>
+                    ${h.stamp ? `<div class="ho-g-stamp">${hoEsc(h.stamp)}</div>` : ''}
+                </div>
+            </div>
+            <div class="ho-g-pair ho-g-feerow">
+                ${line(h.feeLabel, h.fee)}
+                ${h.gradeLabel || grades ? `<div class="ho-g-field">${label(h.gradeLabel)}<div class="ho-g-grades">${grades}</div></div>` : ''}
+            </div>
+            ${clerk.length || h.clerkLabel ? `<div class="ho-g-clerk">${label(h.clerkLabel)}
+                <div class="ho-g-clerk-lines">${clerk.map(([l, v]) => `<div class="ho-g-sign">${l ? `<span class="ho-g-signlabel">${hoEsc(l)}</span>` : ''}<span class="ho-hand ho-g-line">${hoEsc(v) || '&nbsp;'}</span></div>`).join('')}</div>
+            </div>` : ''}
+            ${h.foot ? `<div class="ho-g-foot">${hoEsc(h.foot)}</div>` : ''}`);
+    }
     if (h.t === 'prices') {
         return sheet('prices', `
             <div class="ho-prices-name">${hoEsc(h.name || 'Price List')}</div>
@@ -609,6 +793,26 @@ function handoutText(h) {
         if (h.note) lines.push(h.note);
         lines.push('');
         h.items.filter(i => i.name || i.price).forEach(i => lines.push(`- ${i.name}${i.note ? ` (${i.note})` : ''}${i.price ? `: ${formatCoins(i.price, true)}` : ''}`));
+        if (h.foot) lines.push('', h.foot);
+    } else if (h.t === 'guild') {
+        // "Request No. 0412", "Filed by: …"
+        const lab = (l, v) => l && v ? `${l}${/[.:]$/.test(l) ? '' : ':'} ${v}` : l || v;
+        if (h.name) lines.push(h.name.toUpperCase());
+        if (h.sub) lines.push(h.sub);
+        if (h.noLabel || h.no) lines.push(lab(h.noLabel, h.no));
+        lines.push('');
+        [[h.byLabel, h.by], [h.placeLabel, h.place]].forEach(([l, v]) => { if (l || v) lines.push(lab(l, v)); });
+        if (h.askLabel) lines.push('', `${h.askLabel}:`);
+        if (h.ask.trim()) lines.push(h.askLabel ? h.ask.trim() : `\n${h.ask.trim()}`);
+        if (h.stamp) lines.push(`[${h.stamp.toUpperCase()}]`);
+        lines.push('');
+        if (h.feeLabel || h.fee) lines.push(lab(h.feeLabel, h.fee));
+        const grades = [1, 2, 3, 4].filter(i => h['grade' + i]).map(i => `[${h.grade === String(i) ? 'x' : ' '}] ${h['grade' + i]}`).join(' ');
+        if (h.gradeLabel || grades) lines.push(lab(h.gradeLabel, grades));
+        const clerk = [1, 2, 3, 4].map(i => [h[`c${i}Label`], h['c' + i]]).filter(([l, v]) => l || v);
+        if (h.clerkLabel) lines.push('', `${h.clerkLabel}:`);
+        else if (clerk.length) lines.push('');
+        clerk.forEach(([l, v]) => lines.push(`${l ? `${l}: ` : ''}${v || '____________'}`));
         if (h.foot) lines.push('', h.foot);
     }
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();

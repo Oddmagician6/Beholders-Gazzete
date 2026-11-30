@@ -867,6 +867,39 @@ function rollOneShot(seed, opts = {}, set = {}, pins = {}) {
 }
 
 // ── Helpers for pages ────────────────────────────────────
+// A kept hook's or road's pins from its set= token (B1031): hook.<seed>.<site kind>, road.<seed>.<terrain>.<site kind>.<band or none>.
+function osReadPin(id, rest) {
+    const ok = v => /^[a-z0-9-]{1,40}$/.test(v || '');
+    if (id === 'hook' && ok(rest[0])) return { kind: rest[0] };
+    if (id === 'road' && ok(rest[0]) && ok(rest[1]) && ok(rest[2])) return { terrain: rest[0], kind: rest[1], band: rest[2] === 'none' ? null : rest[2] };
+    return null;
+}
+
+// A link's set= value -> { set: { part: seed }, pin: { part: pins } } (the One-Shot page and the Handout Maker read it alike).
+function osParseSet(text) {
+    const set = {}, pin = {};
+    String(text || '').split(',').forEach(t => {
+        const [id, seed, ...rest] = t.split('.');
+        if (!OS_PARTS.includes(id) || !parseSeed(seed)) return;
+        set[id] = seed;
+        const p = osReadPin(id, rest);
+        if (p) pin[id] = p;
+    });
+    return { set, pin };
+}
+
+// An article (articles.json) as the engine's `given`, or null when it has no campaign block.
+function osArticleGiven(a) {
+    const c = a && !a.real && a.campaign;
+    if (!c) return null;
+    return {
+        article: { id: a.id, title: a.title },
+        title: c.hook && c.hook.title, hook: c.hook && c.hook.text,
+        npc: c.npc || null, place: c.location && c.location.name, placeText: c.location && c.location.text, tavern: !!(c.location && c.location.tavern),
+        rumor: c.rumor
+    };
+}
+
 // Every monster in the adventure once, strongest first (for the stat block appendix).
 function osMonsters(o) {
     const ids = new Set();

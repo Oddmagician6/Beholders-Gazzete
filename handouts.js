@@ -1,9 +1,11 @@
 /* ============================================
    HANDOUT MAKER PAGE (F48)
    The form and live preview for handout-engine.js. One handout of each type is kept
-   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices } }),
+   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices, guild } }),
    so switching types or reloading keeps what you typed.
-   URL: ?t=<type>[&from=npc|quest|shop&seed=…&<that tool's own keys>]. A link with a roll
+   A field marked keep (a guild's name, labels, and grades) is the sheet's own wording: filling a
+   handout from a roll or a link leaves it as you set it, and it doesn't count as an edit.
+   URL: ?t=<type>[&from=npc|quest|shop|oneshot&seed=…&<that tool's own keys>]. A link with a roll
    fills the handout from it, unless that handout was already filled from the same roll
    (then your edits stay). If you've edited that handout, the link's roll waits behind a
    Replace / Keep choice (hoPending). A filled handout keeps its roll as src, and the address bar
@@ -44,10 +46,52 @@ function hoSave() {
 
 const hoForm = () => ho.forms[ho.t];
 
-function hoIsBlank(t) {
-    const { src, ...a } = ho.forms[t];
-    const { src: s2, ...b } = handoutBlank(t);
-    return JSON.stringify(a) === JSON.stringify(b);
+// A filled handout with the sheet's own wording (its keep fields) as the form of that type has it now.
+function hoWithWords(t, h) {
+    if (!h) return h;
+    const words = HANDOUT_FIELDS[t].filter(f => f.keep);
+    return words.length ? { ...h, ...Object.fromEntries(words.map(f => [f.k, ho.forms[t][f.k]])) } : h;
+}
+
+// One-shot links (F77) replay through oneshot-engine.js and the engines it needs, which only the
+// One-Shot page loads: they come in here on demand, with the article a link's art= names.
+const HO_ONESHOT_SCRIPTS = ['travel-engine.js', 'faction-engine.js', 'history-engine.js', 'tavern-engine.js', 'town-engine.js',
+    'site-engine.js', 'loot-data.js', 'loot-engine.js', 'oneshot-engine.js'];
+let hoOneShotLoad = null;
+
+function hoLoadOneShot() {
+    if (typeof rollOneShot === 'function') return Promise.resolve(true);
+    hoOneShotLoad = hoOneShotLoad || Promise.all(HO_ONESHOT_SCRIPTS.map(src => new Promise(done => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = false;   // run in this order
+        s.onload = () => done(true);
+        s.onerror = () => done(false);
+        document.body.appendChild(s);
+    }))).then(ok => ok.every(Boolean));
+    return hoOneShotLoad;
+}
+
+// Ready every one-shot roll in play (the address bar's, the saved handouts'), so the page can replay them.
+async function hoReadyOneShots() {
+    const links = [location.search, ...Object.values(ho.forms).map(h => h.src || '')]
+        .map(q => new URLSearchParams(q)).filter(p => p.get('from') === 'oneshot');
+    if (!links.length || !(await hoLoadOneShot())) return;
+    const arts = [...new Set(links.map(p => p.get('art')).filter(a => /^[a-z0-9][a-z0-9-]{0,99}$/.test(a || '') && !Object.hasOwn(hoOneShotGiven, a)))];
+    if (!arts.length) return;
+    try {
+        const list = await (await fetch('articles.json')).json();
+        const all = Array.isArray(list) ? list : list.articles || [];
+        arts.forEach(id => { hoOneShotGiven[id] = osArticleGiven(all.find(a => a.id === id)); });
+    } catch (e) {
+        // Offline: the adventure rolls without its article, as the One-Shot page does then.
+    }
+}
+
+// all: the sheet's own wording (keep fields) counts too; else only what a roll would fill.
+function hoIsBlank(t, all = false) {
+    const strip = h => { const { src, ...rest } = h; if (!all) HANDOUT_FIELDS[t].forEach(f => { if (f.keep) delete rest[f.k]; }); return rest; };
+    return JSON.stringify(strip(ho.forms[t])) === JSON.stringify(strip(handoutBlank(t)));
 }
 
 function hoFlash(text) {
@@ -107,7 +151,7 @@ function hoApplyUrl() {
     hoPending = null;
     if (src && fills.includes(t) && ho.forms[t].src !== src.query) {
         const made = handoutSource(src);
-        const h = handoutFromSource(t, made);
+        const h = hoWithWords(t, handoutFromSource(t, made));
         if (!h) hoFlash('⚠️ That link names a roll this page could not rebuild.');
         // A handout you've typed into isn't replaced by a link without asking (B387): the link's roll waits.
         else if (!hoIsBlank(t) && hoIsEdited()) hoPending = { t, h, src: made, query: src.query };
@@ -131,19 +175,28 @@ function hoRenderPending() {
 }
 
 // ── Form ──────────────────────────────────────────────────
-function hoFieldHtml(f, v, id) {
+// A picker's option text: a named option shows the field that names it (a guild's grade names).
+const hoOptionText = (f, i, h) => f.named && i > 0 && h && h[f.named[i - 1]] ? `${f.options[i][1]}: ${h[f.named[i - 1]]}` : f.options[i][1];
+
+function hoFieldHtml(f, v, id, h) {
     const label = `<label for="${id}">${hoEsc(f.label)}</label>`;
     if (f.check) return `<div class="ho-f"><label class="ho-f-check"><input type="checkbox" id="${id}" data-k="${f.k}"${v ? ' checked' : ''}> ${hoEsc(f.label)}</label></div>`;
-    if (f.options) return `<div class="ho-f">${label}<select id="${id}" data-k="${f.k}">${f.options.map(([o, l]) => `<option value="${hoEsc(o)}"${o === v ? ' selected' : ''}>${hoEsc(l)}</option>`).join('')}</select></div>`;
+    if (f.options) return `<div class="ho-f">${label}<select id="${id}" data-k="${f.k}">${f.options.map(([o], i) => `<option value="${hoEsc(o)}"${o === v ? ' selected' : ''}>${hoEsc(hoOptionText(f, i, h))}</option>`).join('')}</select></div>`;
     if (f.gp) return `<div class="ho-f">${label}<input type="number" id="${id}" data-k="${f.k}" min="0" max="${HANDOUT_GP_MAX}" step="any" inputmode="decimal" value="${v || ''}" placeholder="0"><span class="ho-coins" data-coins="${id}">${v ? '= ' + formatCoins(v) : ''}</span></div>`;
     if (f.area) return `<div class="ho-f">${label}<textarea id="${id}" data-k="${f.k}" maxlength="${f.max}" rows="${f.rows || 3}">${hoEsc(v)}</textarea></div>`;
     return `<div class="ho-f">${label}<input type="text" id="${id}" data-k="${f.k}" maxlength="${f.max}" value="${hoEsc(v)}"></div>`;
 }
 
+// The folded "Labels and wording" part stays open or shut across redraws (not saved).
+let hoWordsOpen = false;
+
 function hoRenderForm() {
-    const h = hoForm(), list = HANDOUT_LISTS[ho.t];
+    const h = hoForm(), list = HANDOUT_LISTS[ho.t], fields = HANDOUT_FIELDS[ho.t], more = fields.filter(f => f.more);
     let html = `<h2>${HANDOUT_TYPES[ho.t].icon} ${HANDOUT_TYPES[ho.t].label}</h2>`
-        + HANDOUT_FIELDS[ho.t].map(f => hoFieldHtml(f, h[f.k], `ho-${f.k}`)).join('');
+        + fields.filter(f => !f.more).map(f => hoFieldHtml(f, h[f.k], `ho-${f.k}`, h)).join('');
+    if (more.length) html += `<details class="ho-words" id="ho-words"${hoWordsOpen ? ' open' : ''}><summary>✏️ Labels and wording</summary>
+        <p class="ho-words-note">Every word printed on the sheet. 🎲 Roll One and links leave these as you set them; 🧽 Clear puts them back.</p>
+        ${more.map(f => hoFieldHtml(f, h[f.k], `ho-${f.k}`, h)).join('')}</details>`;
     if (list) {
         const rows = h[list.key];
         html += `<div class="ho-${list.key}">${rows.map((r, i) => `
@@ -216,10 +269,10 @@ function hoSetType(t) {
 // A new roll of the kind this handout is filled from.
 function hoRoll() {
     const party = typeof loadParty === 'function' ? loadParty() : [];
-    const from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop' }[ho.t];
+    const from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest' }[ho.t];
     const q = new URLSearchParams({ from, seed: newSeed() });
     if (from === 'quest' && party.length) { q.set('lvl', partyLevel(party)); q.set('n', Math.min(8, party.length)); }
-    const h = handoutFromSource(ho.t, handoutSource(handoutSourceParams(q)));
+    const h = hoWithWords(ho.t, handoutFromSource(ho.t, handoutSource(handoutSourceParams(q))));
     if (!h) { hoFlash('⚠️ The roll failed. Try again.'); return; }
     ho.forms[ho.t] = h;
     if (hoPending && hoPending.t === ho.t) hoPending = null;
@@ -227,7 +280,7 @@ function hoRoll() {
 }
 
 function hoFillFrom(t, src) {
-    const h = handoutFromSource(t, handoutSource(handoutSourceParams(new URLSearchParams(src))));
+    const h = hoWithWords(t, handoutFromSource(t, handoutSource(handoutSourceParams(new URLSearchParams(src)))));
     if (h) ho.forms[t] = h;
     return !!h;
 }
@@ -256,7 +309,8 @@ function hoCopyLink() {
 function hoIsEdited() {
     const h = hoForm();
     if (!h.src) return true;
-    const fresh = handoutFromSource(ho.t, handoutSource(handoutSourceParams(new URLSearchParams(h.src))));
+    // The sheet's own wording (keep fields) isn't part of the roll, so changing it isn't an edit.
+    const fresh = hoWithWords(ho.t, handoutFromSource(ho.t, handoutSource(handoutSourceParams(new URLSearchParams(h.src)))));
     return !fresh || JSON.stringify(fresh) !== JSON.stringify(h);
 }
 
@@ -275,6 +329,10 @@ function hoOnInput(e) {
         const hint = document.querySelector(`[data-coins="${el.id}"]`);
         if (hint) hint.textContent = target[f.k] ? '= ' + formatCoins(target[f.k]) : '';
     }
+    if (!row) fields.filter(p => p.named && p.named.includes(f.k)).forEach(p => {
+        const sel = document.getElementById(`ho-${p.k}`);
+        if (sel) [...sel.options].forEach((o, i) => { o.textContent = hoOptionText(p, i, h); });
+    });
     hoRenderPreview();
     hoSave();
 }
@@ -320,14 +378,16 @@ function hoOnSourceClick(e) {
 }
 
 // ── Init ──────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('ho-types').innerHTML = HO_TYPES.map(t =>
         `<button type="button" data-t="${t}" aria-pressed="false">${HANDOUT_TYPES[t].icon} ${HANDOUT_TYPES[t].label}</button>`).join('');
 
     hoLoad();
+    await hoReadyOneShots();
     hoApplyUrl();
     hoRender(false);
+    document.getElementById('ho-form').addEventListener('toggle', e => { if (e.target.id === 'ho-words') hoWordsOpen = e.target.open; }, true);
 
     document.getElementById('ho-types').addEventListener('click', e => {
         const b = e.target.closest('button[data-t]');
@@ -358,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hoPending && hoPending.t === ho.t) hoPending = null;
         hoRender(true);
         hoFlash('🧽 Cleared.');
-    }, !hoIsBlank(ho.t), '⚠️ Click again to clear'));
+    }, !hoIsBlank(ho.t, true), '⚠️ Click again to clear'));
     document.getElementById('ho-ink').addEventListener('change', e => {
         ho.ink = e.target.checked;
         hoRenderPreview();
@@ -366,8 +426,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Back/Forward: another type, or another roll.
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', async () => {
         hoDisarm();
+        await hoReadyOneShots();
         hoApplyUrl();
         hoRender(null);
     });

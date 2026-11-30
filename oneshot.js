@@ -25,13 +25,6 @@ function osSetToken(id) {
     return [id, os.set[id], ...tail].join('.');
 }
 
-function osReadPin(id, rest) {
-    const ok = v => /^[a-z0-9-]{1,40}$/.test(v || '');
-    if (id === 'hook' && ok(rest[0])) return { kind: rest[0] };
-    if (id === 'road' && ok(rest[0]) && ok(rest[1]) && ok(rest[2])) return { terrain: rest[0], kind: rest[1], band: rest[2] === 'none' ? null : rest[2] };
-    return null;
-}
-
 function esc(s) {
     return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -85,15 +78,7 @@ function osFromUrl() {
     os.len = Object.hasOwn(OS_LENGTHS, q.get('len')) ? q.get('len') : 'standard';
     os.tone = Object.hasOwn(OS_TONES, q.get('tone')) ? q.get('tone') : '';
     os.kind = Object.hasOwn(SITE_KINDS, q.get('kind')) ? q.get('kind') : '';
-    os.set = {};
-    os.pin = {};
-    (q.get('set') || '').split(',').forEach(t => {
-        const [id, seed, ...rest] = t.split('.');
-        if (!OS_PARTS.includes(id) || !parseSeed(seed)) return;
-        os.set[id] = seed;
-        const pin = osReadPin(id, rest);
-        if (pin) os.pin[id] = pin;
-    });
+    ({ set: os.set, pin: os.pin } = osParseSet(q.get('set')));
     os.lock = [...new Set((q.get('lock') || '').split(',').filter(id => OS_PARTS.includes(id)))];
     // A kept part with no seed of its own in the link keeps the one it rolled from, so Roll New leaves it (B988).
     os.lock.forEach(id => { if (!os.set[id]) os.set[id] = deriveSeed(os.seed, id); });
@@ -106,15 +91,7 @@ async function osLoadArticle(id) {
     try {
         const res = await fetch('articles.json');
         const list = await res.json();
-        const a = (Array.isArray(list) ? list : list.articles || []).find(x => x.id === id);
-        const c = a && !a.real && a.campaign;
-        if (!c) return null;
-        return {
-            article: { id: a.id, title: a.title },
-            title: c.hook && c.hook.title, hook: c.hook && c.hook.text,
-            npc: c.npc || null, place: c.location && c.location.name, placeText: c.location && c.location.text, tavern: !!(c.location && c.location.tavern),
-            rumor: c.rumor
-        };
+        return osArticleGiven((Array.isArray(list) ? list : list.articles || []).find(x => x.id === id));
     } catch (e) {
         return false;
     }
@@ -277,6 +254,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('os-print').addEventListener('click', osPrint);
     document.getElementById('os-save').addEventListener('click', saveToNotebook);
     document.getElementById('os-site').addEventListener('click', () => { location.href = osSiteLink(os.data); });
+    // The patron's guild request slip (F77). Only the D&D page has the button: the Handout Maker replays D&D rolls.
+    const handout = document.getElementById('os-handout');
+    if (handout && typeof ruleLinkOk === 'function' && !ruleLinkOk('handouts')) handout.hidden = true;
+    else if (handout) handout.addEventListener('click', () => { location.href = `handouts?${paramsQuery({ t: 'guild', from: 'oneshot', ...osSaveParams() })}`; });
     window.addEventListener('popstate', async () => {
         const art = os.art;
         osFromUrl();
