@@ -2,7 +2,8 @@
    WORLDBUILDER: SITES TAB (F39)
    A keyed adventure site from site-engine.js (rollSite): its story, a map (SVG), and a
    key to every room (feature, foes, trap, exits), with the hoard in the last room. Each
-   fight opens in the Toolbox's Encounter tab, and the hoard in the Loot generator.
+   fight opens in the Toolbox's Encounter tab, and the hoard in the Loot generator (and a treasure
+   map to it in the Handout Maker).
    The map downloads as a PNG battle map on a 5-foot grid (map-export.js), or opens in the
    Battlemap Builder to finish by hand (battlemap-engine.js, loaded on the click).
    "Use the History tab's history" dates the site to one of its ages (the History tab's
@@ -131,6 +132,13 @@ function siteHoardLink(s) {
     return 'loot-generator?' + new URLSearchParams({ tab: 'hoard', ...at, 'hoard-source': s.hoard.source, seed: s.hoard.seed, kept: s.hoard.container }).toString();
 }
 
+// A treasure map to the hoard in the Handout Maker (F81): the site as rolled (its options resolved).
+function siteHandoutLink(s) {
+    const q = new URLSearchParams({ t: 'map', from: 'site', seed: s.seed, kind: s.kind, size: s.size, level: s.level, party: s.party });
+    if (siteState.hold) q.set('hold', siteState.hold);
+    return 'handouts?' + q.toString();
+}
+
 function siteHistoryLink(ai) {
     const h = siteState.his;
     const params = new URLSearchParams({ tab: 'history', seed: h.seed });
@@ -169,7 +177,8 @@ function siteRoomHTML(s, i) {
     const tags = [r.fight ? '⚔️ fight' : '', r.trap ? '⚠️ trap' : '', last ? '💎 hoard' : ''].filter(Boolean);
     const links = [
         r.fight ? `<a class="btn" href="${esc(siteFightLink(s, r.fight))}">⚔️ Run this fight</a>` : '',
-        last ? `<a class="btn" href="${esc(siteHoardLink(s))}">💎 Open the hoard</a>` : ''
+        last ? `<a class="btn" href="${esc(siteHoardLink(s))}">💎 Open the hoard</a>` : '',
+        last && ruleLinkOk(siteHandoutLink(s)) ? `<a class="btn" href="${esc(siteHandoutLink(s))}" title="A torn treasure map to this hoard, with a riddle and a note on the back, ready to print">🗺️ Make a Treasure Map</a>` : ''
     ].filter(Boolean);
     return `<section class="wb-block site-room${last ? ' site-end' : ''}" id="site-r${r.n}" tabindex="-1">
         <h4><span class="site-n">${r.n}</span> ${esc(r.name)}${tags.map(t => `<span class="wb-tag">${t}</span>`).join('')}</h4>

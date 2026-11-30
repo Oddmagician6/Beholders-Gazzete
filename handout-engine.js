@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER (F48): player handouts, page-free.
    Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), shop
-   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), cipher notes (F79, with an optional key sheet), and decrees (F80, a town ruler's order, sealed). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
+   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), cipher notes (F79, with an optional key sheet), decrees (F80, a town ruler's order, sealed), and treasure maps (F81, a torn scrap with a drawn map, a clue, and a note on the back). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
    has, handoutClean() trims anything (a save, a backup) to that shape, handoutSheetHtml()
    draws it in the parchment style of handouts.css (escaped, so typed text is safe), and
    handoutText() is the plain text for Copy.
@@ -13,7 +13,7 @@
    quest-engine.js; shops need market-data.js, names-data.js, shop-engine.js; one-shots need
    oneshot-engine.js and the engines it lists (the Handout Maker loads them when a link names one).
    Towns need pantheon-engine.js, faction-engine.js, tavern-engine.js, town-engine.js, and classifieds.js for a
-   broadsheet's small ads, with rumors.json in hoRumorList (loaded the same way).
+   broadsheet's small ads, with rumors.json in hoRumorList (loaded the same way). Sites need history-engine.js and site-engine.js.
    The tables here are the Gazette's own.
    ============================================ */
 
@@ -25,7 +25,8 @@ const HANDOUT_TYPES = {
     guild: { icon: '🧭', label: 'Guild Request' },
     paper: { icon: '📰', label: 'Broadsheet' },
     cipher: { icon: '🔐', label: 'Cipher Note' },
-    decree: { icon: '📯', label: 'Decree' }
+    decree: { icon: '📯', label: 'Decree' },
+    map: { icon: '🗺️', label: 'Treasure Map' }
 };
 
 // The woodcuts in img/woodcut/ a broadsheet's lead story and ads can carry, as [value, label] picker options.
@@ -163,6 +164,23 @@ const HANDOUT_FIELDS = {
         { k: 'ribbon', label: 'A ribbon under the seal', check: true },
         { k: 'foot', label: 'Small print', max: 200 },
         { k: 'byLabel', label: 'Above the name', max: 40, keep: true, more: true }
+    ],
+    // F81: a torn scrap with a drawing (its shape numbered, so a link redraws it), three landmarks, an X, a clue,
+    // and a note on its back (a second panel).
+    map: [
+        { k: 'head', label: 'Top line', max: 60 },
+        { k: 'drawing', label: 'Drawing', options: [['dungeon', 'A dungeon corner'], ['coast', 'A stretch of coast'], ['', 'No drawing']] },
+        { k: 'shape', label: 'Which drawing', options: Array.from({ length: 40 }, (_, i) => [String(i + 1), `Drawing ${i + 1}`]) },
+        { k: 'mark1', label: 'Landmark 1 (the way in)', max: 28 },
+        { k: 'mark2', label: 'Landmark 2 (on the way)', max: 28 },
+        { k: 'mark3', label: 'Landmark 3 (by the X)', max: 28 },
+        { k: 'x', label: 'X marks the spot', check: true },
+        { k: 'compass', label: 'A compass star', check: true, keep: true },
+        { k: 'clue', label: 'The clue', max: 300, area: true, rows: 3 },
+        { k: 'back', label: 'A note on the back (a second panel)', check: true },
+        { k: 'backText', label: 'The note on the back', max: 700, area: true, rows: 5 },
+        { k: 'backSign', label: 'Signed', max: 60 },
+        { k: 'backLabel', label: 'Above the note on the back', max: 40, keep: true, more: true }
     ]
 };
 
@@ -247,7 +265,8 @@ function handoutBlank(t) {
         guild: HANDOUT_GUILD_WORDS,
         paper: { name: 'The Town Crier', price: 'One copper', cols: '3', ears: true, adsLabel: 'Notices & Advertisements' },
         cipher: { code: 'caesar', shift: '3', keyLabel: 'The key (for the DM)', plainLabel: 'The message reads' },
-        decree: { head: 'Proclamation', seal: 'red', ribbon: true, byLabel: 'By order of' }
+        decree: { head: 'Proclamation', seal: 'red', ribbon: true, byLabel: 'By order of' },
+        map: { drawing: 'dungeon', shape: '1', x: true, compass: true, backLabel: 'On the back' }
     }[t];
     return handoutClean(t, start);
 }
@@ -268,7 +287,9 @@ const HANDOUT_SOURCES = {
     // A Worldbuilder town (F78): the Town tab's own keys, its linked pantheon's, and its continent's (kept only for the
     // link back), plus gov=, the rule a continent's realm gave it (rollTown's opts.govs), so no continent needs rolling here.
     town: { icon: '🏘️', label: 'town', fills: ['paper', 'decree'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
-        'cont', 'csize', 'cland', 'cnat', 'ctown'], text: [], page: 'worldbuilder?tab=town' }
+        'cont', 'csize', 'cland', 'cnat', 'ctown'], text: [], page: 'worldbuilder?tab=town' },
+    // A Worldbuilder site (F81): the Sites tab's own keys (hold= is who should hold it, from the Continent's lairs).
+    site: { icon: '🏚️', label: 'site', fills: ['map'], keys: ['kind', 'size', 'level', 'party', 'hold'], text: [], page: 'worldbuilder?tab=sites' }
 };
 
 // rumors.json's rumors, which a town's rumors are draws into (the Handout Maker fetches them before it replays a town link).
@@ -369,6 +390,15 @@ function handoutSource(src) {
                 pantheon = rollPantheon(gods, g);
             }
             return { ...src, town, ctx: { factions: townFactions(town), pantheon, realm: null }, title: town.name };
+        }
+        if (src.from === 'site') {
+            if (typeof rollSite !== 'function') return null;
+            // As the Sites tab reads its address (applySiteUrl): rollSite takes any kind or size it knows and clamps the rest.
+            const hold = p.get('hold'), kind = p.get('kind'), size = p.get('size');
+            const site = rollSite(src.seed, { kind: Object.hasOwn(SITE_KINDS, kind) ? kind : '', size: Object.hasOwn(SITE_SIZES, size) ? size : '',
+                level: hoOption(p.get('level'), 20, 3), party: hoOption(p.get('party'), 8, 4),
+                bands: hold && Object.hasOwn(ENC_BAND_BY_KEY, hold) ? [hold] : null });
+            return { ...src, site, title: site.name };
         }
     } catch (e) {
         return null;
@@ -957,6 +987,60 @@ function hoDecreeFromTown(tw, ctx) {
     };
 }
 
+// ── Treasure maps (F81): a site's hoard, drawn on a torn scrap ──
+// In these lines {site} (the site's name, "the" lowered), {first}/{mid}/{end} (its rooms, the way in to the hoard's),
+// {where} (where the hoard lies, as the site's key says: "in a cellar under a trapdoor"), and {n} (how many rooms).
+const HANDOUT_MAP_HEADS = ['{Site}', 'The Way to {site}', 'What Lies in {site}', 'Here It Lies', 'For Whoever Comes After', 'Mine, Not Yours', ''];
+const HANDOUT_MAP_CLUES = [
+    'In by {first}, down to {end}. It lies {where}.',
+    'Count {n} rooms from the way in. In the last, it lies {where}.',
+    'Not the first door, nor the second. Past {mid}, to {end}. It lies {where}.',
+    'Follow the line and nowhere else. It lies {where}.',
+    'Where the line ends, the dark begins. It lies {where}.',
+    'They guard the door, not the floor. In {end} it lies {where}.',
+    'Go quiet past {mid}. What you want lies {where}.'
+];
+// The coast's own landmarks: where you land, and something inland on the way.
+const HANDOUT_MAP_SHORES = ['The landing', 'Gull Rock', 'Old jetty', 'Black sand', 'Seal rocks', 'Driftwood cove', 'The broken mast', 'Smugglers\' steps'];
+const HANDOUT_MAP_INLAND = ['Three pines', 'Dead tree', 'Standing stone', 'The dry well', 'Twin hills', 'Hanged man\'s oak', 'Fallen arch', 'Cairn'];
+const HANDOUT_MAP_COAST = ['seacave', 'shipwreck', 'lighthouse'];
+// The note on the back, from whoever drew it.
+const HANDOUT_MAP_OPEN = ['If you are reading this, I did not make it out.', 'I drew this for my brother. If he is gone too, it is yours.',
+    'Learn this by heart, then burn it.', 'Whoever finds this: go carefully.', 'I went in with five. I came out alone.', 'Do not sell this map. I mean it.'];
+const HANDOUT_MAP_GOT = ['I got as far as {mid} before I ran.', 'We camped in {mid}. Do not.', 'I lost the others in {mid}.', 'I saw it from {mid}, and that was enough.'];
+const HANDOUT_MAP_TRAP = ['Mind {trap}: it is trapped.', 'There is a trap in {trap}. I found it the hard way.', 'Walk the edges of {trap}. Something in the floor.'];
+const HANDOUT_MAP_CLOSE = ['Take what you can carry and run.', 'Leave a share for my widow.', 'Do not go at night.', 'Good luck. You will need it.', 'If you get rich, light a candle for me.', ''];
+const HANDOUT_MAP_SIGNS = ['T.', 'The last of the Red Lanterns', 'Wil', 'Mags, who should have stayed home', 'Brother Ennick', 'Jory Half-hand', 'A friend', 'Corra of the Long Road', ''];
+
+// A room's name on a map ("The stair down" -> "Stair down"), or '' when it won't fit a landmark.
+const hoMapRoom = name => { const t = hoCap(String(name || '').replace(/^the\s+/i, '')); return t.length <= 28 ? t : ''; };
+const hoMapThe = name => String(name || '').replace(/^The\s/, 'the ');
+
+// A site's treasure map: its rooms as landmarks, the hoard's hiding place in the clue, and a note from
+// someone who went in, naming who holds the place and a trap on the way. Runs inside a withSeed.
+function hoMapFromSite(s) {
+    const rooms = s.rooms, n = rooms.length, end = rooms[n - 1], mid = rooms[Math.floor(n / 2)];
+    const coast = HANDOUT_MAP_COAST.includes(s.kind);
+    const fill = t => t.replace(/\{Site\}/g, s.name).replace(/\{site\}/g, hoMapThe(s.name)).replace(/\{first\}/g, hoMapThe(rooms[0].name))
+        .replace(/\{mid\}/g, hoMapThe(mid.name)).replace(/\{end\}/g, hoMapThe(end.name)).replace(/\{where\}/g, s.hoard.container).replace(/\{n\}/g, n);
+    const marks = coast ? [randomArray(HANDOUT_MAP_SHORES), randomArray(HANDOUT_MAP_INLAND), hoMapRoom(s.name) || hoMapRoom(end.name)]
+        : [hoMapRoom(rooms[0].name), hoMapRoom(mid.name), hoMapRoom(end.name)];
+    // Who holds it now: the boss room's band leads it, else something stronger took the last room.
+    const last = end.fight, theirs = !last || last.band === s.band;
+    const leader = theirs && s.boss && s.boss.leader && s.boss.leader.name ? `, and ${s.boss.leader.name} leads them` : '';
+    const held = theirs ? `It is held by ${siteHolder(s)}${leader}.` : `It is held by ${siteHolder(s)}, and something worse has the last room.`;
+    const trapped = rooms.slice(0, -1).filter(r => r.trap);
+    const note = [randomArray(HANDOUT_MAP_OPEN), held, fill(randomArray(HANDOUT_MAP_GOT)),
+        trapped.length ? randomArray(HANDOUT_MAP_TRAP).replace('{trap}', hoMapThe(randomArray(trapped).name)) : '', randomArray(HANDOUT_MAP_CLOSE)];
+    const head = fill(randomArray(HANDOUT_MAP_HEADS));
+    return {
+        head: head.length <= 60 ? head : s.name.slice(0, 60), drawing: coast ? 'coast' : 'dungeon', shape: String(randomInt(1, 40)),
+        mark1: marks[0], mark2: marks[1], mark3: marks[2], x: true,
+        clue: fill(randomArray(HANDOUT_MAP_CLUES)), back: rand() < 0.75,
+        backText: note.filter(Boolean).join(' '), backSign: randomArray(HANDOUT_MAP_SIGNS)
+    };
+}
+
 // ── From a roll ───────────────────────────────────────────
 function hoNpcLook(n) {
     const sentence = t => { t = hoCap(String(t || '').trim()); return t && !/[.!?]$/.test(t) ? t + '.' : t; };
@@ -1066,6 +1150,8 @@ function handoutFromSource(t, src) {
             h = hoPaperFromTown(src.town, src.ctx);
         } else if (src.town && t === 'decree') {
             h = { ...hoDecreeFromTown(src.town, src.ctx), byLabel: 'By order of' };
+        } else if (src.site && t === 'map') {
+            h = hoMapFromSite(src.site);
         } else if (src.shop && t === 'prices') {
             const s = src.shop, def = SHOP_TYPES[s.type];
             h = {
@@ -1157,6 +1243,172 @@ const hoInitial = name => (String(name || '').trim().match(/\p{L}/u) || [''])[0]
 // A broadsheet's ads that have any words: [{ head, text, by, art }].
 const hoPaperAds = h => [1, 2].map(i => ({ head: h[`ad${i}Head`], text: h[`ad${i}Text`], by: h[`ad${i}By`], art: h[`ad${i}Art`] }))
     .filter(a => a.head || a.text.trim() || a.by);
+
+// ── Treasure map drawing (F81) ──
+// A seeded generator of the drawing's own, so drawing a sheet never moves the page's rolls.
+function hoMapRng(seed) {
+    let a = seed >>> 0;
+    return () => {
+        a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}
+const HO_MAP_W = 300, HO_MAP_H = 200;
+let hoMapHeight = HO_MAP_H;   // the drawing's height, as the last one drawn set it (a dungeon on fewer rows is shorter)
+const hoN = v => Number(v.toFixed(1));
+
+// A landmark's words at the first of its spots ([x, y], the baseline's middle) where they don't cover words already
+// placed (placed: their boxes), else where they cover only rooms, else at the first spot; kept inside the drawing.
+function hoMapLabel(text, spots, placed) {
+    if (!text || !spots.length) return '';
+    const half = text.length * 2.9 + 4;
+    const box = ([x, y]) => {
+        x = Math.max(half + 3, Math.min(HO_MAP_W - half - 3, x));
+        y = Math.max(12, Math.min(hoMapHeight - 4, y));
+        return { x, y, x0: x - half, x1: x + half, y0: y - 10, y1: y + 3 };
+    };
+    const clear = (b, all) => placed.every(o => !all && o.room || o.x1 <= b.x0 || b.x1 <= o.x0 || o.y1 <= b.y0 || b.y1 <= o.y0);
+    // Rooms (room: true) give way first: words over a wall still read, words over words don't.
+    const boxes = spots.map(box), b = boxes.find(x => clear(x, true)) || boxes.find(x => clear(x, false)) || boxes[0];
+    placed.push(b);
+    return `<text class="ho-m-label" x="${hoN(b.x)}" y="${hoN(b.y)}" text-anchor="middle">${hoEsc(text)}</text>`;
+}
+
+const hoMapX = (x, y) => `<path class="ho-m-x" d="M${hoN(x - 7)} ${hoN(y - 7)}L${hoN(x + 7)} ${hoN(y + 7)}M${hoN(x + 7)} ${hoN(y - 7)}L${hoN(x - 7)} ${hoN(y + 7)}"/>`;
+
+// A dungeon corner: 5-7 rooms grown on a 4 x 3 grid from the way in (an arrow on the left), joined by
+// passages, the dotted way through to the deepest room, where the X goes.
+function hoMapDungeon(h, r) {
+    const cols = 4, rows = 3, cw = 68, ch = 54, ox = 16, oy = 18;
+    const n = 5 + Math.floor(r() * 3);
+    const cells = [{ x: 0, y: Math.floor(r() * rows), p: -1, d: 0 }], taken = new Set([`0,${cells[0].y}`]);
+    while (cells.length < n) {
+        const opts = [];
+        cells.forEach((c, i) => [[1, 0], [0, 1], [0, -1], [-1, 0]].forEach(([dx, dy]) => {
+            const x = c.x + dx, y = c.y + dy;
+            if (x >= 0 && y >= 0 && x < cols && y < rows && !taken.has(`${x},${y}`)) opts.push([i, x, y, dx === 1 ? 4 : 1]);
+        }));
+        if (!opts.length) break;
+        let k = r() * opts.reduce((a, o) => a + o[3], 0), pick = opts[opts.length - 1];
+        for (const o of opts) { if ((k -= o[3]) < 0) { pick = o; break; } }
+        cells.push({ x: pick[1], y: pick[2], p: pick[0], d: cells[pick[0]].d + 1 });
+        taken.add(`${pick[1]},${pick[2]}`);
+    }
+    // Up to the top row the rooms use (the drawing is cropped to the rows it uses: hoMapSvg reads the height).
+    const top = Math.min(...cells.map(c => c.y));
+    taken.clear();
+    cells.forEach(c => { c.y -= top; taken.add(`${c.x},${c.y}`); });
+    const used = Math.max(...cells.map(c => c.y)) + 1;
+    cells.forEach(c => {
+        c.w = 38 + Math.floor(r() * 18); c.h = 26 + Math.floor(r() * 14);
+        c.cx = ox + c.x * cw + cw / 2; c.cy = oy + c.y * ch + ch / 2;
+    });
+    const deep = cells.reduce((b, c, i) => (c.d >= cells[b].d ? i : b), 0);
+    const path = [];
+    for (let i = deep; i >= 0; i = cells[i].p) path.unshift(cells[i]);
+    // Passages: two lines from wall to wall (rooms on the grid line up across or down).
+    const halls = cells.slice(1).map(c => {
+        const q = cells[c.p], [a, b] = c.x === q.x ? (c.y < q.y ? [c, q] : [q, c]) : (c.x < q.x ? [c, q] : [q, c]);
+        if (a.x === b.x) {
+            const y1 = a.cy + a.h / 2, y2 = b.cy - b.h / 2;
+            return `M${hoN(a.cx - 4)} ${hoN(y1)}V${hoN(y2)}M${hoN(a.cx + 4)} ${hoN(y1)}V${hoN(y2)}`;
+        }
+        const x1 = a.cx + a.w / 2, x2 = b.cx - b.w / 2;
+        return `M${hoN(x1)} ${hoN(a.cy - 4)}H${hoN(x2)}M${hoN(x1)} ${hoN(a.cy + 4)}H${hoN(x2)}`;
+    }).join('');
+    const start = cells[0], left = start.cx - start.w / 2;
+    // Rubble in a room off the way through, now and then.
+    const side = cells.filter(c => !path.includes(c));
+    const heap = side.length && r() < 0.7 ? side[Math.floor(r() * side.length)] : null;
+    const rubble = heap ? Array.from({ length: 5 }, () =>
+        `<circle cx="${hoN(heap.cx + (r() - 0.5) * heap.w * 0.6)}" cy="${hoN(heap.cy + (r() - 0.5) * heap.h * 0.5)}" r="${hoN(1 + r() * 1.6)}"/>`).join('') : '';
+    const midRoom = path.length >= 3 ? path[Math.floor(path.length / 2)] : side[0] || null;
+    const end = cells[deep];
+    // A landmark goes under its room or over it (in the order asked), first where no room is in the way,
+    // then anywhere it covers no other landmark. Rooms count as placed words, so labels keep off them.
+    const placed = cells.map(c => ({ room: true, x0: c.cx - c.w / 2, x1: c.cx + c.w / 2, y0: c.cy - c.h / 2, y1: c.cy + c.h / 2 }));
+    const label = (text, c, order) => {
+        if (!text || !c) return '';
+        const at = side => [c.cx, side > 0 ? c.cy + c.h / 2 + 11 : c.cy - c.h / 2 - 4];
+        const sides = [...order.filter(s => !taken.has(`${c.x},${c.y + s}`)), ...order.filter(s => taken.has(`${c.x},${c.y + s}`))];
+        // Then the same spots nudged left or right.
+        const spots = sides.map(at);
+        return hoMapLabel(text, [...spots, ...spots.flatMap(([x, y]) => [[x - 40, y], [x + 40, y]])], placed);
+    };
+    hoMapHeight = oy + used * ch + 22;
+    return `<path class="ho-m-hall" d="${halls}"/>
+        ${cells.map(c => `<rect class="ho-m-room" x="${hoN(c.cx - c.w / 2)}" y="${hoN(c.cy - c.h / 2)}" width="${c.w}" height="${c.h}" rx="1.5"/>`).join('')}
+        ${rubble ? `<g class="ho-m-dots">${rubble}</g>` : ''}
+        <path class="ho-m-hall" d="M3 ${hoN(start.cy)}H${hoN(left - 3)}M${hoN(left - 9)} ${hoN(start.cy - 5)}L${hoN(left - 3)} ${hoN(start.cy)}L${hoN(left - 9)} ${hoN(start.cy + 5)}"/>
+        <polyline class="ho-m-path" points="${[[left + 4, start.cy], ...path.slice(1).map(c => [c.cx, c.cy])].map(([x, y]) => `${hoN(x)},${hoN(y)}`).join(' ')}"/>
+        ${h.x ? hoMapX(end.cx, end.cy) : ''}
+        ${label(h.mark3, end, [1, -1])}
+        ${label(h.mark1, start, [1, -1])}
+        ${label(h.mark2, midRoom, [-1, 1])}`;
+}
+
+// A stretch of coast: the sea along the top with waves, a rock or two, the land below with hills and trees,
+// and the dotted way from the landing, past a landmark, to the X.
+function hoMapCoast(h, r) {
+    const base = 46 + r() * 22, freq = 1 + r() * 2.5, phase = r() * 6;
+    const pts = [];
+    for (let x = -10; x <= HO_MAP_W + 10; x += 16) pts.push([x, base + Math.sin(x / HO_MAP_W * Math.PI * freq + phase) * 13 + (r() - 0.5) * 12]);
+    const coastY = x => {
+        const i = Math.max(0, Math.min(pts.length - 2, Math.floor((x + 10) / 16))), [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+        return y1 + (y2 - y1) * (x - x1) / (x2 - x1);
+    };
+    let line = `M${pts[0][0]} ${hoN(pts[0][1])}`;
+    for (let i = 1; i < pts.length - 1; i++) line += `Q${pts[i][0]} ${hoN(pts[i][1])} ${hoN((pts[i][0] + pts[i + 1][0]) / 2)} ${hoN((pts[i][1] + pts[i + 1][1]) / 2)}`;
+    line += `L${pts[pts.length - 1][0]} ${hoN(pts[pts.length - 1][1])}`;
+    const lx = 36 + r() * 60, ly = coastY(lx) + 6;
+    const xx = 195 + r() * 75, xy = 140 + r() * 34;
+    const mx = (lx + xx) / 2 + (r() - 0.5) * 50, my = Math.min(165, Math.max(coastY((lx + xx) / 2) + 36, (ly + xy) / 2 + (r() - 0.5) * 40));
+    const way = `M${hoN(lx)} ${hoN(ly)}Q${hoN((lx + mx) / 2 + (r() - 0.5) * 30)} ${hoN((ly + my) / 2 + 10)} ${hoN(mx)} ${hoN(my)}T${hoN(xx)} ${hoN(xy)}`;
+    // Keep the marks off the way and the words.
+    const busy = [[lx, ly], [mx, my], [xx, xy], [(lx + mx) / 2, (ly + my) / 2], [(mx + xx) / 2, (my + xy) / 2], [lx, ly + 14], [mx, my - 10], [xx, xy + 18]];
+    const clear = (x, y, d) => busy.every(([bx, by]) => Math.hypot(bx - x, by - y) > d);
+    const waves = [], land = [];
+    for (let k = 0; k < 40 && waves.length < 6; k++) {
+        const x = 12 + r() * (HO_MAP_W - 34), y = 10 + r() * (coastY(x) - 26);
+        if (y > 8 && y < coastY(x) - 14 && waves.every(([wx, wy]) => Math.hypot(wx - x, wy - y) > 30)) waves.push([x, y]);
+    }
+    for (let k = 0; k < 80 && land.length < 9; k++) {
+        const x = 10 + r() * (HO_MAP_W - 20), y = coastY(x) + 20 + r() * (HO_MAP_H - coastY(x) - 30);
+        if (y < HO_MAP_H - 8 && clear(x, y, 26) && land.every(([gx, gy]) => Math.hypot(gx - x, gy - y) > 24)) land.push([x, y, r() < 0.5]);
+    }
+    const rx = 30 + r() * (HO_MAP_W - 60), ry = Math.max(10, coastY(rx) - 22 - r() * 12);
+    const placed = [];
+    return `<path class="ho-m-sea" d="${line}L${HO_MAP_W + 10} -10L-10 -10Z"/>
+        <path class="ho-m-coast" d="${line}"/>
+        ${waves.length ? `<path class="ho-m-mark" d="${waves.map(([x, y]) => `M${hoN(x)} ${hoN(y)}q4 -4 8 0t8 0`).join('')}"/>` : ''}
+        ${r() < 0.7 ? `<path class="ho-m-rock" d="M${hoN(rx - 7)} ${hoN(ry + 3)}q2 -7 7 -6q6 -1 7 6z"/>` : ''}
+        ${land.length ? `<path class="ho-m-mark" d="${land.map(([x, y, hill]) => hill ? `M${hoN(x - 8)} ${hoN(y)}q8 -11 16 0` : `M${hoN(x)} ${hoN(y)}v-6m-4 -4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0`).join('')}"/>` : ''}
+        <path class="ho-m-path" d="${way}"/>
+        ${h.x ? hoMapX(xx, xy) : `<circle class="ho-m-dot" cx="${hoN(xx)}" cy="${hoN(xy)}" r="2.5"/>`}
+        ${hoMapLabel(h.mark3, [[xx, xy + 20], [xx, xy - 11]], placed)}
+        ${hoMapLabel(h.mark1, [[lx, ly + 14], [lx + 34, ly + 24]], placed)}
+        ${hoMapLabel(h.mark2, [[mx, my - 10], [mx, my + 16], [mx - 30, my + 26], [mx + 30, my - 20]], placed)}`;
+}
+
+function hoMapSvg(h) {
+    if (!h.drawing) return '';
+    const r = hoMapRng(Number(h.shape) * 7919 + (h.drawing === 'coast' ? 104729 : 0));
+    hoMapHeight = HO_MAP_H;
+    const inner = h.drawing === 'coast' ? hoMapCoast(h, r) : hoMapDungeon(h, r);
+    return `<svg class="ho-m-svg" viewBox="0 0 ${HO_MAP_W} ${hoMapHeight}" role="img" aria-label="A hand-drawn map of ${h.drawing === 'coast' ? 'a stretch of coast' : 'a dungeon corner'}">${inner}</svg>`;
+}
+
+// A torn edge for the scrap (a clip-path polygon), its tears seeded by the drawing.
+function hoMapTorn(seed) {
+    const r = hoMapRng(seed), d = () => hoN(r() * r() * 3.4 + 0.2), pts = [];
+    for (let i = 0; i < 14; i++) pts.push([i / 14 * 100, d()]);
+    for (let i = 0; i < 10; i++) pts.push([100 - d(), i / 10 * 100]);
+    for (let i = 0; i < 14; i++) pts.push([100 - i / 14 * 100, 100 - d()]);
+    for (let i = 0; i < 10; i++) pts.push([d(), 100 - i / 10 * 100]);
+    return `polygon(${pts.map(([x, y]) => `${hoN(x)}% ${hoN(y)}%`).join(',')})`;
+}
 
 // The handout as a sheet. ink: a plain white sheet that saves printer ink.
 function handoutSheetHtml(h, ink = false) {
@@ -1297,6 +1549,20 @@ function handoutSheetHtml(h, ink = false) {
             </div>` : ''}
             ${h.foot ? `<div class="ho-d-foot">${hoEsc(h.foot)}</div>` : ''}`);
     }
+    if (h.t === 'map') {
+        // Torn and scorched in the Illustrated style; plain edges and lines in Ink saver.
+        const scrap = (cls, seed, inner) => `<div class="ho-m-wrap"><div class="ho-sheet ${cls}${ink ? ' ho-ink' : ''}"${ink ? '' : ` style="clip-path:${hoMapTorn(seed)}"`}>${inner}</div></div>`;
+        const front = scrap('ho-map', Number(h.shape), `
+            ${h.compass ? `<div class="ho-m-compass">${hoCompassSvg()}<span>N</span></div>` : ''}
+            ${h.head ? `<div class="ho-hand ho-m-head">${hoEsc(h.head)}</div>` : ''}
+            ${h.drawing ? `<div class="ho-m-draw">${hoMapSvg(h)}</div>` : ''}
+            ${h.clue.trim() ? `<div class="ho-hand ho-m-clue">${hoParas(h.clue)}</div>` : h.drawing || h.head ? '' : '<p class="ho-faint">…</p>'}`);
+        if (!h.back) return front;
+        return front + scrap('ho-map-back', Number(h.shape) + 977, `
+            ${h.backLabel ? `<div class="ho-m-backlabel">${hoEsc(h.backLabel)}</div>` : ''}
+            <div class="ho-hand ho-m-backtext">${hoParas(h.backText) || '<p class="ho-faint">…</p>'}</div>
+            ${h.backSign ? `<div class="ho-hand ho-m-sign">${hoEsc(h.backSign)}</div>` : ''}`);
+    }
     if (h.t === 'prices') {
         return sheet('prices', `
             <div class="ho-prices-name">${hoEsc(h.name || 'Price List')}</div>
@@ -1403,6 +1669,18 @@ function handoutText(h) {
         if (h.date) lines.push('', h.date);
         if (h.sign) lines.push('', h.sign);
         if (h.foot) lines.push('', h.foot);
+    } else if (h.t === 'map') {
+        // The drawing as words: what it shows, its landmarks, and the X.
+        if (h.head) lines.push(h.head.toUpperCase(), '');
+        const marks = [h.mark1, h.mark2, h.mark3].filter(Boolean);
+        if (h.drawing) lines.push(`[A map of ${h.drawing === 'coast' ? 'a stretch of coast' : 'a dungeon corner'}${marks.length ? `, marked ${marks.join(', ')}` : ''}${h.x ? '. X marks the spot' : ''}.]`);
+        if (h.clue.trim()) lines.push('', h.clue.trim());
+        if (h.back && (h.backText.trim() || h.backSign)) {
+            lines.push('', '---', '');
+            if (h.backLabel) lines.push(`${h.backLabel}:`);
+            if (h.backText.trim()) lines.push(h.backText.trim().replace(/\n{2,}/g, '\n\n'));
+            if (h.backSign) lines.push('', h.backSign);
+        }
     }
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
