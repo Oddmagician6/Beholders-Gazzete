@@ -10569,6 +10569,142 @@
         "rumor": "They say the goose had more to say after the fifth question, and the clerk wrote it down before the spell wore off."
       },
       "fiction": true
+    },
+    {
+      "id": "party-winter-inn-rent-doubles-day-82",
+      "title": "Adventuring Party's Winter Rent Doubles; Hoard Gone by Day 82",
+      "category": "Real Estate",
+      "author": "Barnaby Tallowmere",
+      "date": "2026-11-30",
+      "excerpt": "An adventuring party's winter inn rent doubled to 4 gp a day each for 'the off-season.' Their 1,640 gp hoard now runs out on day 82. I did the sums.",
+      "social": "The Sevenpenny Company booked 90 days of winter quarters at the Bramblecote Inn. Then the keeper doubled the rate for \"the off-season.\" Their 1,640 gp hoard now runs out on day 82, eight days short of spring. Your party is snowed in too. Do you delve in a blizzard, sell the bard's lute, or move in with the mule?",
+      "content": "<p>An adventuring party wintering at the Bramblecote Inn in Brindlemoor learned on Monday that its rent had doubled, from 2 gp to 4 gp a day for each member, under what the keeper calls \"the off-season rate.\" The party, the Sevenpenny Company, is five strong and booked 90 days of downtime with a 1,640 gp autumn hoard. At the new rate that hoard runs out on day 82, eight days short of spring. (I have checked this four times. Then I checked it on a second abacus.)</p>\n\n<p>Here are the sums. Five delvers at 4 gp a day is 20 gp a day. Ninety days is 1,800 gp. The old rate would have come to 900 gp, which left them 740 gp for spring arrows and a new shield for the one who keeps losing shields. On the Loaf Index, at 2 cp a loaf, the increase alone is 45,000 loaves. Stacked, that is taller than the Bramblecote. (I did not stack them. I wanted to.)</p>\n\n<p>Innkeeper Wilma Quillard explained the reasoning to me over a cup of tea she later added to the party's bill. \"Nobody travels in winter,\" she said. \"Fewer guests, so each guest carries more of the hearth. That's just the off-season.\" I asked why the off-season fell in the only months anyone actually stays at her inn. She said the hearth was very large.</p>\n\n<p>The real reason is simpler. The Rimeback Pass is shut. The nearest other inn is two days' walk through drifts. A tenant who cannot leave will pay nearly anything, and a keeper who knows it will charge nearly anything. Economists call that inelastic demand. My aunt Marigold calls it \"why you never unpack first,\" and it is why she keeps her savings in a boot. A boot can walk out the door.</p>\n\n<p>The Sevenpenny Company did try to trim its downtime lifestyle. Quillard's \"modest\" tier has also doubled, to 2 gp, and now means a cot by the cellar door. Her \"squalid\" tier is the stable, which the party's fighter toured and described as \"fine, if you like the mule.\" The mule, I am told, did not like the fighter.</p>\n\n<p>Other plans are under discussion. The bard offered to pay in songs, and Quillard countered at one copper a song, which comes to 2,000 songs a day. He knows eleven. The wizard proposed a short delve in deep winter to cover the 160 gp gap. The cleric suggested pawning the wizard's spellbook, and the two are not speaking. This is a smaller version of the trouble <a href=\"/a/adventuring-party-gems-winter-inn-bill-pretty\">a party that paid its winter inn bill in gems</a> ran into earlier this month, except the Sevenpenny Company has no gems, only the lute.</p>\n\n<p>Sterling Vanmoor tells me the market will sort itself out by spring. I have been to the stable. The mule is not sorting anything.</p>\n\n<p>What this means for your pantry: before you book winter quarters, get the rate in writing for the whole season, and count the days twice. Then bake. Ninety days is a lot of loaves.</p>\n\n<p><em>— B.T. (Loaf Index: see sidebar)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Off-Season Rate",
+          "text": "Snow has closed the only road out of town, and the one inn has just doubled its rates for every party stuck there. A rival innkeeper in the next valley will pay the party to prove the keeper is hoarding firewood to justify the price, but the road there runs past a winter wolf's den."
+        },
+        "npc": {
+          "name": "Wilma Quillard",
+          "role": "Keeper of a snowbound inn",
+          "want": "She wants to clear her winter debts before the thaw brings her creditors up the road.",
+          "secret": "She owes the town's moneylender 600 gp and has promised him the party's gear if they default.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Bramblecote Inn",
+          "text": "A snug three-storey inn at the end of a mountain road that closes every winter. The price board behind the bar has a little sliding panel marked 'season', and it never seems to say the same thing twice.",
+          "tavern": true
+        },
+        "rumor": "They say the keeper doubled the rent because she lost a bet with a frost giant, and the giant is coming for his winnings at midwinter."
+      },
+      "fiction": true
+    },
+    {
+      "id": "hippogriff-tariff-varnholt-customs-front-half",
+      "title": "Hippogriff Tariff: Varnholt Taxes Only the Front Half",
+      "category": "International",
+      "author": "Grashka Ironjaw",
+      "date": "2026-11-30",
+      "excerpt": "Varnholt customs ruled a hippogriff is half horse and owes the horse tariff on its front half. The front half is an eagle. The breeders noticed.",
+      "social": "Varnholt customs has ruled that a hippogriff is half horse, so it pays half the horse tariff: four silver, charged on the front half. The front half is an eagle. Greymere breeders now walk their hippogriffs through the harbor gate backwards. Which end would you declare at customs?",
+      "content": "<p>Varnholt's customs house ruled on Thirdday that a hippogriff is half horse, and that the horse tariff applies to the front half only. The front half of a hippogriff is an eagle. The breeders of Greymere noticed this before the ink dried.</p>\n\n<p>Chief Assessor Hennick Strallow of the Varnholt Customs House read the ruling from the harbor steps. Horse duty in Varnholt is eight silver a head. A hippogriff, being half horse, now owes four. \"We tax the half that comes through the gate first,\" Strallow said. \"That is the front. The front is dutiable.\" Asked what the front of a hippogriff is, he said that was a matter for a later hearing.</p>\n\n<p>It is a beak and a pair of talons. There is not a hoof on it. Greymere's breeders filed an appeal within the hour, asking to be billed on the poultry schedule at two copper a bird. \"You've put a horse tariff on an eagle,\" said Maela Tusk, who has raised hippogriffs for nineteen years and has the forearms to prove it. \"Fine. Bill us for the eagle.\"</p>\n\n<p>Customs refused. The next morning, the first string of hippogriffs came through the harbor gate backwards, hindquarters first, which is pure horse by any reading of the ruling. Strallow's clerks stood there with their ledgers open, looking for a column that did not exist. One hippogriff kicked an inkwell into the harbor. The clerk has since logged the loss under weather.</p>\n\n<p>By noon Strallow had amended the ruling: the front is whichever end enters first. The breeders answered that afternoon by flying the herd in over the wall, sideways. Customs has no ruling on sideways. Customs is drafting one.</p>\n\n<p>This is the second front between Varnholt and Greymere this season, after <a href=\"/a/music-box-yule-gift-adventuring-party-ambushed\">the Yule music box affair</a>. Duke Osgar Wendmoor of Varnholt called the breeders \"the feathered ones\" and said he backs his customs house fully. He did not say which half. Strallow and Tusk shook hands at the counter so a sketch artist could have his photo opportunity. Firm, two seconds, no hidden dagger detected. One hidden feather. Tension holds at eleven siege-days.</p>\n\n<p>Ottoline Vex covered the arrival from a guesthouse balcony and called the hippogriffs \"majestic.\" From the gate they are mostly loud. I ate a field ration on the customs steps. Nobody charged duty on it, which is the first clear win I have seen in Varnholt all year.</p>\n\n<p>The objectives here are at least honest. Customs wants four silver. The breeders want to pay two copper. The hippogriff wants the clerk's lunch, and so far only the hippogriff is getting what it came for. A griffon shipment from Greymere is due on Fifthday. It is eagle in front and lion behind, with no horse anywhere in it. Strallow says he is aware.</p>\n\n<p><em>Ironjaw, filed from the front.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Which End Is Dutiable",
+          "text": "A border customs post has started taxing hippogriffs by whichever half enters first, and a breeder needs a herd of six moved through before a new ruling on sideways lands at dawn. The party must get the animals past the clerks without paying horse duty, while a rival trader tries to spook the herd mid-crossing. If it fails, the breeder loses the season's sale and the post keeps the hippogriffs as collateral."
+        },
+        "npc": {
+          "name": "Corwin Habb",
+          "role": "Night Clerk, Customs Gate",
+          "want": "He wants one shift where nothing with wings comes through his gate.",
+          "secret": "He wrote the ruling's wording himself, by mistake, while copying out a horse schedule half asleep.",
+          "race": "halfling",
+          "gender": "male",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Weighing Pen",
+          "text": "A fenced customs yard with a scale built for horses, a perch built for nothing, and a chalk line on the ground that clerks keep moving. Every hippogriff that passes through leaves feathers that the clerks are not sure whether to tax.",
+          "tavern": false
+        },
+        "rumor": "My cousin says if you walk a hippogriff in backwards and bow to the clerk, they have to let it through for two copper, it's in the law somewhere."
+      },
+      "fiction": true
+    },
+    {
+      "id": "cursed-item-clearance-sale-thornbuckle-attunes",
+      "title": "Cursed Items at 70% Off: Party Attunes, Can't Take Them Off",
+      "category": "Consumer",
+      "author": "Sterling Vanmoor",
+      "date": "2026-11-30",
+      "excerpt": "The Thornbuckle Company bought four cursed items at a 70%-off clearance and and attuned before Identify. The tag said all sales final. I call it retention.",
+      "social": "Four adventurers walked into a cursed item clearance sale on Scrying Monday with 220 gp. They walked out at 70% off, attuned to everything before anyone cast Identify. The tag read: All sales final. Some permanent. The cleric's shield now catches every arrow in the room. Which deal would your character have grabbed off the bargain bin?",
+      "content": "<p>Four adventurers from Brindlemoor walked into a cursed item clearance sale at Marrow & Finch Curios on Scrying Monday, paid 220 gp for goods tagged at 730, and finished attunement before anybody thought to cast Identify. The sign over the bin read ALL SALES FINAL. SOME PERMANENT. Friends, that is the most honest value proposition I have seen all quarter.</p>\n\n<p>The party is the Thornbuckle Company: a fighter, a cleric, a rogue, and a wizard who \"was going to Identify everything after lunch.\" They arrived at dawn, hit the 70%-off bin like a cavalry charge, and sat down on the shop step to attune right there, because, quote, \"the short rest was free.\" That is what I call scaling your morning. I did my own sword routine at four bells and still did not move that fast.</p>\n\n<p>Here is the haul. The fighter, Brannoc Thornbuckle, bought a berserker axe for 40 gp and has since attacked a hat rack, two pigeons, and his own reflection in a puddle. The cleric picked up a shield of missile attraction, which she now carries through town while every archer at the Lantern Row practice butts finds her the way a compass finds north. The rogue chose a suit of armor of vulnerability because it \"looked sneaky.\" It does not. The wizard got a bag of devouring, and this morning it ate his spellbook, his lunch, and the receipt.</p>\n\n<p>The receipt matters, because the party tried to return everything by noon. Proprietor Odalys Marrow pointed at the tag. \"All sales final,\" she told me, tapping it twice. \"Some permanent. I wrote both halves for a reason. Nobody reads the second half.\" She has already reordered the bin. If you know <a href=\"/a/cursed-ring-fighter-invests-party-loot\">the ring that made a fighter invest his party's loot</a>, you know Marrow & Finch is a shop with real conviction.</p>\n\n<p>A Remove Curse at the temple costs 90 gp a head, which puts the party's true cost at 580 gp, still under the 730 sticker. I ran the numbers on a napkin. Net savings: 150 gp and one spellbook. That is a win, and I will hear nothing from Brakka Stonesweat about \"consumer protection\" or \"labels in a size larger than a flea.\"</p>\n\n<p>I once asked Guildmaster Tobrin Ashgrove the secret of customer loyalty. He was boarding a hot-air balloon at the time. He shouted down, \"Sterling, make the product impossible to put down!\" Odalys Marrow did that. She made it literal. Shieldwall Mutual, for its part, says self-attuned curses fall under \"your own fault,\" which covers most things.</p>\n\n<p>The Thornbuckle Company has applied for a loan to cover the temple. The cleric applied from behind a hay bale, for reasons involving the practice butts.</p>\n\n<p>Key takeaways for the ambitious adventurer:</p>\n\n<p>• Lock-in is a feature. Ask the fighter.<br>• Attune early. Due diligence is for people who pay full price.<br>• Read the second half of the sign, then ignore it and buy the axe.</p>\n\n<p><em>— Sterling Vanmoor, Guild Visionary. Let's connect at the Yawning Portal.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Bargain Bin Returns",
+          "text": "A curio dealer's clearance bin keeps selling cursed items to young adventurers, and the local temple is overwhelmed with Remove Curse requests it can't afford to give away. The temple's almoner wants proof the dealer knows what she sells, because the town's customs say a shop that knowingly sells a curse owes the cure."
+        },
+        "npc": {
+          "name": "Odalys Marrow",
+          "role": "Curio dealer, clearance specialist",
+          "want": "She wants her bin emptied by sundown so she can restock it before the next sale day.",
+          "secret": "She casts Identify on every item herself and prices the cursed ones lowest on purpose, keeping a ledger of each buyer to sell to the temple as future Remove Curse customers.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Seventy-Off Bin",
+          "text": "A barrel of discounted magic items outside a curio shop with a tag reading ALL SALES FINAL. SOME PERMANENT. Every item in it is a real magic item, and about half are cursed, like a berserker axe or a shield of missile attraction.",
+          "tavern": false
+        },
+        "rumor": "I heard the curio woman's bin has a real cloak of protection in it, buried under the cursed junk, and she put it there so somebody keeps digging."
+      },
+      "fiction": true
+    },
+    {
+      "id": "blink-dog-puppy-teleports-shelter-14-times",
+      "title": "Blink Dog Puppy Teleports Back to Shelter 14 Times in 6 Days",
+      "category": "Creature Features",
+      "author": "Brother Wendell Tumbleberry",
+      "date": "2026-11-30",
+      "excerpt": "Friends, a party adopted a blink dog puppy named Pickle last Monday. She has teleported back to her Tanner's Row shelter 14 times since. She is fine.",
+      "social": "An adventuring party adopted a blink dog puppy named Pickle last Monday. She has popped back to her old kennel 14 times since. One of those trips started halfway past three sleeping ogres, and she barked goodbye. Would your party keep the puppy, or let her go home?",
+      "content": "<p>Friends, a blink dog puppy adopted last Monday from the Tanner's Row Hound House has teleported back to her old kennel 14 times in six days. Her new family, a four-member adventuring party called the Quietfoot Company, would like her to stay with them. Pickle, who is eleven weeks old and about the size of a loaf, would like to stay at the Hound House, where breakfast is.</p>\n\n<p>\"She's a lovely girl,\" said Marigold Hempstead, who keeps the kennel. \"Every morning I come in and there she is in her old bed, wagging, with a new party member's sock. I've stopped writing up the returns. I just put the kettle on.\"</p>\n\n<p>The Quietfoot Company has kept a list. Pickle has blinked out mid-supper at the Sleeping Mule Tavern, from a bedroll twice, once from inside a locked wagon, and once from the bottom of a well, which the party's ranger, Corrin Dale, declined to explain. The worst of it came on Thursday on Undermaw Level Six. The party was creeping past three sleeping ogres when Pickle blinked out of the rogue's arms with a small pop and one cheerful bark of farewell. All three ogres woke up, and the party ran for it. Pickle was home by lunch.</p>\n\n<p>\"We are a stealth party,\" said Ilsa Fernwhistle, the rogue. \"It's in the name. I have never been so loud in my life. She also took my good lockpicks with her, and Mistress Hempstead posted them back with a note that said 'Isn't she clever.'\"</p>\n\n<p>Now, the science, friends. The old herbals say a blink dog \"goeth ever to the hearth where first it was fed,\" and for once the old herbals were right on the nose. A study out of Candlekeep this autumn followed 40 young blink dogs and found that puppies under four months jump back to wherever they first had a warm meal, about three times a day, and more often when frightened (or near an ogre, which is the same thing). They grow out of it once they have been fed somewhere new for about a month. Pickle loves her people fine. She's also a baby, and she knows where the porridge is.</p>\n\n<p>Here is what I'd do. Feed her yourself, at the same hour, in the same bowl, every day, and don't take an eleven-week-old dog into the Undermaw. I can't believe that needs saying, but here we are. Give her something of yours to sleep on. Rest the party a while, too. Mistress Hempstead tells me the Company has slept about four hours a night since Monday, waiting up to see if Pickle stays, and a tired rogue is how ogres get woken in the first place.</p>\n\n<p>My friend Nyx tells me there is a tracking amulet now that pings your scrying mirror every time your blink dog leaves. Nyx, the dog is at the kennel. She is always at the kennel. Go outside.</p>\n\n<p>For the Quietfoot Company, I recommend a pot of chicken and barley, cooked at the Hound House with Pickle watching, so she learns where the good smell comes from now. Make extra for Mistress Hempstead, who has been up early all week.</p>\n\n<p><em>Rest well, friends. — Brother Wendell</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Puppy Who Keeps Leaving",
+          "text": "A blink dog pup adopted by a merchant's family keeps teleporting into a moneylender's locked strongroom across town, where it was first fed by the moneylender's nervous apprentice. The merchant wants the dog trained to stay home before the moneylender notices; the apprentice wants the party to find out why the dog keeps coming back with ledger pages in its mouth."
+        },
+        "npc": {
+          "name": "Tobin Ashgrove",
+          "role": "Moneylender's apprentice",
+          "want": "He wants the puppy to stop visiting before his master checks the strongroom.",
+          "secret": "He has been sleeping in the strongroom and feeding the pup there every night, because his master hasn't paid him in three months.",
+          "race": "halfling",
+          "gender": "male",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Copper Kettle Kennel",
+          "text": "A small dog shelter behind a bakery where every bowl is labeled with a name and a feeding hour. A shelf by the door holds a box of things the blink dog pups have brought back from their new homes.",
+          "tavern": false
+        },
+        "rumor": "They say a blink dog only blinks home to whoever fed it first, so if you want a dog that'll follow you into a dungeon, you'd best be the one holding the bowl."
+      },
+      "fiction": true
     }
   ]
 }
