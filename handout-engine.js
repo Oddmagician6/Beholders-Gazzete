@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER (F48): player handouts, page-free.
    Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), shop
-   price lists, guild request slips (F77, every printed word a field), and broadsheets (F78, a town's own paper). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
+   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), and cipher notes (F79, with an optional key sheet). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
    has, handoutClean() trims anything (a save, a backup) to that shape, handoutSheetHtml()
    draws it in the parchment style of handouts.css (escaped, so typed text is safe), and
    handoutText() is the plain text for Copy.
@@ -23,7 +23,8 @@ const HANDOUT_TYPES = {
     board: { icon: '📌', label: 'Bounty Board' },
     prices: { icon: '🏷️', label: 'Price List' },
     guild: { icon: '🧭', label: 'Guild Request' },
-    paper: { icon: '📰', label: 'Broadsheet' }
+    paper: { icon: '📰', label: 'Broadsheet' },
+    cipher: { icon: '🔐', label: 'Cipher Note' }
 };
 
 // The woodcuts in img/woodcut/ a broadsheet's lead story and ads can carry, as [value, label] picker options.
@@ -131,6 +132,20 @@ const HANDOUT_FIELDS = {
         { k: 'ad2By', label: 'Ad 2 contact', max: 90, late: true },
         { k: 'ad2Art', label: 'Ad 2 picture', options: HANDOUT_AD_ARTS, late: true },
         { k: 'adsLabel', label: 'Ads heading', max: 50, keep: true, more: true }
+    ],
+    // F79: the plain message, coded on the sheet; head, hint, and sign print as typed.
+    cipher: [
+        { k: 'head', label: 'Top line (not coded)', max: 80 },
+        { k: 'msg', label: 'The message, in plain words', max: 600, area: true, rows: 5 },
+        { k: 'code', label: 'Cipher', options: [['caesar', 'Letter shift (Caesar)'], ['keyword', 'Keyword alphabet'], ['runes', 'Runes'], ['pigpen', 'Pigpen grid'], ['mirror', 'Mirror writing']] },
+        { k: 'shift', label: 'Letter shift: each letter moves on by', options: Array.from({ length: 25 }, (_, i) => [String(i + 1), String(i + 1)]) },
+        { k: 'keyword', label: 'Keyword (for the keyword alphabet)', max: 26 },
+        { k: 'groups', label: 'Write the code in blocks of five', check: true },
+        { k: 'hint', label: 'Hint (not coded)', max: 160 },
+        { k: 'sign', label: 'Signed (not coded)', max: 60 },
+        { k: 'key', label: '🗝️ Print the key (a second sheet, for you)', check: true, keep: true },
+        { k: 'keyLabel', label: 'Key sheet heading', max: 60, keep: true, more: true },
+        { k: 'plainLabel', label: 'Above the plain message', max: 60, keep: true, more: true }
     ]
 };
 
@@ -213,7 +228,8 @@ function handoutBlank(t) {
         board: { title: 'Notices & Bounties' },
         prices: { foot: 'Prices change with the market bell.' },
         guild: HANDOUT_GUILD_WORDS,
-        paper: { name: 'The Town Crier', price: 'One copper', cols: '3', ears: true, adsLabel: 'Notices & Advertisements' }
+        paper: { name: 'The Town Crier', price: 'One copper', cols: '3', ears: true, adsLabel: 'Notices & Advertisements' },
+        cipher: { code: 'caesar', shift: '3', keyLabel: 'The key (for the DM)', plainLabel: 'The message reads' }
     }[t];
     return handoutClean(t, start);
 }
@@ -225,12 +241,12 @@ function handoutBlank(t) {
 // long: keys whose value may run past 40 characters (a one-shot's kept parts, an article id).
 const HANDOUT_SOURCES = {
     npc: { icon: '🎭', label: 'NPC', fills: ['wanted', 'letter'], keys: ['race', 'profession', 'age', 'gender', 'cls', 'level', 'lock', 'world'], text: ['name', 'role', 'faith'], page: 'npc-generator' },
-    quest: { icon: '📜', label: 'quest', fills: ['board', 'letter', 'guild'], keys: ['lvl', 'n', 'job', 'world', 'rules'], text: ['town'], page: 'toolbox?tab=quest' },
+    quest: { icon: '📜', label: 'quest', fills: ['board', 'letter', 'guild', 'cipher'], keys: ['lvl', 'n', 'job', 'world', 'rules'], text: ['town'], page: 'toolbox?tab=quest' },
     // at: the market's 15-minute slot the price list was filled in (added when the link has none), so the
     // list reopens with the prices it was made with, as the shop showed them then.
     shop: { icon: '🏪', label: 'shop', fills: ['prices'], keys: ['type', 'wealth', 'at'], text: ['name'], page: 'shop' },
     // A One-Shot Generator adventure (its address: seed, level, party, len, tone, kind, set, art). Only the D&D page links here.
-    oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' },
+    oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild', 'cipher'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' },
     // A Worldbuilder town (F78): the Town tab's own keys, its linked pantheon's, and its continent's (kept only for the
     // link back), plus gov=, the rule a continent's realm gave it (rollTown's opts.govs), so no continent needs rolling here.
     town: { icon: '🏘️', label: 'town', fills: ['paper'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
@@ -696,6 +712,108 @@ function hoSwap(cur, old, more) {
     return rand() < more.length / (old.length + more.length) ? newer : cur;
 }
 
+// ── Cipher notes (F79) ────────────────────────────────────
+const HO_ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+// The Gazette's own rune alphabet, A to Z: stave shapes drawn after the old runes (c: the Unicode rune a copied
+// note uses for it), on a 10×16 grid. The letters don't follow the runes' old sounds.
+const HANDOUT_RUNES = [
+    ['ᚠ', 'M3 1V15M3 6L8 2M3 10L8 6'], ['ᚢ', 'M2 15V2L8 6V15'], ['ᚦ', 'M3 1V15M3 5L7 8L3 11'], ['ᚨ', 'M3 1V15M3 2L8 6M3 6L8 10'],
+    ['ᚱ', 'M3 15V1L8 4.5L3 8L8 15'], ['ᚲ', 'M7 2L3 8L7 14'], ['ᚷ', 'M2 3L8 13M8 3L2 13'], ['ᚹ', 'M3 1V15M3 2L7 5L3 8'],
+    ['ᚺ', 'M2 1V15M8 1V15M2 5L8 10'], ['ᚾ', 'M5 1V15M3 6L7 10'], ['ᛁ', 'M5 1V15'], ['ᛃ', 'M4 3L1 6L4 9M6 7L9 10L6 13'],
+    ['ᛇ', 'M5 1V15M5 1L8 4M5 15L2 12'], ['ᛈ', 'M3 1V15M3 1L7 4L9 2M3 15L7 12L9 14'], ['ᛉ', 'M5 15V1M5 8L1 3M5 8L9 3'], ['ᛊ', 'M7 1L3 6L7 10L3 15'],
+    ['ᛏ', 'M5 1V15M1 5L5 1L9 5'], ['ᛒ', 'M3 1V15M3 1L8 4.5L3 8L8 11.5L3 15'], ['ᛖ', 'M2 15V1L5 5L8 1V15'], ['ᛗ', 'M2 15V1L8 7M8 15V1L2 7'],
+    ['ᛚ', 'M3 15V1L8 5'], ['ᛜ', 'M5 3L9 8L5 13L1 8Z'], ['ᛞ', 'M1 2V14L9 2V14L1 2'], ['ᛟ', 'M1 15L8.5 6L5 1L1.5 6L9 15'],
+    ['ᛦ', 'M5 1V15M5 9L1 14M5 9L9 14'], ['ᛝ', 'M5 1L9 8L5 15L1 8ZM1 1L9 15M9 1L1 15']
+].map(([c, d]) => ({ c, d }));
+
+// The pigpen grid: A–I in a noughts-and-crosses grid, J–R the same with a dot, S–V in an X, W–Z the X with a dot.
+// d: the cell's walls on a 10×10 grid; c: how a copied note writes it.
+const HANDOUT_PIGPEN = (() => {
+    const grid = Array.from({ length: 9 }, (_, i) => {
+        const r = Math.floor(i / 3), c = i % 3;
+        return [r > 0 && 'M1 1H9', r < 2 && 'M1 9H9', c > 0 && 'M1 1V9', c < 2 && 'M9 1V9'].filter(Boolean).join('');
+    });
+    const gridText = ['┘', '⊔', '└', '⊐', '□', '⊏', '┐', '⊓', '┌'];
+    const x = ['M1 1L5 7L9 1', 'M1 1L7 5L1 9', 'M9 1L3 5L9 9', 'M1 9L5 3L9 9'];
+    const xDot = [[5, 3], [3, 5], [7, 5], [5, 7]];
+    const xText = ['V', '>', '<', '^'];
+    return [
+        ...grid.map((d, i) => ({ d, c: gridText[i] })), ...grid.map((d, i) => ({ d, dot: [5, 5], c: gridText[i] + '·' })),
+        ...x.map((d, i) => ({ d, c: xText[i] })), ...x.map((d, i) => ({ d, dot: xDot[i], c: xText[i] + '·' }))
+    ];
+})();
+
+// Plain text with its accents taken off, in capitals (é -> E), so every letter A–Z can be coded.
+const hoCipherCaps = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+
+// The coded alphabet (26 letters, in the place of A..Z) of a letter shift or a keyword, else null.
+function hoCipherAlphabet(h) {
+    if (h.code === 'caesar') { const n = +h.shift || 0; return Array.from(HO_ABC, (_, i) => HO_ABC[(i + n) % 26]).join(''); }
+    if (h.code !== 'keyword') return null;
+    return [...new Set([...hoCipherCaps(h.keyword).replace(/[^A-Z]/g, ''), ...HO_ABC])].join('');
+}
+
+// The message as lines of words of characters, each A–Z letter as its index (a number), anything else as itself.
+// Blocks of five: only the letters and digits, five to a word, on one line.
+function hoCipherWords(h) {
+    const text = hoCipherCaps(h.msg);
+    const lines = h.groups
+        ? [(text.replace(/[^A-Z0-9]/g, '').match(/.{1,5}/g) || [])]
+        : text.split('\n').map(l => l.split(/\s+/).filter(Boolean));
+    return lines.map(words => words.map(w => Array.from(w, ch => { const i = HO_ABC.indexOf(ch); return i < 0 ? ch : i; })));
+}
+
+// The coded message as plain text (runes as Unicode runes, pigpen as box-drawing marks, mirror writing reversed).
+function hoCipherCoded(h) {
+    if (h.code === 'mirror') return String(h.msg || '').replace(/\r/g, '').split('\n').map(l => Array.from(l).reverse().join('')).join('\n').trim();
+    const abc = hoCipherAlphabet(h);
+    const one = i => typeof i !== 'number' ? i : abc ? abc[i] : h.code === 'runes' ? HANDOUT_RUNES[i].c : HANDOUT_PIGPEN[i].c;
+    return hoCipherWords(h).map(words => words.map(w => w.map(one).join('')).join(' ')).join('\n').trim();
+}
+
+function hoGlyphSvg(code, i) {
+    if (code === 'runes') return `<svg class="ho-c-g ho-c-rune" viewBox="0 0 10 16" aria-hidden="true"><path d="${HANDOUT_RUNES[i].d}"/></svg>`;
+    const g = HANDOUT_PIGPEN[i];
+    return `<svg class="ho-c-g ho-c-pig" viewBox="0 0 10 10" aria-hidden="true"><path d="${g.d}"/>${g.dot ? `<circle cx="${g.dot[0]}" cy="${g.dot[1]}" r="1.15"/>` : ''}</svg>`;
+}
+
+// Words for a rolled note: where and when to meet, the word at the door, its top line and hint.
+const HANDOUT_CIPHER_SPOTS = ['the old well behind the chapel', 'the back room of the tannery', 'the third milestone on the east road', 'the bell tower',
+    'the dry fountain in the square', 'the cellar under the cooper\'s', 'the ferry landing', 'the hanged man\'s oak', 'the rope-walk by the river',
+    'the lime kiln', 'the burned mill', 'the fishmonger\'s back door', 'the bridge with the broken lamp', 'the stile past the gallows field'];
+const HANDOUT_CIPHER_TIMES = ['at moonrise', 'after the second bell', 'at dawn on market day', 'when the lamps are lit', 'at midnight',
+    'an hour before sunrise', 'when the watch changes', 'on the next new moon', 'after the evening prayers'];
+const HANDOUT_CIPHER_WORDS = ['bluefinch', 'salt cellar', 'three crows', 'copper kettle', 'grey mare', 'windlass', 'owl feather', 'lamp oil',
+    'red thread', 'cold porridge', 'iron key', 'wet boots', 'lark song', 'tallow', 'blackthorn', 'empty cradle', 'barley twist', 'paper moon'];
+const HANDOUT_CIPHER_HEADS = ['Burn this after reading.', 'For your eyes only.', 'Read it, then burn it.', 'If found, return to no one.', '', '', ''];
+const HANDOUT_CIPHER_SIGNS = ['A friend', 'You know who', 'The Owl', 'Your shadow', ''];
+const HANDOUT_CIPHER_HINTS = {
+    caesar: ['Count {n} back.', 'Each letter stands {n} places on.', 'Step back {n}.', 'Every letter has walked {n} steps.'],
+    runes: ['The old stones by the ford spell it out.', 'Ask the stonecutter.', 'The same marks are on the standing stone.', 'Read it as the barrow-markers read.'],
+    pigpen: ['Think of a game of noughts and crosses.', 'Pens and crosses, then the same with dots.', 'Like sheep in their pens.'],
+    mirror: ['Hold it up to still water.', 'Read it in a looking-glass.', 'The mirror knows.']
+};
+// [keyword, its hint]
+const HANDOUT_CIPHER_KEYS = [['LANTERN', 'Start with what the watchman carries.'], ['RAVEN', 'Start with the bird on the inn sign.'],
+    ['ANCHOR', 'Start with what holds a ship.'], ['THORN', 'Start with what every rose has.'], ['CANDLE', 'Start with what burns at both ends.'],
+    ['MARKET', 'Start with where the town meets.'], ['WINTER', 'Start with the cold season.'], ['HONEY', 'Start with what the bees keep.'],
+    ['FORGE', 'Start with where the smith works.'], ['WHEAT', 'Start with what the miller grinds.']];
+const HANDOUT_CIPHER_CODES = [['caesar', 25], ['keyword', 20], ['runes', 25], ['pigpen', 20], ['mirror', 10]];
+
+// A rolled note: { head, msg, code, shift, keyword, groups, hint, sign } from the plain message and who sends it.
+function hoCipherNote(msg, signer) {
+    const total = HANDOUT_CIPHER_CODES.reduce((a, [, w]) => a + w, 0);
+    let r = rand() * total, code = 'caesar';
+    for (const [c, w] of HANDOUT_CIPHER_CODES) { if ((r -= w) < 0) { code = c; break; } }
+    const shift = String(randomInt(1, 25));
+    const [keyword, keyHint] = randomArray(HANDOUT_CIPHER_KEYS);
+    const hint = code === 'keyword' ? keyHint : randomArray(HANDOUT_CIPHER_HINTS[code]).replace('{n}', shift);
+    const initial = hoInitial(signer);
+    const sign = rand() < 0.5 && initial ? `${initial}.` : randomArray(HANDOUT_CIPHER_SIGNS);
+    return { head: randomArray(HANDOUT_CIPHER_HEADS), msg, code, shift: code === 'caesar' ? shift : '3', keyword: code === 'keyword' ? keyword : '',
+        groups: code !== 'mirror' && rand() < 0.3, hint: rand() < 0.8 ? hint : '', sign };
+}
+
 // ── From a roll ───────────────────────────────────────────
 function hoNpcLook(n) {
     const sentence = t => { t = hoCap(String(t || '').trim()); return t && !/[.!?]$/.test(t) ? t + '.' : t; };
@@ -776,6 +894,31 @@ function handoutFromSource(t, src) {
             const grade = hoGuildGrade(gp);
             h = { ...HANDOUT_GUILD_WORDS, no: String(randomInt(1, 9999)).padStart(4, '0'), by, place, ask,
                 fee: formatCoins(gp) + randomArray(HANDOUT_GUILD_FEE[grade]), grade, c1: '', c2: '', c3: '', c4: '' };
+        } else if (t === 'cipher' && (src.quest || src.oneshot)) {
+            // A meeting, a password, an order: the quest's place and task, or a one-shot's prize and site, from the sender's side.
+            const spot = randomArray(HANDOUT_CIPHER_SPOTS), when = randomArray(HANDOUT_CIPHER_TIMES), word = randomArray(HANDOUT_CIPHER_WORDS);
+            let msg, signer;
+            if (src.quest) {
+                const q = src.quest, place = q.place;
+                signer = q.giver.firstName || q.giver.name;
+                msg = randomArray([
+                    `Meet me at ${spot} ${when}. Come alone. The word at the door is ${word}.`,
+                    `What you want is at ${place}. Go ${when}. If you are stopped, say ${word}.`,
+                    `They are watching ${place}. Keep away from it. Wait for me at ${spot} ${when}.`,
+                    `${hoStop(q.task.trim())} Tell no one. Meet at ${spot} ${when} and say ${word}.`,
+                    `${hoCap(when)}, at ${spot}. Bring the money and say ${word}, nothing else.`
+                ]);
+            } else {
+                const o = src.oneshot;
+                signer = o.villain.name;
+                msg = randomArray([
+                    `${hoCap(o.item)} is at ${o.site.name}. Let no one from ${o.town} near it. The word at the gate is ${word}.`,
+                    `Meet at ${spot} ${when}. ${hoCap(o.item)} must leave ${o.site.name} before ${o.town} sends anyone.`,
+                    `Someone in ${o.town} is asking about ${o.site.name}. Find out who. The word is ${word}.`,
+                    `${hoCap(when)}, at ${spot}. Bring word of ${o.item}. Say ${word} at the door.`
+                ]);
+            }
+            h = hoCipherNote(msg, signer);
         } else if (src.town && t === 'paper') {
             h = hoPaperFromTown(src.town, src.ctx);
         } else if (src.shop && t === 'prices') {
@@ -964,6 +1107,30 @@ function handoutSheetHtml(h, ink = false) {
                 </div>` : ''}
             </div>`);
     }
+    if (h.t === 'cipher') {
+        const glyphs = h.code === 'runes' || h.code === 'pigpen', abc = hoCipherAlphabet(h);
+        const ch = c => typeof c !== 'number' ? hoEsc(c) : glyphs ? hoGlyphSvg(h.code, c) : abc[c];
+        const coded = h.code === 'mirror'
+            ? `<div class="ho-hand ho-c-mirror">${hoParas(h.msg)}</div>`
+            : `<div class="ho-c-code${glyphs ? ' ho-c-glyphs' : ''}">${hoCipherWords(h).map(words =>
+                `<p>${words.map(w => `<span class="ho-c-word">${w.map(ch).join('')}</span>`).join(' ')}</p>`).join('')}</div>`;
+        const note = sheet('cipher', `
+            ${h.head ? `<div class="ho-c-head">${hoEsc(h.head)}</div>` : ''}
+            ${h.msg.trim() ? coded : '<p class="ho-faint ho-c-code">…</p>'}
+            ${h.hint ? `<div class="ho-c-hint">${hoEsc(h.hint)}</div>` : ''}
+            ${h.sign ? `<div class="ho-hand ho-c-sign">${hoEsc(h.sign)}</div>` : ''}`);
+        if (!h.key) return note;
+        // The DM's sheet: the alphabet (plain over coded, or each letter with its glyph) and the plain message.
+        const table = abc
+            ? `<table class="ho-c-abc"><tr>${[...HO_ABC].map(c => `<td>${c}</td>`).join('')}</tr><tr class="ho-c-to">${[...abc].map(c => `<td>${c}</td>`).join('')}</tr></table>`
+            : glyphs ? `<div class="ho-c-glyphkey">${[...HO_ABC].map((c, i) => `<span><b>${c}</b>${hoGlyphSvg(h.code, i)}</span>`).join('')}</div>` : '';
+        return note + sheet('cipher-key', `
+            ${h.keyLabel ? `<div class="ho-c-keyhead">${hoEsc(h.keyLabel)}</div>` : ''}
+            ${h.code === 'keyword' && h.keyword ? `<div class="ho-c-keyword">${hoEsc(hoCipherCaps(h.keyword))}</div>` : ''}
+            ${table}
+            ${h.plainLabel ? `<div class="ho-c-plainlabel">${hoEsc(h.plainLabel)}</div>` : ''}
+            <div class="ho-c-plain">${hoParas(h.msg) || '<p class="ho-faint">…</p>'}</div>`);
+    }
     if (h.t === 'prices') {
         return sheet('prices', `
             <div class="ho-prices-name">${hoEsc(h.name || 'Price List')}</div>
@@ -1044,6 +1211,22 @@ function handoutText(h) {
             lines.push('');
             if (h.adsLabel) lines.push(`${h.adsLabel}:`);
             ads.forEach(a => lines.push(`- ${[a.head, a.text.trim().replace(/\s*\n+\s*/g, ' '), a.by && `(${a.by})`].filter(Boolean).join(' ')}`));
+        }
+    } else if (h.t === 'cipher') {
+        // The key and the plain message only when the key sheet is on.
+        if (h.head) lines.push(h.head, '');
+        lines.push(hoCipherCoded(h) || '…');
+        if (h.hint) lines.push('', h.hint);
+        if (h.sign) lines.push('', h.sign);
+        if (h.key) {
+            const abc = hoCipherAlphabet(h);
+            lines.push('', '---', '');
+            if (h.keyLabel) lines.push(h.keyLabel.toUpperCase());
+            if (h.code === 'keyword' && h.keyword) lines.push(hoCipherCaps(h.keyword));
+            if (abc) lines.push([...HO_ABC].join(' '), [...abc].join(' '));
+            else if (h.code !== 'mirror') lines.push([...HO_ABC].map((c, i) => `${c}=${h.code === 'runes' ? HANDOUT_RUNES[i].c : HANDOUT_PIGPEN[i].c}`).join(' '));
+            if (h.plainLabel) lines.push('', `${h.plainLabel}:`);
+            if (h.msg.trim()) lines.push(h.msg.trim());
         }
     }
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();

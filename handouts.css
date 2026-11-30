@@ -188,6 +188,34 @@
 @container (max-width: 700px) { .ho-p-cols3 .ho-p-body { column-count: 2; } }
 @container (max-width: 480px) { .ho-p-body { column-count: 1 !important; } }
 
+/* ── Cipher note (F79): the coded note, and the DM's key on a second sheet ── */
+.ho-cipher { max-width: 520px; padding: 28px 32px 22px; }
+.ho-c-head { text-align: center; font-style: italic; font-size: 0.95rem; border-bottom: 1px solid var(--ho-line); padding-bottom: 7px; margin-bottom: 14px; }
+.ho-c-code { font-family: 'Kalam', cursive; color: #262019; font-size: 1.3rem; line-height: 1.75; letter-spacing: 0.12em; word-spacing: 0.35em; overflow-wrap: anywhere; }
+.ho-c-code p { margin: 0 0 0.35em; color: inherit; }
+.ho-c-word { display: inline-block; max-width: 100%; }
+.ho-c-glyphs { font-size: 1.5rem; letter-spacing: 0; word-spacing: 0.5em; line-height: 1.5; }
+.ho-c-g { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; margin: 0 0.08em; }
+.ho-c-g circle { fill: currentColor; stroke: none; }
+.ho-c-rune { width: 0.62em; height: 1em; }
+.ho-c-pig { width: 0.72em; height: 0.72em; }
+.ho-c-mirror { transform: scaleX(-1); font-size: 1.22rem; line-height: 1.6; }
+.ho-c-mirror p { margin: 0 0 0.4em; color: inherit; }
+.ho-c-hint { font-style: italic; font-size: 0.9rem; border-top: 1px dashed var(--ho-line); margin-top: 16px; padding-top: 7px; }
+.ho-c-sign { text-align: right; font-size: 1.15rem; margin-top: 10px; }
+.ho-cipher-key { max-width: 620px; padding: 24px 28px 22px; margin-top: 22px; }
+.ho-c-keyhead { text-align: center; font-family: var(--font-head); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 3px double var(--ho-ink); padding-bottom: 6px; margin-bottom: 12px; }
+.ho-c-keyword { text-align: center; font-family: var(--font-head); font-weight: 900; font-size: 1.3rem; letter-spacing: 0.3em; margin-bottom: 10px; }
+.ho-c-abc { width: 100%; table-layout: fixed; border-collapse: collapse; font-family: var(--font-head); font-size: 0.78rem; text-align: center; }
+.ho-c-abc td { border: 1px solid var(--ho-line); padding: 3px 0; color: var(--ho-ink); }
+.ho-c-to td { font-weight: 900; color: var(--ho-dark); }
+.ho-c-glyphkey { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; font-size: 1.4rem; }
+.ho-c-glyphkey span { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--ho-line); padding: 3px 0 5px; }
+.ho-c-glyphkey b { font-family: var(--font-head); font-size: 0.72rem; }
+.ho-c-plainlabel { font-family: var(--font-head); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 16px 0 4px; }
+.ho-c-plain { font-size: 1.02rem; line-height: 1.5; }
+.ho-c-plain p { margin: 0 0 0.5em; }
+
 /* ── Lore sheet (F51: the notebook's Print for Players) ── */
 .ho-lore { max-width: 680px; width: 100%; box-sizing: border-box; padding: 28px 34px 24px; font-size: 1rem; line-height: 1.45; }
 .ho-lore-kind { text-align: center; font-family: var(--font-head); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.8; }
@@ -219,6 +247,10 @@
   .ho-p-mast { gap: 8px; }
   .ho-p-strip { grid-template-columns: 1fr; gap: 2px; text-align: center; }
   .ho-p-price { text-align: center; }
+  .ho-cipher, .ho-cipher-key { padding: 22px 16px 18px; }
+  .ho-c-code { font-size: 1.12rem; }
+  .ho-c-abc { font-size: 0.62rem; }
+  .ho-c-glyphkey { grid-template-columns: repeat(7, 1fr); }
 }
 @media (max-width: 440px) {
   .ho-g-head { flex-wrap: wrap; }
@@ -238,6 +270,8 @@
   .ho-guild { width: 5.6in; }
   .ho-g-ask { min-height: 3.3in; }
   .ho-paper { width: 7.6in; }
+  .ho-cipher { width: 5.6in; }
+  .ho-cipher-key { width: 6.8in; margin-top: 0; break-before: page; }
   .ho-board-grid { grid-template-columns: repeat(3, 1fr); }
   .ho-notice, .ho-board-grid > * { break-inside: avoid; }
 }
