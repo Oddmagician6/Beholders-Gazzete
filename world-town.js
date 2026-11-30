@@ -293,7 +293,7 @@ function renderTown() {
                 ${rumorIdx.length
                     ? `<ul class="wb-list">${rumorIdx.map(i => `<li>"${esc(townRumorList[i].text)}"</li>`).join('')}</ul>`
                     : '<p class="wb-small">The gossip is still on its way.</p>'}
-                ${ruleLinkOk(townHandoutLink(t)) ? `<p class="pan-links"><a class="btn" href="${esc(townHandoutLink(t))}" title="The town's own newspaper, with its trouble, its rumors, and a job, ready to print">📜 Make a Handout</a></p>` : ''}
+                ${ruleLinkOk(townHandoutLink(t)) ? `<p class="pan-links"><a class="btn" href="${esc(townHandoutLink(t))}" title="The town's own newspaper (its trouble, its rumors, and a job) or its ruler's decree, ready to print">📜 Make a Handout</a></p>` : ''}
             </section>
         </div>
         <div class="wb-grid">

@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER (F48): player handouts, page-free.
    Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), shop
-   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), and cipher notes (F79, with an optional key sheet). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
+   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), cipher notes (F79, with an optional key sheet), and decrees (F80, a town ruler's order, sealed). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
    has, handoutClean() trims anything (a save, a backup) to that shape, handoutSheetHtml()
    draws it in the parchment style of handouts.css (escaped, so typed text is safe), and
    handoutText() is the plain text for Copy.
@@ -24,7 +24,8 @@ const HANDOUT_TYPES = {
     prices: { icon: '🏷️', label: 'Price List' },
     guild: { icon: '🧭', label: 'Guild Request' },
     paper: { icon: '📰', label: 'Broadsheet' },
-    cipher: { icon: '🔐', label: 'Cipher Note' }
+    cipher: { icon: '🔐', label: 'Cipher Note' },
+    decree: { icon: '📯', label: 'Decree' }
 };
 
 // The woodcuts in img/woodcut/ a broadsheet's lead story and ads can carry, as [value, label] picker options.
@@ -42,6 +43,7 @@ const HANDOUT_LIKENESSES = [['', 'None (an empty box)'], ...[
 ].map(([r, g]) => [`${r}-${g}`, `${r.charAt(0).toUpperCase() + r.slice(1)}, ${g}`])];
 
 const HANDOUT_SEALS = { red: '#8b1d1d', black: '#26211c', green: '#2f5a35', blue: '#24406b', gold: '#a37c1c' };
+const HANDOUT_SEAL_OPTIONS = [['red', 'Red wax'], ['black', 'Black wax'], ['green', 'Green wax'], ['blue', 'Blue wax'], ['gold', 'Gold wax'], ['', 'No seal']];
 
 // k: field, label, max: length, area: a textarea, gp: a coin amount, check: a tick box,
 // options: [value, label] pairs for a picker (the first is the default); named: the fields
@@ -69,7 +71,7 @@ const HANDOUT_FIELDS = {
         { k: 'close', label: 'Sign-off', max: 60 },
         { k: 'from', label: 'Signed', max: 60 },
         { k: 'title', label: 'Under the name', max: 80 },
-        { k: 'seal', label: 'Wax seal', options: [['red', 'Red wax'], ['black', 'Black wax'], ['green', 'Green wax'], ['blue', 'Blue wax'], ['gold', 'Gold wax'], ['', 'No seal']] }
+        { k: 'seal', label: 'Wax seal', options: HANDOUT_SEAL_OPTIONS }
     ],
     board: [
         { k: 'title', label: 'Board heading', max: 60 }
@@ -146,6 +148,21 @@ const HANDOUT_FIELDS = {
         { k: 'key', label: '🗝️ Print the key (a second sheet, for you)', check: true, keep: true },
         { k: 'keyLabel', label: 'Key sheet heading', max: 60, keep: true, more: true },
         { k: 'plainLabel', label: 'Above the plain message', max: 60, keep: true, more: true }
+    ],
+    // F80: a ruler's public order, under the letter's wax seal (its initial from the signature) and a ribbon.
+    decree: [
+        { k: 'head', label: 'Heading', max: 50 },
+        { k: 'issuer', label: 'Issued by', max: 80 },
+        { k: 'title', label: 'Their title', max: 140 },
+        { k: 'subject', label: 'Concerning', max: 90 },
+        { k: 'text', label: 'The decree', max: 1500, area: true, rows: 7 },
+        { k: 'penalty', label: 'Penalty', max: 240, area: true, rows: 2 },
+        { k: 'date', label: 'Given (when and where)', max: 160 },
+        { k: 'sign', label: 'Signed', max: 60 },
+        { k: 'seal', label: 'Wax seal', options: HANDOUT_SEAL_OPTIONS },
+        { k: 'ribbon', label: 'A ribbon under the seal', check: true },
+        { k: 'foot', label: 'Small print', max: 200 },
+        { k: 'byLabel', label: 'Above the name', max: 40, keep: true, more: true }
     ]
 };
 
@@ -229,7 +246,8 @@ function handoutBlank(t) {
         prices: { foot: 'Prices change with the market bell.' },
         guild: HANDOUT_GUILD_WORDS,
         paper: { name: 'The Town Crier', price: 'One copper', cols: '3', ears: true, adsLabel: 'Notices & Advertisements' },
-        cipher: { code: 'caesar', shift: '3', keyLabel: 'The key (for the DM)', plainLabel: 'The message reads' }
+        cipher: { code: 'caesar', shift: '3', keyLabel: 'The key (for the DM)', plainLabel: 'The message reads' },
+        decree: { head: 'Proclamation', seal: 'red', ribbon: true, byLabel: 'By order of' }
     }[t];
     return handoutClean(t, start);
 }
@@ -249,7 +267,7 @@ const HANDOUT_SOURCES = {
     oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild', 'cipher'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' },
     // A Worldbuilder town (F78): the Town tab's own keys, its linked pantheon's, and its continent's (kept only for the
     // link back), plus gov=, the rule a continent's realm gave it (rollTown's opts.govs), so no continent needs rolling here.
-    town: { icon: '🏘️', label: 'town', fills: ['paper'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
+    town: { icon: '🏘️', label: 'town', fills: ['paper', 'decree'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
         'cont', 'csize', 'cland', 'cnat', 'ctown'], text: [], page: 'worldbuilder?tab=town' }
 };
 
@@ -814,6 +832,131 @@ function hoCipherNote(msg, signer) {
         groups: code !== 'mirror' && rand() < 0.3, hint: rand() < 0.8 ? hint : '', sign };
 }
 
+// ── Decrees (F80): a town ruler's public order ──
+// In these lines {town}, {district} (one of the town's), {Title} (the ruler's title), {faction}, and {god} (the temple's).
+const HANDOUT_DECREE_HEADS = ['Proclamation', 'Public Decree', 'Hear Ye, Hear Ye', 'Edict', 'Public Notice', 'By Authority', 'Decree', 'Let It Be Known'];
+// The ruler's style under their name, and the word for their time in office, by the town's kind of rule.
+const HANDOUT_DECREE_STYLES = {
+    elder: [['Elder of {town}, by the voice of its folk', 'Eldest of {town} and Keeper of its Peace'], 'eldership'],
+    reeve: [['Reeve of {town}, for its absent lord', 'Reeve of {town}, by the lord\'s leave'], 'stewardship'],
+    lord: [['{Title} of {town} and all its lands', '{Title} of {town}, Warden of its Roads'], 'rule'],
+    mayor: [['Mayor of {town}, by vote of its freeholders', 'Mayor of {town}, for its council'], 'office'],
+    council: [['{Title}, for the Council of Guilds of {town}', '{Title} of the Guilds of {town}'], 'chair'],
+    temple: [['{Title} of {god}, Keeper of {town}', '{Title} of {god} in {town}'], 'ministry'],
+    governor: [['Governor of {town}, in the name of the Crown', 'Military Governor of {town}'], 'command'],
+    prince: [['{Title} of {town}, by right of purchase', '{Title} of {town}, First of its Houses'], 'reign'],
+    wizard: [['Magister of the Tower and Landlord of {town}', 'Magister of {town}, Master of the Tower'], 'lease'],
+    puppet: [['Mayor of {town}, by vote of its freeholders', 'Mayor of {town}, for its council'], 'office'],
+    senate: [['{Title}, for the Senate of {town}', '{Title} of the Senate and People of {town}'], 'chair']
+};
+const HANDOUT_DECREE_DAYS = ['this first day of the Thaw', 'this third day of Harvest', 'this eve of the Midsummer Fair', 'this seventh day of the Long Frost',
+    'this feast day of the founding', 'this twelfth day of Sowing', 'this last day of the Reaping', 'this second day of the Rains', 'this holy day',
+    'this ninth day of Leaf-Fall'];
+const HANDOUT_DECREE_YEARS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth',
+    'fifteenth', 'twentieth'];
+const HANDOUT_DECREE_FOOTS = ['To be read aloud at the market cross and posted at every gate.', 'Whoever tears down this notice shall answer for it.',
+    'Posted by order. Read it to those who cannot.', 'Let it be read aloud on three market days running.', 'A fair copy is kept at the town hall for anyone who doubts it.',
+    'Copied out by the clerk, at the usual fee.', 'Nailed up by order. The nail is also the town\'s property.', 'Read it twice. The second time, believe it.'];
+// Words a hamlet's decree goes without (it has no market, gates, walls, watch house, or town hall).
+const HANDOUT_DECREE_TOWNISH = /market|gate|watch house|town hall|cells|walls/;
+
+// The orders, one per kind: each gives { subject, text, penalty } from the town's words (w) and a coin amount helper (c).
+const HANDOUT_DECREE_KINDS = {
+    tax: w => {
+        const [thing, what] = randomArray([['every cart that comes into {town}', 'Carts'], ['every barrel of ale drawn in {town}', 'Ale'],
+            ['every window that faces the street', 'Windows'], ['every hearth with a fire in it', 'Hearths'], ['every beard longer than a hand', 'Beards'],
+            ['every horse stabled in {town}', 'Horses'], ['every hat worn on a holy day', 'Hats'], ['every lantern lit after dark', 'Lanterns'],
+            ['every pig, goat, and goose kept in {town}', 'Livestock'], ['every sword worn in the street', 'Swords']]);
+        const purpose = randomArray(['the mending of the bridge', 'the {Title}\'s wedding feast', 'the clearing of the trouble in {district}',
+            'the repair of the roads', 'the hire of sellswords against what troubles {district}', 'a statue of the {Title}', 'the debts of the last {Title}',
+            'a new roof for the town hall', 'the mending of the walls']);
+        const tax = w.c(randomArray([0.02, 0.05, 0.1, 0.2, 0.5, 1]));
+        return {
+            subject: randomArray([`Of a Tax Upon ${what}`, 'Concerning a New Tax', `The ${what} Tax`]),
+            text: `Whereas ${randomArray(['the coffers of {town} stand empty', 'the treasury is bare', 'the town has spent what it had and somewhat more'])}, and ${purpose} must be paid for, a tax of ${formatCoins(tax)} is laid upon ${thing}, from this day until the {Title} says otherwise.\n\nThe tax is to be paid ${randomArray(['at the town hall, in coin', 'to the {Title}\'s collector, who will call', 'on market day, to the clerk at the market cross', 'in coin, in person, and without complaint'])}.`,
+            penalty: randomArray([`Whoever is found to have dodged it shall pay ${formatCoins(tax * 10)}.`, 'Those who dodge it shall pay it tenfold, and the collector\'s time besides.',
+                'The goods of any who will not pay shall be taken in its place.'])
+        };
+    },
+    curfew: w => {
+        const fine = w.c(randomArray([1, 2, 5]));
+        return {
+            subject: randomArray(['Concerning a Curfew', 'Of the Night Streets', 'A Curfew Upon {town}']),
+            text: `Whereas the peace of {town} has lately been disturbed, no person shall be out of doors between ${randomArray(['the second bell after sunset', 'the lighting of the lamps', 'moonrise', 'the evening prayers', 'the tenth bell'])} and dawn, ${randomArray(['on account of the trouble in {district}', 'until the matter in {district} is settled', 'for the safety of all', 'while the thing that walks at night remains unfound'])}.\n\n${w.watch ? `${hoCap(w.watch)} ${w.is(w.watch)} ordered to send home anyone found abroad without a lantern and a good reason.` : 'Every household is to bar its door at dark and keep a lamp lit until morning.'}`,
+            penalty: randomArray([`A fine of ${formatCoins(fine)}, or a day in the stocks.`, `A fine of ${formatCoins(fine)}, and a night in the cells.`, `${formatCoins(fine)} for the first night, and twice that for every night after.`])
+        };
+    },
+    ban: w => {
+        const fine = w.c(randomArray([2, 5, 10, 25]));
+        const banned = randomArray(['the selling of fireworks', 'the keeping of owlbears, cockatrices, or anything bigger than a dog that bites', 'the casting of spells in the market',
+            'dicing and card play on holy days', 'singing in the street after dark', 'the wearing of masks in public', 'the sale of any potion the temple has not tasted',
+            'the feeding of the geese by the mill', 'the carrying of bare steel in the street', 'the selling of maps to anywhere underground',
+            'any talk of the trouble in {district}', ...w.faction ? ['all dealing with {faction}'] : []]);
+        return {
+            subject: randomArray(['Of Things Forbidden', 'Concerning a Prohibition', 'A Ban, Effective at Once']),
+            text: `Whereas ${randomArray(['certain persons have tried the patience of the town', 'complaints have reached the {Title} without end', 'there was an incident, and nobody wishes to speak of it', 'the town has suffered enough'])}, ${banned} is forbidden in {town} from this day.\n\n${randomArray(['This applies to visitors, and to adventurers in particular.', 'No exception will be made for bards.', 'The {Title} will hear no appeals.', 'Those who ask what counts as such will be told at length.'])}`,
+            penalty: randomArray([`${formatCoins(fine)} for a first offense, and the cells for a second.`, `A fine of ${formatCoins(fine)}, and the forbidden thing taken.`,
+                `${formatCoins(fine)}, and the offender's name read out on market day.`])
+        };
+    },
+    bounty: w => {
+        const [target, gp] = randomArray([['word that leads to whoever is behind the trouble in {district}', [50, 100, 150, 250]],
+            ['every goblin ear brought in, one ear to a goblin', [0.5, 1, 2]], ['each wolf pelt taken within a day\'s ride of {town}', [1, 2, 5]],
+            ['the rats of {district}, paid by the tail', [0.01, 0.02, 0.05]], ['the highwayman who robs the {town} road, taken alive', [100, 200, 500]],
+            ['the head of the beast that has been taking sheep', [50, 100, 200]], ['the return of the {Title}\'s stolen seal, no questions asked', [100, 150, 300]],
+            ['the capture of whoever painted that on the {Title}\'s door', [10, 25, 50]]]);
+        const pay = w.c(randomArray(gp));
+        return {
+            subject: randomArray(['A Bounty Offered', 'Concerning a Reward', 'Of a Price Set']),
+            text: `Whereas ${randomArray(['the town can no longer sleep easy', 'honest folk are afraid to walk the roads', 'the {Title} has had enough', 'the matter has gone on long enough'])}, a bounty of ${formatCoins(pay)} is offered for ${target}.\n\nClaims are paid ${randomArray(['at the watch house, on proof', 'at the {Title}\'s door, on proof', 'by the {Title}\'s clerk, on proof and in coin', 'on proof, and not before'])}.`,
+            penalty: randomArray([`False claims cost the claimant ${formatCoins(pay)} and some dignity.`, 'Any who bring false proof shall pay the bounty back twice over.', 'Claims made in bad faith will be remembered.'])
+        };
+    },
+    levy: w => {
+        const out = w.c(randomArray([2, 5, 10, 20]));
+        return {
+            subject: randomArray(['Concerning a Levy of Arms', 'Of the Militia', 'A Call to Arms']),
+            text: `Whereas ${randomArray(['the roads are no longer safe', 'something stirs in the hills', 'the trouble in {district} has grown past the watch', 'a raiding band has been seen within a day\'s ride', ...w.faction ? ['{faction} {faction:grows|grow} bolder by the day'] : []])}, every able-bodied ${randomArray(['soul', 'resident', 'householder'])} of {town} between the ages of ${randomArray([16, 18])} and ${randomArray([40, 50, 60])} shall present themselves ${randomArray(['in the market square', 'at the {Title}\'s door', 'on the green'])} ${randomArray(['at dawn on market day', 'by the next full moon', 'within three days of this notice'])}, to serve ${randomArray(['forty days', 'one season', 'until the danger has passed', 'a tenday'])} in ${randomArray(['the town militia', 'the {Title}\'s levy', 'the road patrols', 'the night watch'])}.\n\nEach shall bring ${randomArray(['a weapon, or a stout stick', 'boots, a blanket, and three days\' bread', 'a spear if they have one, and a pitchfork if not'])}. Those with good cause may buy their service out for ${formatCoins(out)}.`,
+            penalty: randomArray([`Any who fail to appear shall be fined ${formatCoins(out * 2)} and fetched.`, `Any who fail to appear shall be fined ${formatCoins(out)} and their names read out on market day.`, 'Any who hide from the levy shall serve twice the term.'])
+        };
+    },
+    closing: w => ({
+        subject: randomArray(['Concerning the Sickness', 'Of the Closing of {district}', 'For the Health of {town}']),
+        text: `Whereas a sickness has been found in {district}, ${w.districtAt} ${w.is(w.districtAt)} closed to all coming and going until the healers of {god} declare it clean. Food and water will be left at its edge each morning.\n\nAny who have been in {district} since ${randomArray(['the last market day', 'the new moon', 'the start of the tenday'])} are to show themselves to the healers ${randomArray(['at the temple', 'at once', 'before the next bell'])}.`,
+        penalty: randomArray(['Any who break the closing shall be held apart for a tenday, at their own cost.', `Any who slip in or out shall pay ${formatCoins(w.c(10))}, and be held apart.`])
+    })
+};
+
+// A town's decree: its ruler's order (a tax, curfew, ban, bounty, levy, or a district closed for sickness),
+// signed (without a nickname) and sealed by them. Runs inside a withSeed.
+function hoDecreeFromTown(tw, ctx) {
+    const hamlet = tw.size === 'hamlet', title = tw.leader.title, name = tw.leader.npc.name;
+    const [styles, office] = HANDOUT_DECREE_STYLES[tw.gov] || HANDOUT_DECREE_STYLES.mayor;
+    const district = randomArray(tw.districts).name, god = (typeof townDeity === 'function' && townDeity(tw, ctx) || {}).name || 'the temple';
+    const fac = typeof townFactionName === 'function' ? townFactionName(tw, ctx, rand()) : null;
+    const mult = { poor: 0.5, prosperous: 2 }[tw.wealth] || 1;
+    const w = {
+        c: gp => Math.max(0.01, Math.round(gp * mult * 100) / 100), watch: hamlet ? '' : tw.watch.name, faction: fac,
+        districtAt: district, is: s => /Men$/.test(s) || typeof facIsPlural === 'function' && facIsPlural(s) ? 'are' : 'is'
+    };
+    // A hamlet has no second district to close off, nor gates, market, or watch house to name.
+    const kinds = Object.keys(HANDOUT_DECREE_KINDS).filter(k => k !== 'closing' || !hamlet);
+    let order = HANDOUT_DECREE_KINDS[randomArray(kinds)](w);
+    for (let k = 0; hamlet && k < 60 && HANDOUT_DECREE_TOWNISH.test(order.text + order.penalty); k++) order = HANDOUT_DECREE_KINDS[randomArray(kinds)](w);
+    const fill = s => (fac ? facAgree(s, 'faction', fac) : s).replace(/\{town\}/g, tw.name).replace(/\{district\}/g, district).replace(/\{Title\}/g, title)
+        .replace(/\{faction\}/g, fac || '').replace(/\{god\}/g, god);
+    // Headline case for the subject's place names ("Of the Closing of the Old Quarter").
+    const headCase = s => s.split(' ').map(x => /^(of|the|and|by|on|in|at|a|for|upon)$/.test(x) ? x : hoCap(x)).join(' ');
+    const subject = order.subject.replace(/\{district\}/g, headCase(district)).replace(/\{town\}/g, tw.name);
+    const foots = HANDOUT_DECREE_FOOTS.filter(f => !hamlet || !HANDOUT_DECREE_TOWNISH.test(f));
+    return {
+        head: randomArray(HANDOUT_DECREE_HEADS), issuer: `${title} ${name}`, title: fill(randomArray(styles)), subject: hoCap(subject),
+        text: hoCap(fill(order.text)), penalty: fill(order.penalty),
+        date: `Given at ${tw.name}, ${randomArray(HANDOUT_DECREE_DAYS)}, in the ${randomArray(HANDOUT_DECREE_YEARS)} year of the ${title}'s ${office}.`,
+        sign: name.replace(/\s*"[^"]*"/g, ''), seal: randomArray(Object.keys(HANDOUT_SEALS)), ribbon: rand() < 0.75, foot: randomArray(foots)
+    };
+}
+
 // ── From a roll ───────────────────────────────────────────
 function hoNpcLook(n) {
     const sentence = t => { t = hoCap(String(t || '').trim()); return t && !/[.!?]$/.test(t) ? t + '.' : t; };
@@ -921,6 +1064,8 @@ function handoutFromSource(t, src) {
             h = hoCipherNote(msg, signer);
         } else if (src.town && t === 'paper') {
             h = hoPaperFromTown(src.town, src.ctx);
+        } else if (src.town && t === 'decree') {
+            h = { ...hoDecreeFromTown(src.town, src.ctx), byLabel: 'By order of' };
         } else if (src.shop && t === 'prices') {
             const s = src.shop, def = SHOP_TYPES[s.type];
             h = {
@@ -1131,6 +1276,27 @@ function handoutSheetHtml(h, ink = false) {
             ${h.plainLabel ? `<div class="ho-c-plainlabel">${hoEsc(h.plainLabel)}</div>` : ''}
             <div class="ho-c-plain">${hoParas(h.msg) || '<p class="ho-faint">…</p>'}</div>`);
     }
+    if (h.t === 'decree') {
+        // The seal takes the signer's initial; the ribbon hangs under it (no seal, no ribbon).
+        const seal = hoSealSvg(h.seal, hoInitial(h.sign || h.issuer) || '✦');
+        const ribbon = seal && h.ribbon ? `<svg class="ho-d-ribbon" viewBox="0 0 100 110" aria-hidden="true" style="--ho-wax:${HANDOUT_SEALS[h.seal]}">
+            <path d="M40 30L18 104L30 96L37 109L55 36Z"/><path d="M60 30L82 104L70 96L63 109L45 36Z"/></svg>` : '';
+        return sheet('decree', `
+            ${h.head ? `<div class="ho-d-head">${hoEsc(h.head)}</div>` : ''}
+            ${h.byLabel ? `<div class="ho-d-by">${hoEsc(h.byLabel)}</div>` : ''}
+            ${h.issuer ? `<div class="ho-d-issuer">${hoEsc(h.issuer)}</div>` : ''}
+            ${h.title ? `<div class="ho-d-title">${hoEsc(h.title)}</div>` : ''}
+            <div class="ho-d-orn" aria-hidden="true"></div>
+            ${h.subject ? `<div class="ho-d-subject">${hoEsc(h.subject)}</div>` : ''}
+            <div class="ho-d-text">${hoParas(h.text) || '<p class="ho-faint">…</p>'}</div>
+            ${h.penalty ? `<div class="ho-d-penalty">${hoParas(h.penalty)}</div>` : ''}
+            ${h.date ? `<div class="ho-d-date">${hoEsc(h.date)}</div>` : ''}
+            ${h.sign || seal ? `<div class="ho-d-close">
+                <div class="ho-d-sign">${h.sign ? `<div class="ho-hand ho-d-signed">${hoEsc(h.sign)}</div>` : ''}</div>
+                ${seal ? `<div class="ho-d-wax${ribbon ? ' ho-d-ribboned' : ''}">${ribbon}${seal}</div>` : ''}
+            </div>` : ''}
+            ${h.foot ? `<div class="ho-d-foot">${hoEsc(h.foot)}</div>` : ''}`);
+    }
     if (h.t === 'prices') {
         return sheet('prices', `
             <div class="ho-prices-name">${hoEsc(h.name || 'Price List')}</div>
@@ -1228,6 +1394,15 @@ function handoutText(h) {
             if (h.plainLabel) lines.push('', `${h.plainLabel}:`);
             if (h.msg.trim()) lines.push(h.msg.trim());
         }
+    } else if (h.t === 'decree') {
+        if (h.head) lines.push(h.head.toUpperCase(), '');
+        [h.byLabel, h.issuer, h.title].filter(Boolean).forEach(l => lines.push(l));
+        if (h.subject) lines.push('', h.subject.toUpperCase());
+        if (h.text.trim()) lines.push('', h.text.trim().replace(/\n{2,}/g, '\n\n'));
+        if (h.penalty.trim()) lines.push('', h.penalty.trim());
+        if (h.date) lines.push('', h.date);
+        if (h.sign) lines.push('', h.sign);
+        if (h.foot) lines.push('', h.foot);
     }
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }

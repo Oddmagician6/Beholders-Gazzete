@@ -216,6 +216,31 @@
 .ho-c-plain { font-size: 1.02rem; line-height: 1.5; }
 .ho-c-plain p { margin: 0 0 0.5em; }
 
+/* ── Decree (F80): a ruler's public order, framed, signed, and sealed with a ribbon ── */
+.ho-decree { max-width: 600px; padding: 34px 42px 24px; position: relative; text-align: center; }
+.ho-decree::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid var(--ho-line); outline: 1px solid var(--ho-line); outline-offset: 3px; pointer-events: none; }
+.ho-d-head { font-family: var(--font-display); font-weight: 700; color: var(--ho-dark); font-size: clamp(1.7rem, 6.5vw, 2.7rem); line-height: 1.1; }
+.ho-d-by { font-family: var(--font-head); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 12px; opacity: 0.85; }
+.ho-d-issuer { font-family: var(--font-head); font-weight: 900; color: var(--ho-dark); font-size: clamp(1.15rem, 4.4vw, 1.5rem); line-height: 1.2; margin-top: 2px; }
+.ho-d-title { font-style: italic; font-size: 0.98rem; margin-top: 3px; }
+.ho-d-orn { width: 70%; margin: 14px auto 12px; border-top: 3px double var(--ho-ink); position: relative; }
+.ho-d-orn::after { content: ''; position: absolute; left: 50%; top: -7px; width: 9px; height: 9px; background: var(--ho-ink); transform: translateX(-50%) rotate(45deg); }
+.ho-d-subject { font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+.ho-d-text { text-align: justify; font-size: 1.06rem; line-height: 1.55; }
+.ho-d-text p { margin: 0 0 0.7em; }
+.ho-d-text > p:first-of-type::first-letter { float: left; font-family: var(--font-display); font-weight: 700; color: var(--ho-dark); font-size: 3em; line-height: 0.8; padding: 4px 6px 0 0; }
+.ho-d-penalty { border-top: 1px solid var(--ho-line); border-bottom: 1px solid var(--ho-line); padding: 6px 4px; margin: 4px 0 10px; font-style: italic; font-size: 0.98rem; }
+.ho-d-penalty p { margin: 0; }
+.ho-d-date { font-style: italic; font-size: 0.92rem; text-align: right; }
+.ho-d-close { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 12px; }
+.ho-d-sign { flex: 1 1 auto; min-width: 0; text-align: left; padding-top: 22px; }
+.ho-d-signed { font-size: 1.55rem; line-height: 1.1; border-bottom: 1px solid var(--ho-ink); display: inline-block; max-width: 100%; padding: 0 18px 2px 4px; }
+.ho-d-wax { flex: 0 0 auto; position: relative; width: 96px; }
+.ho-d-ribboned { height: 132px; }
+.ho-d-wax .ho-seal { position: relative; width: 96px; height: 96px; margin: 0; }
+.ho-d-ribbon { position: absolute; left: 0; top: 26px; width: 96px; height: 106px; fill: var(--ho-wax); filter: brightness(0.85) drop-shadow(1px 2px 1px rgba(0,0,0,0.3)); }
+.ho-d-foot { font-family: var(--font-head); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 14px; opacity: 0.8; }
+
 /* ── Lore sheet (F51: the notebook's Print for Players) ── */
 .ho-lore { max-width: 680px; width: 100%; box-sizing: border-box; padding: 28px 34px 24px; font-size: 1rem; line-height: 1.45; }
 .ho-lore-kind { text-align: center; font-family: var(--font-head); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.8; }
@@ -251,6 +276,13 @@
   .ho-c-code { font-size: 1.12rem; }
   .ho-c-abc { font-size: 0.62rem; }
   .ho-c-glyphkey { grid-template-columns: repeat(7, 1fr); }
+  .ho-decree { padding: 28px 20px 20px; }
+  .ho-d-text { text-align: left; font-size: 1rem; }
+  .ho-d-wax, .ho-d-wax .ho-seal, .ho-d-ribbon { width: 76px; }
+  .ho-d-wax .ho-seal { height: 76px; }
+  .ho-d-ribboned { height: 106px; }
+  .ho-d-ribbon { top: 20px; height: 86px; }
+  .ho-d-signed { font-size: 1.3rem; }
 }
 @media (max-width: 440px) {
   .ho-g-head { flex-wrap: wrap; }
@@ -271,6 +303,7 @@
   .ho-g-ask { min-height: 3.3in; }
   .ho-paper { width: 7.6in; }
   .ho-cipher { width: 5.6in; }
+  .ho-decree { width: 6.6in; }
   .ho-cipher-key { width: 6.8in; margin-top: 0; break-before: page; }
   .ho-board-grid { grid-template-columns: repeat(3, 1fr); }
   .ho-notice, .ho-board-grid > * { break-inside: avoid; }

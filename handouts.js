@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER PAGE (F48)
    The form and live preview for handout-engine.js. One handout of each type is kept
-   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices, guild, paper, cipher } }),
+   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices, guild, paper, cipher, decree } }),
    so switching types or reloading keeps what you typed.
    A field marked keep (a guild's name, labels, and grades) is the sheet's own wording: filling a
    handout from a roll or a link leaves it as you set it, and it doesn't count as an edit.
@@ -288,7 +288,7 @@ function hoSetType(t) {
 // A new roll of the kind this handout is filled from.
 async function hoRoll() {
     const party = typeof loadParty === 'function' ? loadParty() : [];
-    const t = ho.t, from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest', paper: 'town', cipher: 'quest' }[t];
+    const t = ho.t, from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest', paper: 'town', cipher: 'quest', decree: 'town' }[t];
     if (Object.hasOwn(HO_SCRIPTS, from)) await hoReadySources([from]);
     if (t !== ho.t) return;   // the type changed while the engines came in
     const q = new URLSearchParams({ from, seed: newSeed() });
