@@ -158,6 +158,36 @@
 .ho-guild.ho-ink .ho-g-hole { background: #fff; box-shadow: inset 0 0 0 1.5px #2b2318; }
 .ho-guild.ho-ink .ho-g-label { color: #2b2318; }
 
+/* ── Broadsheet (F78): a town's own paper, in two or three columns ── */
+.ho-paper { max-width: 880px; padding: 22px 28px 24px; container-type: inline-size; }
+.ho-p-mast { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.ho-p-ear { width: 66px; height: auto; flex: 0 0 auto; }
+.ho-p-name { font-family: var(--font-display); font-weight: 700; color: var(--ho-dark); font-size: clamp(1.7rem, 6vw, 3.3rem); line-height: 1.05; text-align: center; min-width: 0; }
+.ho-p-strip {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: baseline; margin-top: 8px; padding: 4px 2px 3px;
+  border-top: 3px double var(--ho-ink); border-bottom: 1px solid var(--ho-ink);
+  font-family: var(--font-head); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.ho-p-motto { font-family: var(--font-body); font-style: italic; font-size: 0.86rem; letter-spacing: 0; text-transform: none; text-align: center; }
+.ho-p-price { text-align: right; }
+.ho-p-head { font-family: var(--font-head); font-weight: 900; color: var(--ho-dark); font-size: clamp(1.3rem, 4.6vw, 2.2rem); line-height: 1.1; text-align: center; margin: 12px 0 10px; }
+.ho-p-body { column-count: 3; column-gap: 22px; column-rule: 1px solid var(--ho-line); font-size: 0.92rem; line-height: 1.45; text-align: justify; hyphens: auto; }
+.ho-p-cols2 .ho-p-body { column-count: 2; }
+.ho-p-body p { margin: 0 0 0.6em; }
+.ho-p-lead > p:first-of-type::first-letter { float: left; font-family: var(--font-display); font-weight: 700; color: var(--ho-dark); font-size: 3em; line-height: 0.8; padding: 4px 6px 0 0; }
+.ho-p-art { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto 8px; break-inside: avoid; }
+.ho-p-story-head { font-family: var(--font-head); font-weight: 700; color: var(--ho-dark); font-size: 1rem; line-height: 1.2; text-align: center; border-top: 1px solid var(--ho-line); padding-top: 7px; margin: 4px 0 5px; break-after: avoid; }
+.ho-p-ads { border-top: 3px double var(--ho-ink); padding-top: 6px; margin-top: 4px; }
+.ho-p-adslabel { font-family: var(--font-head); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; margin-bottom: 7px; break-after: avoid; }
+.ho-p-ad { break-inside: avoid; display: flow-root; border: 1.5px solid var(--ho-ink); padding: 8px 10px 6px; margin: 0 0 10px; text-align: left; }
+.ho-p-adart { float: left; width: 48px; height: auto; margin: 0 8px 4px 0; }
+.ho-p-adhead { font-family: var(--font-head); font-weight: 900; font-size: 0.95rem; line-height: 1.2; color: var(--ho-dark); }
+.ho-p-ad p { font-size: 0.86rem; margin: 3px 0; }
+.ho-p-adby { font-style: italic; font-size: 0.8rem; }
+/* The columns follow the sheet's own width (the preview sits beside the form). */
+@container (max-width: 700px) { .ho-p-cols3 .ho-p-body { column-count: 2; } }
+@container (max-width: 480px) { .ho-p-body { column-count: 1 !important; } }
+
 /* ── Lore sheet (F51: the notebook's Print for Players) ── */
 .ho-lore { max-width: 680px; width: 100%; box-sizing: border-box; padding: 28px 34px 24px; font-size: 1rem; line-height: 1.45; }
 .ho-lore-kind { text-align: center; font-family: var(--font-head); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.8; }
@@ -184,6 +214,11 @@
   .ho-g-name { font-size: 1.18rem; }
   .ho-g-pair { gap: 12px; }
   .ho-g-plea { font-size: 1.08rem; }
+  .ho-paper { padding: 18px 14px 18px; }
+  .ho-p-ear { width: 40px; }
+  .ho-p-mast { gap: 8px; }
+  .ho-p-strip { grid-template-columns: 1fr; gap: 2px; text-align: center; }
+  .ho-p-price { text-align: center; }
 }
 @media (max-width: 440px) {
   .ho-g-head { flex-wrap: wrap; }
@@ -202,6 +237,7 @@
   .ho-note { width: 4.6in; transform: none; }
   .ho-guild { width: 5.6in; }
   .ho-g-ask { min-height: 3.3in; }
+  .ho-paper { width: 7.6in; }
   .ho-board-grid { grid-template-columns: repeat(3, 1fr); }
   .ho-notice, .ho-board-grid > * { break-inside: avoid; }
 }

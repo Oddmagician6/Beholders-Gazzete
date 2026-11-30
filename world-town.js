@@ -4,7 +4,8 @@
    buildings, notable people (each opens on the NPC page), the factions in town (they
    open on the Factions tab), its taverns (Toolbox Tavern) and shops (Shop page), laws
    and customs, trouble (and who is behind it), rumors, market day, sights, a local
-   legend, and a quest hook (Toolbox Quest). "Use the Pantheon
+   legend, and a quest hook (Toolbox Quest). 📜 Make a Handout opens the town's own broadsheet in the
+   Handout Maker (F78). "Use the Pantheon
    tab's gods" links a pantheon, and then the temple and the factions follow its gods.
    A town opened from a Continent tab marker stands in that realm (cont=…&ctown=): its
    rule follows the realm's kinds of government, and it knows its climate and exports.
@@ -143,6 +144,21 @@ function townShopLink(sh) {
     return 'shop?' + new URLSearchParams({ seed: sh.seed, type: sh.type, wealth: sh.wealth }).toString();
 }
 
+// The town's own newspaper in the Handout Maker (F78): the town as rolled (its options resolved), its gods, and,
+// for a town on the Continent tab, its rule (gov=) plus the continent itself for the link back.
+function townHandoutLink(t) {
+    const q = new URLSearchParams({ t: 'paper', from: 'town', seed: t.seed, size: t.size, setting: t.setting, wealth: t.wealth });
+    if (t.realms) q.set('world', 'realms');
+    const cs = townState.realm ? townState.cont : null;
+    if (cs) {
+        q.set('gov', t.gov);
+        q.set('cont', cs.seed);
+        Object.entries(TOWN_CONT_KEYS).forEach(([key, opt]) => { if (cs[opt] && cs[opt] !== 'random') q.set(key, cs[opt]); });
+        q.set('ctown', cs.town + 1);
+    }
+    return 'handouts?' + townGodParams(q).toString();
+}
+
 function townQuestLink(t) {
     return 'toolbox?' + new URLSearchParams({ tab: 'quest', seed: t.questSeed, ...(t.realms ? { world: 'realms', town: t.name } : {}) }).toString();
 }
@@ -277,6 +293,7 @@ function renderTown() {
                 ${rumorIdx.length
                     ? `<ul class="wb-list">${rumorIdx.map(i => `<li>"${esc(townRumorList[i].text)}"</li>`).join('')}</ul>`
                     : '<p class="wb-small">The gossip is still on its way.</p>'}
+                ${ruleLinkOk(townHandoutLink(t)) ? `<p class="pan-links"><a class="btn" href="${esc(townHandoutLink(t))}" title="The town's own newspaper, with its trouble, its rumors, and a job, ready to print">📜 Make a Handout</a></p>` : ''}
             </section>
         </div>
         <div class="wb-grid">

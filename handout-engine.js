@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER (F48): player handouts, page-free.
    Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), shop
-   price lists, and guild request slips (F77, every printed word a field). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
+   price lists, guild request slips (F77, every printed word a field), and broadsheets (F78, a town's own paper). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
    has, handoutClean() trims anything (a save, a backup) to that shape, handoutSheetHtml()
    draws it in the parchment style of handouts.css (escaped, so typed text is safe), and
    handoutText() is the plain text for Copy.
@@ -12,6 +12,8 @@
    Needs rng.js, coins.js, npc-data.js; quests need monsters-data.js, encounter-engine.js,
    quest-engine.js; shops need market-data.js, names-data.js, shop-engine.js; one-shots need
    oneshot-engine.js and the engines it lists (the Handout Maker loads them when a link names one).
+   Towns need pantheon-engine.js, faction-engine.js, tavern-engine.js, town-engine.js, and classifieds.js for a
+   broadsheet's small ads, with rumors.json in hoRumorList (loaded the same way).
    The tables here are the Gazette's own.
    ============================================ */
 
@@ -20,8 +22,16 @@ const HANDOUT_TYPES = {
     letter: { icon: '✉️', label: 'Letter' },
     board: { icon: '📌', label: 'Bounty Board' },
     prices: { icon: '🏷️', label: 'Price List' },
-    guild: { icon: '🧭', label: 'Guild Request' }
+    guild: { icon: '🧭', label: 'Guild Request' },
+    paper: { icon: '📰', label: 'Broadsheet' }
 };
+
+// The woodcuts in img/woodcut/ a broadsheet's lead story and ads can carry, as [value, label] picker options.
+const HANDOUT_WOODCUTS = [['', 'No picture'], ['rumor', 'Two gossips whispering'], ['monster-sighting', 'A farmer and a monster'],
+    ['npc-of-the-day', 'A local face'], ['side-quest', 'A notice post'], ['magic-item', 'A glowing chest'], ['weather-vane', 'A dragon weather vane'],
+    ['ad-wanted', 'A magnifying glass'], ['ad-for-sale', 'A loaded cart'], ['ad-lost', 'A lost leash'], ['ad-for-hire', 'A hand with a purse'],
+    ['ad-display', 'A hanging shop sign'], ['paperboy', 'A goblin paperboy']];
+const HANDOUT_AD_ARTS = [...HANDOUT_WOODCUTS.slice(7), ...HANDOUT_WOODCUTS.slice(1, 7), HANDOUT_WOODCUTS[0]];
 
 // Wanted-poster sketches in img/wanted/, one per race and gender, as [value, label] picker options.
 // A poster filled from an NPC picks theirs.
@@ -100,6 +110,27 @@ const HANDOUT_FIELDS = {
         { k: 'c3Label', label: 'Clerk line 3 label', max: 30, keep: true, more: true },
         { k: 'c4Label', label: 'Clerk line 4 label', max: 30, keep: true, more: true },
         { k: 'foot', label: 'Small print', max: 200, area: true, rows: 2, keep: true, more: true }
+    ],
+    // late: on the form after the stories (the ads).
+    paper: [
+        { k: 'name', label: 'Paper name', max: 70 },
+        { k: 'motto', label: 'Motto', max: 120 },
+        { k: 'dateline', label: 'Dateline', max: 100 },
+        { k: 'price', label: 'Price', max: 40 },
+        { k: 'cols', label: 'Columns', options: [['3', 'Three columns'], ['2', 'Two columns']], keep: true },
+        { k: 'ears', label: 'Pictures beside the name', check: true, keep: true },
+        { k: 'leadHead', label: 'Lead story headline', max: 110 },
+        { k: 'leadText', label: 'Lead story', max: 1800, area: true, rows: 8 },
+        { k: 'leadArt', label: 'Lead story picture', options: HANDOUT_WOODCUTS },
+        { k: 'ad1Head', label: 'Ad 1 heading', max: 70, late: true },
+        { k: 'ad1Text', label: 'Ad 1 text', max: 320, area: true, late: true },
+        { k: 'ad1By', label: 'Ad 1 contact', max: 90, late: true },
+        { k: 'ad1Art', label: 'Ad 1 picture', options: HANDOUT_AD_ARTS, late: true },
+        { k: 'ad2Head', label: 'Ad 2 heading', max: 70, late: true },
+        { k: 'ad2Text', label: 'Ad 2 text', max: 320, area: true, late: true },
+        { k: 'ad2By', label: 'Ad 2 contact', max: 90, late: true },
+        { k: 'ad2Art', label: 'Ad 2 picture', options: HANDOUT_AD_ARTS, late: true },
+        { k: 'adsLabel', label: 'Ads heading', max: 50, keep: true, more: true }
     ]
 };
 
@@ -125,6 +156,10 @@ const HANDOUT_LISTS = {
         { k: 'name', label: 'Item', max: 70 },
         { k: 'price', label: 'Price (gp)', gp: true },
         { k: 'note', label: 'Note', max: 40 }
+    ] },
+    paper: { key: 'stories', min: 1, max: 4, add: '➕ Add a Story', one: 'Story', fields: [
+        { k: 'head', label: 'Headline', max: 80 },
+        { k: 'text', label: 'Story', max: 600, area: true }
     ] }
 };
 
@@ -177,7 +212,8 @@ function handoutBlank(t) {
         letter: { close: 'Yours,', seal: 'red' },
         board: { title: 'Notices & Bounties' },
         prices: { foot: 'Prices change with the market bell.' },
-        guild: HANDOUT_GUILD_WORDS
+        guild: HANDOUT_GUILD_WORDS,
+        paper: { name: 'The Town Crier', price: 'One copper', cols: '3', ears: true, adsLabel: 'Notices & Advertisements' }
     }[t];
     return handoutClean(t, start);
 }
@@ -194,8 +230,15 @@ const HANDOUT_SOURCES = {
     // list reopens with the prices it was made with, as the shop showed them then.
     shop: { icon: '🏪', label: 'shop', fills: ['prices'], keys: ['type', 'wealth', 'at'], text: ['name'], page: 'shop' },
     // A One-Shot Generator adventure (its address: seed, level, party, len, tone, kind, set, art). Only the D&D page links here.
-    oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' }
+    oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' },
+    // A Worldbuilder town (F78): the Town tab's own keys, its linked pantheon's, and its continent's (kept only for the
+    // link back), plus gov=, the rule a continent's realm gave it (rollTown's opts.govs), so no continent needs rolling here.
+    town: { icon: '🏘️', label: 'town', fills: ['paper'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
+        'cont', 'csize', 'cland', 'cnat', 'ctown'], text: [], page: 'worldbuilder?tab=town' }
 };
+
+// rumors.json's rumors, which a town's rumors are draws into (the Handout Maker fetches them before it replays a town link).
+const hoRumorList = [];
 
 // The article campaign blocks a one-shot link's art= names, by id, as osArticleGiven made them
 // (the Handout Maker fetches them before it replays the link; one missing rolls as the One-Shot page does offline).
@@ -279,6 +322,20 @@ function handoutSource(src) {
             }, set, pin);
             return { ...src, oneshot, title: oneshot.title };
         }
+        if (src.from === 'town') {
+            if (typeof rollTown !== 'function') return null;
+            // As the Town tab reads its address (applyTownUrl); rollTown rolls any option it doesn't know.
+            const gov = p.get('gov'), gods = parseSeed(p.get('gods'));
+            const town = rollTown(src.seed, { size: p.get('size'), setting: p.get('setting'), wealth: p.get('wealth'), world: p.get('world') === 'realms' ? 'realms' : '',
+                govs: TOWN_GOVS.some(g => g.key === gov) ? [gov] : null });
+            let pantheon = null;
+            if (gods && typeof rollPantheon === 'function') {
+                const g = { seed: gods };
+                [['gsize', 'size'], ['gshape', 'shape'], ['gnaming', 'naming'], ['gworld', 'world']].forEach(([key, opt]) => { g[opt] = p.get(key) || 'random'; });
+                pantheon = rollPantheon(gods, g);
+            }
+            return { ...src, town, ctx: { factions: townFactions(town), pantheon, realm: null }, title: town.name };
+        }
     } catch (e) {
         return null;
     }
@@ -290,6 +347,7 @@ function handoutSourceLink(src) {
     const q = new URLSearchParams(src.p);
     q.delete('from');
     q.delete('at');   // the shop page shows today's prices
+    q.delete('gov');  // the Town tab takes its rule from the continent (cont=…) instead
     const page = HANDOUT_SOURCES[src.from].page;
     return page + (page.includes('?') ? '&' : '?') + q.toString();
 }
@@ -423,6 +481,138 @@ function hoGuildPlea(ask, { client = '', names = [], deadline = '', stakes = '' 
     if (stakes) lines.push(hoStop(`If nobody comes, ${hoLower(mine(stakes), names)}`));
     lines.push(randomArray(HANDOUT_GUILD_CLOSE));
     return lines.join(' ');
+}
+
+// ── Broadsheets (F78): a town's own paper ──
+// The paper is "The <town> <one of these>".
+const HANDOUT_PAPER_NAMES = ['Crier', 'Courier', 'Herald', 'Chronicle', 'Tidings', 'Bell', 'Lantern', 'Post', 'Intelligencer', 'Broadsheet',
+    'Weekly', 'Messenger', 'Town Crier', 'Observer', 'Advertiser', 'Clarion'];
+const HANDOUT_PAPER_MOTTOS = [
+    'All the news the watch allows', 'Printed by candle, read by lamplight', 'Truth, rumor, and the price of grain',
+    'If it happened here, we heard about it', 'Read it before your neighbor tells you', 'Fit for the tavern, the temple, and the privy',
+    'Honest news at an honest price', 'We print what others only whisper', 'Every word checked twice, most of them once',
+    'The news, and then some', 'Older than the town hall, and better kept', 'Spreading word since the first well was dug'
+];
+const HANDOUT_PAPER_DAYS = ['Market Day Edition', 'Morning Edition', 'Evening Edition', 'Holy Day Edition', 'Special Edition', 'Second Printing',
+    'The Tenday\'s End', 'First of the Month'];
+const HANDOUT_PAPER_PRICES = {
+    poor: ['Half a copper', 'One copper, or a turnip', 'One copper', 'Free to anyone who can read it'],
+    modest: ['One copper', 'Two coppers', 'One copper, two on holy days', 'Two coppers, and worth it'],
+    prosperous: ['Five coppers', 'One silver', 'One silver, and worth every bit', 'Three coppers, gilt edges extra']
+};
+// The lead story's headline: {town}, {district}, {Leader} (the leader's title).
+const HANDOUT_PAPER_HEADS = ['Trouble in {town}', 'Fear Grips {district}', 'Watch Baffled', 'What Is Happening in {district}?', '{Leader} Urges Calm',
+    'Townsfolk Demand Answers', 'Nobody Is Talking', 'Strange Days in {town}', '{town} Holds Its Breath', 'Is Anyone Safe?',
+    'Worse Than Last Week', 'The Talk of {town}'];
+const HANDOUT_PAPER_QUOTES = [
+    'I have lived here all my life and never seen the like', 'Somebody knows more than they are saying', 'I lock my door now. I never used to lock my door',
+    'It is the worst thing to happen here since the flood', 'If the watch will not do something, somebody else will have to', 'My grandmother warned us about this',
+    'I am not scared. I am just staying indoors', 'Mark my words, it will get worse before it gets better', 'Everyone has a theory, and they are all wrong but mine',
+    'We need hired help, and we need it soon', 'I saw it with my own eyes, and I wish I had not', 'It is bad for business, and it is bad for sleep'
+];
+// What the town's leader did about it (after the leader's title and name).
+const HANDOUT_PAPER_LEADER = [
+    'has promised a full inquiry.', 'said there was no cause for alarm, from behind a locked door.', 'could not be reached for comment.',
+    'has called a meeting, to be held as soon as somebody can find the key to the hall.', 'blamed outsiders, as is tradition.',
+    'has posted a reward, the size of which is still being argued.', 'told this paper the matter is "in hand", and would not say whose.',
+    'is said to be furious, and also asleep.', 'has asked every household to keep a lamp lit and a bucket full.'
+];
+// The lead story's last line: who to tell.
+const HANDOUT_PAPER_CLOSE = [
+    'Anyone who knows more is asked to speak to {who}.', '{Who} asks that anyone with information come forward.',
+    'Readers with word of it should leave it with {who}.', 'Any able hands willing to look into it should see {who}.',
+    'This paper will print more as soon as {who} tells us anything.'
+];
+// A rumor as a short item: its headline ({tavern}: the town's first tavern), and a line after it.
+const HANDOUT_PAPER_RUMOR_HEADS = ['Overheard at {tavern}', 'Word on the Street', 'They Say', 'Heard at Market', 'Unconfirmed', 'Our Correspondent at the Bar',
+    'Whispers', 'Is It True?'];
+const HANDOUT_PAPER_RUMOR_TAILS = ['This paper could not confirm it.', 'Our source would not give a name.', 'The watch declined to comment.',
+    'Make of it what you will.', 'We print it as we heard it.', 'Three people swore to it. Two of them were sober.', 'Readers who know better may write in.'];
+const HANDOUT_PAPER_PIECES = {
+    market: ['Market Day', 'At the Market', 'Bargains and Bunting'],
+    law: ['By Order', 'Mind the Law', 'A Reminder'],
+    legend: ['From the Old Stories', 'As Grandmother Tells It', 'A Tale of {town}'],
+    custom: ['Our Ways', 'For Visitors', 'Local Custom'],
+    sight: ['Worth a Visit', 'Seen About Town', 'Do Not Miss']
+};
+const HANDOUT_PAPER_JOBS = ['Help Wanted', 'Capable Hands Wanted', 'Work Going', 'Brave Souls Wanted', 'Situation Vacant'];
+// A lead story with one of these in it gets the monster woodcut.
+const HANDOUT_PAPER_MONSTER = /dragon|beast|creature|monster|wol(f|ves)|rats|howl|sheep|livestock|troll|ogre|undead|ghost|spider|serpent|wyvern|thing in/i;
+
+// Shuffled with rand(), so a seed deals it the same way.
+function hoShuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+}
+
+// A town's paper: the masthead, its trouble as the lead story, its rumors and other news as short items,
+// and two ads (its quest as a job, then one of its shops or a classified). Runs inside a withSeed.
+function hoPaperFromTown(tw, ctx) {
+    const town = tw.name, paper = `The ${town} ${randomArray(HANDOUT_PAPER_NAMES)}`;
+    const tavern = tw.taverns.length && typeof rollTavern === 'function' ? townTavern(tw.taverns[0]).name : '';
+    const district = tw.districts[Math.floor(tw.trouble.district * tw.districts.length)].name;
+    const leader = `${tw.leader.title} ${tw.leader.npc.name}`;
+    // Headline case for the district, which always sits mid-headline: "the hamlet" -> "the Hamlet", small words kept small.
+    const headCase = s => s.split(' ').map(w => /^(of|the|and|by|on|in|at|a)$/.test(w) ? w : hoCap(w)).join(' ');
+    const fill = s => s.replace(/\{town\}/g, town).replace(/\{district\}/g, headCase(district)).replace(/\{Leader\}/g, tw.leader.title)
+        .replace(/\{tavern\}/g, tavern);
+    // Quoted: anyone in town but whoever is behind the trouble.
+    const behind = Math.floor(tw.trouble.person * tw.people.length);
+    const others = tw.people.filter((p, i) => i !== behind);
+    const who = randomArray(others.length ? others : tw.people);
+    const ask = tw.captain ? `${tw.captain.npc.name}, captain of ${tw.watch.name}` : tavern ? `the keeper of ${tavern.replace(/^The /, 'the ')}` : leader;
+    const trouble = townTroubleText(tw, ctx);
+    const close = randomArray(HANDOUT_PAPER_CLOSE);
+    const lead = [
+        trouble,
+        `"${randomArray(HANDOUT_PAPER_QUOTES)}," says ${who.npc.name}, ${hoLower(who.role)}.`,
+        `${leader} ${randomArray(HANDOUT_PAPER_LEADER)}`,
+        close.startsWith('{Who}') ? hoCap(close.replace('{Who}', ask.includes(', captain of ') ? ask + ',' : ask)) : close.replace('{who}', ask)
+    ];
+    const h = {
+        name: paper, motto: randomArray(HANDOUT_PAPER_MOTTOS),
+        dateline: `${randomArray(HANDOUT_PAPER_DAYS)} · No. ${randomInt(12, 980)}`,
+        price: randomArray(HANDOUT_PAPER_PRICES[tw.wealth] || HANDOUT_PAPER_PRICES.modest),
+        leadHead: fill(randomArray(HANDOUT_PAPER_HEADS)), leadText: lead.join('\n\n'),
+        leadArt: HANDOUT_PAPER_MONSTER.test(trouble) ? 'monster-sighting' : 'rumor'
+    };
+
+    // Two or three short items: up to two of the town's rumors, and its other news between them.
+    const total = randomInt(2, 3);
+    const heads = hoShuffle(HANDOUT_PAPER_RUMOR_HEADS.filter(x => tavern || !x.includes('{tavern}')));
+    // The town's own rumors (the Town tab's), less the quest hooks (no truth to them yet: "Find the thief.").
+    const rumors = townRumorIndexes(tw, hoRumorList).filter(i => typeof hoRumorList[i].truth === 'number').slice(0, total - 1)
+        .map((i, k) => ({ head: fill(heads[k]), text: `${hoStop(hoRumorList[i].text)} ${randomArray(HANDOUT_PAPER_RUMOR_TAILS)}` }));
+    const piece = {
+        market: () => townMarketText(tw, ctx),
+        law: () => townLawLines(tw)[0],
+        legend: () => `They say ${tw.legend.tale}.`,
+        custom: () => tw.customs[0],
+        sight: () => `Visitors should not miss ${tw.sights[0]}.`
+    };
+    const news = hoShuffle(Object.keys(piece).filter(k => k !== 'law' || tw.laws.length))
+        .map(k => ({ head: fill(randomArray(HANDOUT_PAPER_PIECES[k])), text: piece[k]() }));
+    const stories = [];
+    for (let k = 0; stories.length < total; k++) {
+        if (rumors[k]) stories.push(rumors[k]);
+        if (stories.length < total) stories.push(news[k]);
+    }
+    h.stories = stories;
+
+    // The town's job in its giver's words, then a shop of the town's or a small ad (its box number at this paper).
+    const q = townQuest(tw), g = q.giver;
+    Object.assign(h, { ad1Head: randomArray(HANDOUT_PAPER_JOBS), ad1Text: q.task.replace(/the giver's /g, 'my '), ad1By: `Ask for ${g.name}, ${String(g.profession || '').toLowerCase()}`, ad1Art: 'ad-wanted' });
+    const small = typeof CLASSIFIEDS !== 'undefined' ? CLASSIFIEDS.filter(a => ['hire', 'sale', 'lost'].includes(a.k)) : [];
+    if (rand() < 0.5 && tw.shops.length || !small.length) {
+        const sh = randomArray(tw.shops), s = townShop(sh);
+        Object.assign(h, { ad2Head: s.name, ad2Text: `${SHOP_TYPES[sh.type].label}, ${tw.districts[sh.district].name}. "${s.greeting}"`,
+            ad2By: `${s.keeper.name}, proprietor`, ad2Art: 'ad-display' });
+    } else {
+        const a = randomArray(small);
+        Object.assign(h, { ad2Head: a.h, ad2Text: a.t, ad2By: (a.by || '').replace(/\bthe Gazette\b/g, paper.replace(/^The /, 'the ')), ad2Art: CLASSIFIED_KINDS[a.k].art });
+    }
+    return h;
 }
 
 // ── Newer lines (E7) ──────────────────────────────────────
@@ -586,6 +776,8 @@ function handoutFromSource(t, src) {
             const grade = hoGuildGrade(gp);
             h = { ...HANDOUT_GUILD_WORDS, no: String(randomInt(1, 9999)).padStart(4, '0'), by, place, ask,
                 fee: formatCoins(gp) + randomArray(HANDOUT_GUILD_FEE[grade]), grade, c1: '', c2: '', c3: '', c4: '' };
+        } else if (src.town && t === 'paper') {
+            h = hoPaperFromTown(src.town, src.ctx);
         } else if (src.shop && t === 'prices') {
             const s = src.shop, def = SHOP_TYPES[s.type];
             h = {
@@ -674,6 +866,10 @@ function hoCompassSvg() {
 
 const hoInitial = name => (String(name || '').trim().match(/\p{L}/u) || [''])[0].toUpperCase();
 
+// A broadsheet's ads that have any words: [{ head, text, by, art }].
+const hoPaperAds = h => [1, 2].map(i => ({ head: h[`ad${i}Head`], text: h[`ad${i}Text`], by: h[`ad${i}By`], art: h[`ad${i}Art`] }))
+    .filter(a => a.head || a.text.trim() || a.by);
+
 // The handout as a sheet. ink: a plain white sheet that saves printer ink.
 function handoutSheetHtml(h, ink = false) {
     const sheet = (cls, inner) => `<div class="ho-sheet ho-${cls}${ink ? ' ho-ink' : ''}">${inner}</div>`;
@@ -751,6 +947,23 @@ function handoutSheetHtml(h, ink = false) {
             </div>` : ''}
             ${h.foot ? `<div class="ho-g-foot">${hoEsc(h.foot)}</div>` : ''}`);
     }
+    if (h.t === 'paper') {
+        const pic = (art, cls) => art ? `<img class="${cls}" src="img/woodcut/${hoEsc(art)}.webp" alt="">` : '';
+        const ads = hoPaperAds(h);
+        const strip = h.dateline || h.motto || h.price;
+        const lead = h.leadText.trim() || h.leadArt;
+        return sheet(`paper ho-p-cols${h.cols}`, `
+            ${h.name || h.ears ? `<div class="ho-p-mast">${h.ears ? pic('weather-vane', 'ho-p-ear') : ''}<div class="ho-p-name">${hoEsc(h.name)}</div>${h.ears ? pic('paperboy', 'ho-p-ear') : ''}</div>` : ''}
+            ${strip ? `<div class="ho-p-strip"><span class="ho-p-date">${hoEsc(h.dateline)}</span><span class="ho-p-motto">${hoEsc(h.motto)}</span><span class="ho-p-price">${hoEsc(h.price)}</span></div>` : ''}
+            ${h.leadHead ? `<div class="ho-p-head">${hoEsc(h.leadHead)}</div>` : ''}
+            <div class="ho-p-body">
+                ${lead ? `<div class="ho-p-lead">${pic(h.leadArt, 'ho-p-art')}${hoParas(h.leadText)}</div>` : ''}
+                ${h.stories.filter(s => s.head || s.text.trim()).map(s => `<div class="ho-p-story">${s.head ? `<div class="ho-p-story-head">${hoEsc(s.head)}</div>` : ''}${hoParas(s.text)}</div>`).join('')}
+                ${ads.length ? `<div class="ho-p-ads">${h.adsLabel ? `<div class="ho-p-adslabel">${hoEsc(h.adsLabel)}</div>` : ''}${ads.map(a => `
+                    <div class="ho-p-ad">${pic(a.art, 'ho-p-adart')}${a.head ? `<div class="ho-p-adhead">${hoEsc(a.head)}</div>` : ''}${hoParas(a.text)}${a.by ? `<div class="ho-p-adby">${hoEsc(a.by)}</div>` : ''}</div>`).join('')}
+                </div>` : ''}
+            </div>`);
+    }
     if (h.t === 'prices') {
         return sheet('prices', `
             <div class="ho-prices-name">${hoEsc(h.name || 'Price List')}</div>
@@ -814,6 +1027,24 @@ function handoutText(h) {
         else if (clerk.length) lines.push('');
         clerk.forEach(([l, v]) => lines.push(`${l ? `${l}: ` : ''}${v || '____________'}`));
         if (h.foot) lines.push('', h.foot);
+    } else if (h.t === 'paper') {
+        const flat = s => s.trim().replace(/\n{2,}/g, '\n\n');
+        if (h.name) lines.push(h.name.toUpperCase());
+        const strip = [h.dateline, h.motto, h.price].filter(Boolean).join(' · ');
+        if (strip) lines.push(strip);
+        if (h.leadHead) lines.push('', h.leadHead.toUpperCase());
+        if (h.leadText.trim()) lines.push('', flat(h.leadText));
+        h.stories.filter(s => s.head || s.text.trim()).forEach(s => {
+            lines.push('');
+            if (s.head) lines.push(s.head.toUpperCase());
+            if (s.text.trim()) lines.push(flat(s.text));
+        });
+        const ads = hoPaperAds(h);
+        if (ads.length) {
+            lines.push('');
+            if (h.adsLabel) lines.push(`${h.adsLabel}:`);
+            ads.forEach(a => lines.push(`- ${[a.head, a.text.trim().replace(/\s*\n+\s*/g, ' '), a.by && `(${a.by})`].filter(Boolean).join(' ')}`));
+        }
     }
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
