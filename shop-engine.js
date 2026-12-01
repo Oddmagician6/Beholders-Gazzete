@@ -459,8 +459,10 @@ function shopPrices(shop, t = Date.now()) {
         const item = byId[s.id];
         const now = marketPrice(item, t), dayAgo = marketPrice(item, t - MARKET_DAY_MS);
         const sale = !!(shop.sale && shop.sale.id === s.id);
+        // Another system may name the spell a scroll or wand holds (shop-pf2e.js).
+        const held = typeof shopStockSpell === 'function' ? shopStockSpell(shop, s.id, item.name) : null;
         return {
-            ...s, name: item.name, category: item.category, sale,
+            ...s, name: held ? held.name : item.name, spell: held ? held.spell : null, category: item.category, sale,
             price: coins(now * mod * (sale ? 1 - SHOP_SALE_OFF : 1)), listPrice: coins(now * markup),
             change: Math.round((now - dayAgo) / dayAgo * 1000) / 10
         };

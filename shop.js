@@ -127,7 +127,7 @@ function render() {
     if (!shop) { card.innerHTML = '<p class="muted">The shutters creak open…</p>'; return; }
     const def = SHOP_TYPES[shop.type];
     const rows = shopPrices(shop).map(p => `<tr>
-            <td class="item">${esc(p.name)}${p.sale ? ' <span class="sale-tag">Sale</span>' : ''}</td>
+            <td class="item">${esc(p.name)}${p.sale ? ' <span class="sale-tag">Sale</span>' : ''}${p.spell ? `<br><small class="muted">Holds <a href="pf2e/spell/${p.spell}">${esc(PF2E_SPELLS[p.spell].n)}</a>.</small>` : ''}</td>
             <td class="num">${p.qty > 1 ? '×' + p.qty : '1'}</td>
             <td class="num price">${wasPrice(p) ? `<s class="was">${formatCoins(p.listPrice)}</s>` : ''}${formatCoins(p.price)}</td>
             <td class="num chg">${changeHTML(p.change)}</td>

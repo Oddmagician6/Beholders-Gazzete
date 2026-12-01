@@ -46,6 +46,21 @@ const SHOP_PF2E_STOCK = {
     SHOP_GENERIC_JOBS.forEach((s, i) => { SHOP_GENERIC_JOBS[i] = coins(s); });
 })();
 
+// A scroll or wand of "Nth-rank Spell" holds a common spell of that rank, as loot-pf2e.js's do. The pick
+// follows the shop's seed and the item, apart from the stock draws, so a shared link shows the same spell
+// and older links keep their stock. Needs pf2e-spells-data.js; without it (or a seed) the name stays generic.
+const SHOP_PF2E_SPELL_POOLS = {};
+// Only the plain Magic Wand and Scroll of a rank: a specialty wand (Crackling Lightning, Widening) says its own spell.
+function shopStockSpell(shop, id, name) {
+    const m = /^(?:Magic Wand \(|Scroll of )(\d+)(?:st|nd|rd|th)-Rank Spell/i.exec(name);
+    if (!m || !shop.seed || typeof PF2E_SPELLS === 'undefined') return null;
+    const rank = Number(m[1]);
+    const pool = SHOP_PF2E_SPELL_POOLS[rank] ||= Object.keys(PF2E_SPELLS).filter(k => { const s = PF2E_SPELLS[k]; return s.k === 's' && s.r === rank && !s.ra; });
+    if (!pool.length) return null;
+    const spell = pool[hashString(shop.seed + '/' + id) % pool.length];
+    return { spell, name: name.replace(/(\d+(?:st|nd|rd|th))-Rank Spell/i, (s, r) => `${PF2E_SPELLS[spell].n}, ${r.toLowerCase()} rank`) };
+}
+
 // One haggle per shop: Diplomacy (d20 + bonus) against the keeper's Will DC, 13 + their Wisdom
 // modifier (+2 if prosperous). Ten over is a critical success, ten under a critical failure, and a
 // natural 20 or 1 moves the result one step (Player Core's degrees of success).
