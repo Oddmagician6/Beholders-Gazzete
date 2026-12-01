@@ -221,6 +221,15 @@ function setupTavern() {
         if (tavern.data) copyText(tavernText(tavern.data, tavernRumor()), 'tavern-status', `“${tavern.data.name}”`);
     });
     document.getElementById('tv-print').addEventListener('click', printTavern);
+    // The Handout Maker (F83) rebuilds the tavern from its link as a menu. It has no Pathfinder page yet,
+    // so a Pathfinder tavern doesn't offer it. rules= (srd52.js) goes along, so the menu's prices are this page's.
+    const handout = document.getElementById('tv-handout');
+    handout.hidden = !ruleLinkOk('handouts');
+    handout.addEventListener('click', () => {
+        if (!tavern.seed) return;
+        const { tab, ...p } = typeof rulesLinkParams === 'function' ? rulesLinkParams(tavParams()) : tavParams();
+        location.href = 'handouts?' + paramsQuery({ t: 'menu', from: 'tavern', ...p });
+    });
     window.addEventListener('afterprint', () => document.body.classList.remove('print-tavern'));
     document.getElementById('tv-link').addEventListener('click', () =>
         copyPageLink(ok => flash('tavern-status', !ok ? '⚠️ Copy blocked by the browser.'

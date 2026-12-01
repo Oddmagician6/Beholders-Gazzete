@@ -1,11 +1,11 @@
 /* ============================================
    HANDOUT MAKER PAGE (F48)
    The form and live preview for handout-engine.js. One handout of each type is kept
-   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices, guild, paper, cipher, decree, map, ticket } }),
+   in localStorage (gazette-handouts = { t, ink, forms: { wanted, letter, board, prices, guild, paper, cipher, decree, map, ticket, menu } }),
    so switching types or reloading keeps what you typed.
    A field marked keep (a guild's name, labels, and grades) is the sheet's own wording: filling a
    handout from a roll or a link leaves it as you set it, and it doesn't count as an edit.
-   URL: ?t=<type>[&from=npc|quest|shop|oneshot|town|site&seed=…&<that tool's own keys>]. A link with a roll
+   URL: ?t=<type>[&from=npc|quest|shop|oneshot|town|site|tavern&seed=…&<that tool's own keys>]. A link with a roll
    fills the handout from it, unless that handout was already filled from the same roll
    (then your edits stay). If you've edited that handout, the link's roll waits behind a
    Replace / Keep choice (hoPending). A filled handout keeps its roll as src, and the address bar
@@ -53,13 +53,14 @@ function hoWithWords(t, h) {
     return words.length ? { ...h, ...Object.fromEntries(words.map(f => [f.k, ho.forms[t][f.k]])) } : h;
 }
 
-// One-shot links (F77), town links (F78), and site links (F81) replay through engines only their own pages load: they come
+// One-shot links (F77), town links (F78), site links (F81), and tavern links (F83) replay through engines only their own pages load: they come
 // in here on demand (each script once, in order), with the article a one-shot's art= names and a town's rumors.
 const HO_SCRIPTS = {
     oneshot: ['travel-engine.js', 'faction-engine.js', 'history-engine.js', 'tavern-engine.js', 'town-engine.js',
         'site-engine.js', 'loot-data.js', 'loot-engine.js', 'oneshot-engine.js'],
     town: ['pantheon-engine.js', 'faction-engine.js', 'tavern-engine.js', 'town-engine.js', 'classifieds.js'],
-    site: ['history-engine.js', 'site-engine.js']
+    site: ['history-engine.js', 'site-engine.js'],
+    tavern: ['tavern-engine.js']
 };
 const hoScriptLoads = {};
 
@@ -94,6 +95,7 @@ async function hoReadySources(froms = []) {
     const need = new Set([...froms, ...links.map(p => p.get('from'))].filter(f => Object.hasOwn(HO_SCRIPTS, f)));
     if (need.has('town') && await hoLoadScripts('town')) await hoLoadRumors();
     if (need.has('site')) await hoLoadScripts('site');
+    if (need.has('tavern')) await hoLoadScripts('tavern');
     if (!need.has('oneshot') || !(await hoLoadScripts('oneshot'))) return;
     const arts = [...new Set(links.filter(p => p.get('from') === 'oneshot').map(p => p.get('art'))
         .filter(a => /^[a-z0-9][a-z0-9-]{0,99}$/.test(a || '') && !Object.hasOwn(hoOneShotGiven, a)))];
@@ -292,7 +294,7 @@ function hoSetType(t) {
 // A new roll of the kind this handout is filled from.
 async function hoRoll() {
     const party = typeof loadParty === 'function' ? loadParty() : [];
-    const t = ho.t, from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest', paper: 'town', cipher: 'quest', decree: 'town', map: 'site', ticket: 'town' }[t];
+    const t = ho.t, from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest', paper: 'town', cipher: 'quest', decree: 'town', map: 'site', ticket: 'town', menu: 'tavern' }[t];
     if (Object.hasOwn(HO_SCRIPTS, from)) await hoReadySources([from]);
     if (t !== ho.t) return;   // the type changed while the engines came in
     const q = new URLSearchParams({ from, seed: newSeed() });

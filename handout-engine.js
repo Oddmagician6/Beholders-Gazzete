@@ -1,7 +1,7 @@
 /* ============================================
    HANDOUT MAKER (F48): player handouts, page-free.
    Wanted posters, letters and sealed notes, bounty boards (up to 6 notices), shop
-   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), cipher notes (F79, with an optional key sheet), decrees (F80, a town ruler's order, sealed), treasure maps (F81, a torn scrap with a drawn map, a clue, and a note on the back), and tickets (F82: an invitation, a passage ticket, or a pass, 1–8 cards to a sheet). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
+   price lists, guild request slips (F77, every printed word a field), broadsheets (F78, a town's own paper), cipher notes (F79, with an optional key sheet), decrees (F80, a town ruler's order, sealed), treasure maps (F81, a torn scrap with a drawn map, a clue, and a note on the back), tickets (F82: an invitation, a passage ticket, or a pass, 1–8 cards to a sheet), and tavern menus (F83, a chalkboard or parchment bill of fare). A handout is { t, ...fields }; HANDOUT_FIELDS says which fields each one
    has, handoutClean() trims anything (a save, a backup) to that shape, handoutSheetHtml()
    draws it in the parchment style of handouts.css (escaped, so typed text is safe), and
    handoutText() is the plain text for Copy.
@@ -13,7 +13,8 @@
    quest-engine.js; shops need market-data.js, names-data.js, shop-engine.js; one-shots need
    oneshot-engine.js and the engines it lists (the Handout Maker loads them when a link names one).
    Towns need pantheon-engine.js, faction-engine.js, tavern-engine.js, town-engine.js, and classifieds.js for a
-   broadsheet's small ads, with rumors.json in hoRumorList (loaded the same way). Sites need history-engine.js and site-engine.js.
+   broadsheet's small ads, with rumors.json in hoRumorList (loaded the same way). Sites need history-engine.js and site-engine.js;
+   taverns need tavern-engine.js.
    The tables here are the Gazette's own.
    ============================================ */
 
@@ -27,7 +28,8 @@ const HANDOUT_TYPES = {
     cipher: { icon: '🔐', label: 'Cipher Note' },
     decree: { icon: '📯', label: 'Decree' },
     map: { icon: '🗺️', label: 'Treasure Map' },
-    ticket: { icon: '🎟️', label: 'Ticket or Pass' }
+    ticket: { icon: '🎟️', label: 'Ticket or Pass' },
+    menu: { icon: '🍺', label: 'Tavern Menu' }
 };
 
 // The woodcuts in img/woodcut/ a broadsheet's lead story and ads can carry, as [value, label] picker options.
@@ -197,8 +199,28 @@ const HANDOUT_FIELDS = {
         { k: 'seal', label: 'Wax seal', options: HANDOUT_SEAL_OPTIONS, late: true },
         { k: 'foot', label: 'Small print', max: 140, late: true },
         { k: 'noLabel', label: 'Number label', max: 20, keep: true, more: true }
+    ],
+    // F83: a tavern's bill of fare. Its lines are a list (each in the food, drink, or rooms part); the parts'
+    // headings, the house rules' heading, and the host's label are the sheet's own wording.
+    menu: [
+        { k: 'look', label: 'Look', options: [['chalk', 'A chalkboard'], ['parchment', 'Parchment']], keep: true },
+        { k: 'name', label: 'Tavern name', max: 80 },
+        { k: 'sign', label: 'Under the name', max: 120 },
+        { k: 'note', label: 'Chalked at the top', max: 240, area: true, rows: 2 },
+        { k: 'rules', label: 'House rules (one a line)', max: 400, area: true, rows: 3, late: true },
+        { k: 'keeper', label: 'Your host', max: 80, late: true },
+        { k: 'foot', label: 'Small print', max: 140, late: true },
+        { k: 'foodLabel', label: 'Food heading', max: 30, keep: true, more: true },
+        { k: 'drinkLabel', label: 'Drink heading', max: 30, keep: true, more: true },
+        { k: 'roomLabel', label: 'Rooms heading', max: 30, keep: true, more: true },
+        { k: 'rulesLabel', label: 'House rules heading', max: 30, keep: true, more: true },
+        { k: 'keeperLabel', label: 'Host label', max: 30, keep: true, more: true }
     ]
 };
+
+// A tavern menu's own wording (F83): the headings of its parts and the host's label.
+const HANDOUT_MENU_WORDS = { foodLabel: 'Food', drinkLabel: 'Drink', roomLabel: 'Rooms, by the night', rulesLabel: 'House rules', keeperLabel: 'Your host' };
+const HANDOUT_MENU_PARTS = [['food', 'Food'], ['drink', 'Drink'], ['room', 'Rooms']];
 
 // The guild slip's wording as the user's sample has it (The Lodestar Company of Sevenquays, from the
 // user's own one-shot world; newsroom/lore.json). Every word is a field, so a DM can rename any of it.
@@ -230,6 +252,12 @@ const HANDOUT_LISTS = {
     ticket: { key: 'lines', min: 1, max: 6, add: '➕ Add a Line', one: 'Line', fields: [
         { k: 'label', label: 'Label', max: 24 },
         { k: 'text', label: 'Filled in (empty: a line to write on)', max: 90 }
+    ] },
+    menu: { key: 'items', min: 1, max: 30, add: '➕ Add a Line', one: 'Line', fields: [
+        { k: 'name', label: 'Dish, drink, or room', max: 70 },
+        { k: 'price', label: 'Price (gp)', gp: true },
+        { k: 'part', label: 'Goes under', options: HANDOUT_MENU_PARTS },
+        { k: 'note', label: 'Note', max: 40 }
     ] }
 };
 
@@ -287,7 +315,9 @@ function handoutBlank(t) {
         cipher: { code: 'caesar', shift: '3', keyLabel: 'The key (for the DM)', plainLabel: 'The message reads' },
         decree: { head: 'Proclamation', seal: 'red', ribbon: true, byLabel: 'By order of' },
         map: { drawing: 'dungeon', shape: '1', x: true, compass: true, backLabel: 'On the back' },
-        ticket: hoTicketStart('invite')
+        ticket: hoTicketStart('invite'),
+        menu: { look: 'chalk', ...HANDOUT_MENU_WORDS, foot: 'No credit. Not even for heroes.',
+            items: HANDOUT_MENU_PARTS.map(([part]) => ({ part })) }
     }[t];
     return handoutClean(t, start);
 }
@@ -321,7 +351,10 @@ const HANDOUT_SOURCES = {
     town: { icon: '🏘️', label: 'town', fills: ['paper', 'decree', 'ticket'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
         'cont', 'csize', 'cland', 'cnat', 'ctown'], text: [], page: 'worldbuilder?tab=town' },
     // A Worldbuilder site (F81): the Sites tab's own keys (hold= is who should hold it, from the Continent's lairs).
-    site: { icon: '🏚️', label: 'site', fills: ['map'], keys: ['kind', 'size', 'level', 'party', 'hold'], text: [], page: 'worldbuilder?tab=sites' }
+    site: { icon: '🏚️', label: 'site', fills: ['map'], keys: ['kind', 'size', 'level', 'party', 'hold'], text: [], page: 'worldbuilder?tab=sites' },
+    // A Toolbox tavern (F83): the Tavern tab's keys (its name= and town= are free text), plus at=, the market slot
+    // its menu was priced in, as a shop's price list has.
+    tavern: { icon: '🍺', label: 'tavern', fills: ['menu'], keys: ['q', 'world', 'rumor', 'rules', 'at'], text: ['name', 'town'], page: 'toolbox?tab=tavern' }
 };
 
 // rumors.json's rumors, which a town's rumors are draws into (the Handout Maker fetches them before it replays a town link).
@@ -353,7 +386,7 @@ function handoutSourceParams(p) {
         if (def.long && def.long.includes(k) ? /^[\w.,-]{1,300}$/.test(v) : /^[\w.-]{1,40}$/.test(v)) q.append(k, v);
     }));
     def.text.forEach(k => { const v = hoTextParam(p.get(k)); if (v) q.set(k, v); });
-    if (from === 'shop') q.set('at', hoMarketSlot(p.get('at')));
+    if (def.keys.includes('at')) q.set('at', hoMarketSlot(p.get('at')));
     return { from, seed, p: q, query: q.toString() };
 }
 
@@ -431,6 +464,16 @@ function handoutSource(src) {
                 level: hoOption(p.get('level'), 20, 3), party: hoOption(p.get('party'), 8, 4),
                 bands: hold && Object.hasOwn(ENC_BAND_BY_KEY, hold) ? [hold] : null });
             return { ...src, site, title: site.name };
+        }
+        if (src.from === 'tavern') {
+            if (typeof rollTavern !== 'function') return null;
+            // As the Tavern tab reads its address (applyTavUrl): a quality it doesn't know rolls one.
+            const tavern = rollTavern(src.seed, { quality: p.get('q') || '', world: p.get('world') === 'realms' ? 'realms' : '' });
+            const name = npcGiven(p.get('name')), town = npcGiven(p.get('town'));
+            if (tavern.realms && town) tavern.realms = { ...tavern.realms, city: town };
+            if (name) tavern.name = name;
+            tavern.at = hoMarketSlot(p.get('at'));
+            return { ...src, tavern, title: tavern.name };
         }
     } catch (e) {
         return null;
@@ -1191,6 +1234,57 @@ function hoTicketFromQuest(q) {
     };
 }
 
+// ── Tavern menu (F83) ──
+// The Market Exchange goods a menu line follows (market-data.js ids): the SRD lines by name, any other dish
+// by bread, cheese, and meat together, any other drink by ale. Rooms and baths aren't traded, so they keep the tavern's price.
+const HANDOUT_MENU_MARKET = [[/^ale\b/i, ['ale-gallon']], [/^wine, common/i, ['wine-bottle']], [/^wine, fine/i, ['wine-fine-bottle']],
+    [/^bread/i, ['bread-loaf']], [/^cheese/i, ['cheese-wedge']], [/^meat/i, ['meat-chunk']], [/^stabling/i, ['stabling-per-day']]];
+const HANDOUT_MENU_KIN = { food: ['bread-loaf', 'cheese-wedge', 'meat-chunk'], drink: ['ale-gallon'], room: [] };
+
+// A tavern's price at the market of time t: moved as far as its goods have moved from their base price.
+function hoMenuPrice(name, gp, part, t) {
+    const hit = HANDOUT_MENU_MARKET.find(([re]) => re.test(name));
+    const goods = (hit ? hit[1] : HANDOUT_MENU_KIN[part] || []).map(id => MARKET_ITEMS.find(i => i.id === id)).filter(Boolean);
+    if (!goods.length) return gp;
+    const moved = goods.reduce((sum, i) => sum + marketPrice(i, t) / i.basePrice, 0) / goods.length;
+    return Math.max(0.01, Math.round(gp * moved * 100) / 100);
+}
+
+const HANDOUT_MENU_SPECIALS = ['Today: {dish}', 'Special: {dish}', 'Cook recommends the {dish}', 'Ask for the {dish}', 'Fresh today: {dish}'];
+const HANDOUT_MENU_GAMES = ['{game} at the corner table, {stake} a hand.', 'Game tonight: {game}, {stake} a hand.', '{game} in the back. {stake} to sit in.'];
+const HANDOUT_MENU_FULL = ['No rooms tonight.', 'Full up. Ask about the hayloft.', 'No beds left. Don\'t ask.'];
+const HANDOUT_MENU_FOOTS = ['No credit. Not even for heroes.', 'Prices change with the market bell.', 'Pay before you drink.',
+    'Broken mugs are charged at the price of a full one.', 'Gold, silver, or copper. No gems, no IOUs, no "magic" beans.',
+    'Tips go in the jar, not down the bard\'s shirt.', 'Coin weighed at the bar.', 'The house is not responsible for curses.'];
+
+const hoNoArticle = s => /^(A|An|The) /.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+
+function hoMenuFromTavern(tv) {
+    const at = tv.at * MARKET_SLOT_MS;
+    const line = (part, i) => ({ part, name: i.name.slice(0, 70), price: hoMenuPrice(i.name, i.gp, part, at),
+        note: i.special ? 'House special' : i.known ? 'What we\'re known for' : '' });
+    const items = [...tv.menu.food.map(i => line('food', i)), ...tv.menu.drink.map(i => line('drink', i)), ...tv.rooms.list.map(i => line('room', i))];
+    // The chalked lines: the special, the game, and a full house.
+    const special = tv.menu.food.find(i => i.special);
+    const game = tv.game.name.replace(/^A /, 'a ');
+    const notes = [
+        special && rand() < 0.75 ? randomArray(HANDOUT_MENU_SPECIALS).replace('{dish}', special.name.replace(/\s*\(.*\)$/, '')) + '.' : '',
+        rand() < 0.6 ? hoCap(randomArray(HANDOUT_MENU_GAMES).replace('{game}', game).replace('{stake}', formatCoins(tv.game.stake))) : '',
+        tv.rooms.vacant ? '' : randomArray(HANDOUT_MENU_FULL)
+    ].filter(Boolean);
+    // Its own house rule, and maybe one more.
+    const rules = [tv.rule];
+    if (rand() < 0.6) {
+        const more = TAVERN_RULES.concat(TAVERN_RULES_MORE).filter(r => r !== tv.rule);
+        rules.push(randomArray(more));
+    }
+    const where = typeof tavernWhere === 'function' ? tavernWhere(tv) : tv.kind.where;
+    return {
+        ...HANDOUT_MENU_WORDS, name: tv.name, sign: `${hoCap(hoNoArticle(tv.kind.label))}, ${where}`.slice(0, 120), note: notes.join('\n'),
+        items: items.slice(0, HANDOUT_LISTS.menu.max), rules: rules.join('\n'), keeper: hoNoNick(tv.owner.name), foot: randomArray(HANDOUT_MENU_FOOTS)
+    };
+}
+
 // ── From a roll ───────────────────────────────────────────
 function hoNpcLook(n) {
     const sentence = t => { t = hoCap(String(t || '').trim()); return t && !/[.!?]$/.test(t) ? t + '.' : t; };
@@ -1304,6 +1398,8 @@ function handoutFromSource(t, src) {
             h = hoMapFromSite(src.site);
         } else if (t === 'ticket' && (src.town || src.quest)) {
             h = { ...src.town ? hoTicketFromTown(src.town, src.ctx) : hoTicketFromQuest(src.quest), copies: '4', noLabel: 'No.' };
+        } else if (src.tavern && t === 'menu') {
+            h = hoMenuFromTavern(src.tavern);
         } else if (src.shop && t === 'prices') {
             const s = src.shop, def = SHOP_TYPES[s.type];
             h = {
@@ -1734,6 +1830,24 @@ function handoutSheetHtml(h, ink = false) {
         </div>`;
         return `<div class="ho-tickets${n > 1 ? ' ho-t-many' : ''}">${card.repeat(n)}</div>`;
     }
+    if (h.t === 'menu') {
+        // The parts in their fixed order, each under its heading; a part with no lines isn't drawn.
+        const parts = HANDOUT_MENU_PARTS.map(([part]) => ({ head: h[part + 'Label'], rows: h.items.filter(i => i.part === part && (i.name || i.price)) }))
+            .filter(p => p.rows.length);
+        const rules = String(h.rules || '').split(/\n+/).map(r => r.trim()).filter(Boolean);
+        return sheet(`menu ho-menu-${h.look}`, `
+            <div class="ho-mn-name">${hoEsc(h.name || 'Bill of Fare')}</div>
+            ${h.sign ? `<div class="ho-mn-sign">${hoEsc(h.sign)}</div>` : ''}
+            ${h.note.trim() ? `<div class="ho-hand ho-mn-note">${hoParas(h.note)}</div>` : ''}
+            ${parts.map(p => `<div class="ho-mn-part">
+                ${p.head ? `<div class="ho-mn-head">${hoEsc(p.head)}</div>` : ''}
+                <ul class="ho-mn-list">${p.rows.map(i => `
+                    <li><span class="ho-mn-item">${hoEsc(i.name)}${i.note ? ` <em>${hoEsc(i.note)}</em>` : ''}</span><span class="ho-dots"></span><span class="ho-hand ho-mn-price">${i.price ? hoEsc(formatCoins(i.price, true)) : ''}</span></li>`).join('')}
+                </ul></div>`).join('') || (h.note.trim() ? '' : '<p class="ho-faint">…</p>')}
+            ${rules.length ? `<div class="ho-mn-rules">${h.rulesLabel ? `<div class="ho-mn-head">${hoEsc(h.rulesLabel)}</div>` : ''}<ul>${rules.map(r => `<li>${hoEsc(r)}</li>`).join('')}</ul></div>` : ''}
+            ${h.keeper ? `<div class="ho-mn-keeper">${h.keeperLabel ? `<span>${hoEsc(h.keeperLabel)}</span> ` : ''}<span class="ho-hand">${hoEsc(h.keeper)}</span></div>` : ''}
+            ${h.foot ? `<div class="ho-mn-foot">${hoEsc(h.foot)}</div>` : ''}`);
+    }
     if (h.t === 'prices') {
         return sheet('prices', `
             <div class="ho-prices-name">${hoEsc(h.name || 'Price List')}</div>
@@ -1862,6 +1976,25 @@ function handoutText(h) {
         rows.forEach(l => lines.push(`${l.label ? `${l.label}: ` : ''}${l.text || '____________'}`));
         if (h.no) lines.push('', `${h.noLabel ? `${h.noLabel} ` : ''}${h.no}`);
         if (h.sign) lines.push('', h.sign);
+        if (h.foot) lines.push('', h.foot);
+    } else if (h.t === 'menu') {
+        lines.push((h.name || 'Bill of Fare').toUpperCase());
+        if (h.sign) lines.push(h.sign);
+        if (h.note.trim()) lines.push('', h.note.trim().replace(/\n{2,}/g, '\n'));
+        HANDOUT_MENU_PARTS.forEach(([part]) => {
+            const rows = h.items.filter(i => i.part === part && (i.name || i.price));
+            if (!rows.length) return;
+            lines.push('');
+            if (h[part + 'Label']) lines.push(`${h[part + 'Label']}:`);
+            rows.forEach(i => lines.push(`- ${i.name}${i.note ? ` (${i.note})` : ''}${i.price ? `: ${formatCoins(i.price, true)}` : ''}`));
+        });
+        const rules = String(h.rules || '').split(/\n+/).map(r => r.trim()).filter(Boolean);
+        if (rules.length) {
+            lines.push('');
+            if (h.rulesLabel) lines.push(`${h.rulesLabel}:`);
+            rules.forEach(r => lines.push(`- ${r}`));
+        }
+        if (h.keeper) lines.push('', `${h.keeperLabel ? `${h.keeperLabel}: ` : ''}${h.keeper}`);
         if (h.foot) lines.push('', h.foot);
     }
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
