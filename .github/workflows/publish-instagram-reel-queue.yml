@@ -7,6 +7,7 @@ on:
     # Instagram's API can't schedule, so this checks .github/instagram-reels.json every
     # half hour. GitHub starts scheduled runs late (sometimes by hours), so a Reel may
     # post after its time, but never twice: posted Reels are found by their article link.
+    # Each run posts up to 3 due Reels, 10 minutes apart, so a backlog catches up.
     - cron: '23,53 * * * *'
 
 concurrency:
@@ -19,12 +20,12 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - name: Check queue behavior
         run: python3 -m unittest discover -s .github/scripts -p 'test_instagram_reel_queue.py' -v
-      - name: Publish the next due Reel
+      - name: Publish due Reels
         env:
           GH_TOKEN: ${{ github.token }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

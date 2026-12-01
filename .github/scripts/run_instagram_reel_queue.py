@@ -1,7 +1,8 @@
 """Publish due Instagram Reels from .github/instagram-reels.json.
 
 Instagram's API has no scheduling, so a scheduled workflow runs this every half
-hour. Each run publishes at most one due Reel, oldest first. A Reel counts as
+hour. GitHub only starts it a few times a day, so each run publishes up to
+MAX_PER_RUN due Reels, oldest first, IN_RUN_GAP apart. A Reel counts as
 done once its staging Release is gone or Instagram already shows a post whose
 caption links its article, so late or repeated runs never post it twice.
 """
@@ -10,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -18,8 +20,12 @@ from publish_instagram_reel import SITE, instagram_tags, publish
 
 UTC = timezone.utc
 QUEUE = Path(__file__).resolve().parents[1] / "instagram-reels.json"
-# Spaces out a backlog (e.g. after GitHub skips runs) instead of posting it all at once.
+# A run waits if Instagram got a post this recently (keeps runs from bunching up).
 MIN_GAP = timedelta(minutes=60)
+# GitHub starts the half-hourly schedule only ~3 times a day, and 4 Reels a day are
+# queued, so one post per run fell behind. Each run catches up by up to this many.
+MAX_PER_RUN = 3
+IN_RUN_GAP = timedelta(minutes=10)
 
 
 def timestamp(value):
@@ -86,28 +92,38 @@ def already_posted(article_id, media):
     return any(re.search(re.escape(url) + r"(?![A-Za-z0-9_-])", item["caption"]) for item in media)
 
 
-def run(reels, now, releases, fetch_media, publish_reel, repo):
+def run(reels, now, releases, fetch_media, publish_reel, repo, wait=lambda gap: time.sleep(gap.total_seconds())):
+    """Publish up to MAX_PER_RUN due Reels. Returns the article IDs posted."""
     due = sorted((reel for reel in reels if timestamp(reel["publishAt"]) <= now), key=lambda reel: reel["publishAt"])
     pending = [reel for reel in due if releases.has_video(reel["release_tag"])]
     if not pending:
         print("No Instagram Reels due.")
-        return None
+        return []
     media = fetch_media()
+    posted = []
     for reel in pending:
         if already_posted(reel["article_id"], media):
             print(f"{reel['article_id']}: already on Instagram; removing its staging Release.")
             releases.delete(reel["release_tag"])
             continue
-        latest = max((item["timestamp"] for item in media), default=None)
-        if latest is not None and now - latest < MIN_GAP:
-            print(f"{reel['article_id']}: due, but Instagram posted at {latest:%H:%M} UTC; waiting for a later run to keep posts spaced.")
-            return None
+        if len(posted) >= MAX_PER_RUN:
+            break
+        if posted:
+            wait(IN_RUN_GAP)
+        else:
+            latest = max((item["timestamp"] for item in media), default=None)
+            if latest is not None and now - latest < MIN_GAP:
+                print(f"{reel['article_id']}: due, but Instagram posted at {latest:%H:%M} UTC; waiting for a later run to keep posts spaced.")
+                return []
         video_url = f"https://github.com/{repo}/releases/download/{reel['release_tag']}/render.mp4"
         media_id = publish_reel(reel["article_id"], video_url, reel.get("hashtags", ""), reel.get("share_to_feed", True) is not False)
         releases.delete(reel["release_tag"])
         print(f"{reel['article_id']}: published (due {reel['publishAt']}). Instagram media ID: {media_id}")
-        return reel["article_id"]
-    return None
+        posted.append(reel["article_id"])
+    left = len(pending) - len(posted)
+    if posted and left > 0:
+        print(f"{left} more due Reel(s) wait for the next run.")
+    return posted
 
 
 def main():
