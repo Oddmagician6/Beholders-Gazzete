@@ -10977,6 +10977,142 @@
         "rumor": "My cousin swears the big fir on the ridge has moved three paces closer to the road since harvest, and it's always the side facing the woodcutters' camp."
       },
       "fiction": true
+    },
+    {
+      "id": "immovable-rod-yule-tree-stand-brassbuckle",
+      "title": "Immovable Rod Yule Tree Stand Works; Tree Can't Come Down",
+      "category": "Technology",
+      "author": "Nyx Spindlecoil",
+      "date": "2026-12-04",
+      "excerpt": "A party's artificer used an Immovable Rod as a Yule tree stand. The tree is dead straight, three feet off the floor, and nobody can reach the button.",
+      "social": "An artificer mounted her party's Yule tree on an Immovable Rod. The tree is dead straight. It is also floating three feet off the floor of room 4, with the button sealed inside the trunk. How would your character get the tree down?",
+      "content": "<p>Okay. OKAY. Best Yule tree stand I have ever tested, and I have tested a bucket of sand, a dwarven clamp, and a mimic that promised to hold still. On Tuesday, the Brassbuckle Company's artificer, a gnome named Tibbet Wickerby, mounted the party's Yule tree on an Immovable Rod in room 4 of the Gilded Gander in Brindlemoor. The tree is perfectly upright. It is also three feet off the floor, and it cannot come down, because the button is inside the trunk.</p>\n\n<p>Let me explain the build, because the build is gorgeous. Tibbet bored a hole up the base of a nine-foot fir and slid the rod in flush. \"Flush mount,\" she told me. \"No ugly hardware. Clean lines.\" Then the party's fighter, Hob Grennick, lifted the tree so the star would sit level with the ceiling beam, and Tibbet reached up the hole with a wire and clicked it. Zero wobble. Zero lean. Mana throughput on the rod: I don't know what that means here, but it was excellent.</p>\n\n<p>Then she pulled the wire out. The hole closed up with sap. Nobody has seen the button since.</p>\n\n<p>The next morning the Brassbuckles took a caravan escort job to Greymere and had to leave the tree where it was. It is still there. It hangs in the middle of room 4 like a very festive ghost, dropping needles on a floor it has never touched. Innkeeper Marta Gooseby has started charging the party 2 silver a day for the tree's lodging. \"It's occupying a bed's worth of air,\" she said. \"Air is not free in the Yule season.\"</p>\n\n<p>Hob tried to push it down before they left. An Immovable Rod holds a stupid amount of weight, so Hob hung off the lowest branch with both arms and then with his whole family when they visited. The tree did not move. Hob's cousin is now banned from the inn. The party's ranger refused to saw the trunk open because, quote, \"you don't cut a Yule tree once it's up, that's how you get a bad year.\" Nobody has suggested fire yet, out loud.</p>\n\n<p>My familiar Byte, a pseudodragon who now only speaks in ad copy, flew one lap around it and said, \"Holiday stability, guaranteed forever.\" He's right! That's the problem!</p>\n\n<p>Brother Tumbleberry will tell you a bucket of wet sand does the same job for free. A bucket of wet sand has never held a tree in midair while a grown fighter dangled from it. I rest my case. The Immovable Rod has no subscription, no runic latency, and no firmware glyph to update. It does exactly one thing, and it will do it until somebody finds that button.</p>\n\n<p>Rating: five out of five beholder eyes for the stand. Two for the exit plan. Four overall, because I'm a fan and I'm not sorry.</p>\n\n<p>Damage Report: Trees stuck: 1. Silver owed to the Gilded Gander: 6 and counting. Fighters banned: 1 (a cousin). Eyebrows: fine, but full of needles.</p>\n\n<p><em>— Nyx (they/them). Damage Report below.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Tree in Room Four",
+          "text": "A Yule tree hangs three feet in the air in an inn's best room, pinned by an Immovable Rod whose button is sealed inside the trunk. The innkeeper has a wealthy guest booked for Yule Eve and pays 25 gp to whoever gets it down without wrecking the room or the tree."
+        },
+        "npc": {
+          "name": "Marta Gooseby",
+          "role": "Innkeeper of the Gilded Gander",
+          "want": "She wants room 4 cleared before her Yule Eve guest arrives.",
+          "secret": "She has been charging gawkers a copper each to see the floating tree and has made more from it than from the room all year.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Gilded Gander",
+          "text": "A snug inn whose best room holds a nine-foot fir that floats, perfectly upright, three feet above the floorboards. Needles drop from it all day, and the line of paying gawkers starts on the stairs.",
+          "tavern": true
+        },
+        "rumor": "They say the artificer who stuck that tree up there did it on purpose, so her party has a room waiting whenever they come back to town."
+      },
+      "fiction": true
+    },
+    {
+      "id": "adventuring-party-dungeon-permit-yule-closure",
+      "title": "Party's Dungeon Permit Takes 12 Days; Office Shuts for Yule",
+      "category": "Regulations",
+      "author": "Ottoline Vex",
+      "date": "2026-12-04",
+      "excerpt": "An adventuring party applied for a Yuletide dungeon permit on the 4th. It takes 12 working days. The permit office closes for Yule at noon on the 5th.",
+      "social": "Four adventurers walked into the permit office wanting to skip the boring town part. The clerk said a Yuletide delve permit takes 12 working days. The office shuts for Yule at noon tomorrow. Their ticket number is 41. Do you fill in all 14 pages, or go down without a permit?",
+      "content": "<p>An adventuring party that came to Brindlemoor to go straight into the dungeon applied on the 4th for a Yuletide delve permit, and was told the permit takes 12 working days. The permit office of the Brindlemoor Adventurers' Guild, Chapter 9, closes for Yule at noon on the 5th and reopens after the festival. The party has asked me to do the sums. I have done them.</p>\n\n<p>The party is the Shortcut Company: four members, one mule, and a stated policy of not doing \"the town part.\" Their leader, a fighter named Corra Vantle, told the counter clerk they had planned to buy rope, sign one paper, and be on Undermaw Level Three by lunch. Level Three is quiet over Yule, she explained, because every other party is at the Yule Market. The clerk handed her Form 9-Y, the Yuletide Delve Application. It runs to 14 pages. Page 6 is a list of the other forms.</p>\n\n<p>The form wants proof of cover from Shieldwall Mutual, whose office closed for Yule on the 3rd. It wants a Chapter 9 map bought within the tenday, which the clerk was happy to sell them for 25 gp. It wants a signature from Reeve Maudrey Fennick of Brindlemoor, who signs every dungeon permit in town and was last seen leaving the Reeve's hall with a sled. The Shortcut Company's wizard sent the Reeve a Sending, which allows twenty-five words. The reply used four: \"Wrong form. Merry Yule.\"</p>\n\n<p>I put the matter to the gentleman from Chapter 9, Deputy Registrar Pell Oddingwick. \"Processing is fully on track,\" he said. \"The office is simply closed while it's on track.\" He added that the guild's notice board still promises permits \"within the tenday,\" and that a tenday is a unit of intent, not of time. By my tally this brings Chapter 9's Promises Made this season to three and Promises Kept to the one about the map being for sale.</p>\n\n<p>The party is sleeping in the queue tonight. Their ticket reads 41. At press time the counter was serving 6. The wizard cast Unseen Servant to hold their place while they ate, and the clerk ruled that a servant you cannot see cannot be called when its number comes up. The rogue suggested going down without a permit. A courtier who asked not to be named because they were not authorized to be awake told me the fine for an unpermitted delve is 50 gp, payable at the permit office, which is closed.</p>\n\n<p>The clerk has promised to stamp the application RECEIVED, YULE before the shutters come down at noon on the 5th. Under the guild's rules it will be read on the first working day after Feastwarden Plumbrook's <a href=\"/a/halfling-yule-festival-minus-5200-plumbrook\">25-day Yuletide</a>, and approved, Oddingwick estimates, by the ninth of next month. The Shortcut Company has already booked two rooms at the Sleeping Mule for the duration. They are doing the town part. Nobody read page 6.</p>\n\n<p><em>— O.V., from the gallery</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Last Stamp Before Yule",
+          "text": "The party needs a dungeon permit, and the town's permit office shuts for the winter festival at noon tomorrow. The only clerk with the stamp is sixty tickets behind and leaving at noon sharp. Get the permit signed, sealed, and stamped before the shutters drop, or wait a month while a rival party takes the dungeon."
+        },
+        "npc": {
+          "name": "Hettie Brambleworth",
+          "role": "Junior Clerk of Delve Permits",
+          "want": "She wants the queue empty by noon so she can catch the last cart home for the festival.",
+          "secret": "The great permit stamp went missing last week, and she has been stamping with a carved turnip that nobody has noticed yet.",
+          "race": "dwarf",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Permit Hall Queue",
+          "text": "A long stone hall of benches and numbered tickets where adventurers wait to be allowed into the dungeon. The ticket counter on the wall has read the same number for two days, and the bench at the very front is a mimic that eats anyone who naps on it.",
+          "tavern": false
+        },
+        "rumor": "They say if you bring the permit clerk a whole fruitcake she'll stamp anything, including your cousin's horse."
+      },
+      "fiction": true
+    },
+    {
+      "id": "doppelganger-old-father-yule-audition-firbolg",
+      "title": "Doppelganger Loses Old Father Yule Audition to Gentle Firbolg",
+      "category": "Events",
+      "author": "Skritch Mudwhistle",
+      "date": "2026-12-04",
+      "excerpt": "A dwarf, a bugbear, and a doppelganger tried out for Old Father Yule. The children picked a firbolg and allegedly will not let go of him.",
+      "social": "Brindlemoor held auditions for Old Father Yule today. The dwarf explained the gift tithe to a six-year-old. The doppelganger knew every child's wish by name. The job went to a firbolg woodcutter with 23 children in his lap. Who would you have cast?",
+      "content": "<p>At roughly the second bell after noon, Brindlemoor held auditions for Old Father Yule on the Town Green, and a nine-foot firbolg named Bramble Oakhallow won the part over a dwarf, a bugbear, and a doppelganger. The doppelganger was allegedly the best Old Father Yule anyone had ever seen. This allegedly did not matter.</p>\n\n<p>The role is part of the 25-day Yuletide that Feastwarden Odo Plumbrook announced <a href=\"/a/halfling-yule-festival-minus-5200-plumbrook\">while still 5,200 gp in the hole from the Grand Feast</a>. Old Father Yule brings a present to each of the town's 1,400 children on Yule Eve. By Plumbrook's own description, the costume \"mostly needs a lap.\"</p>\n\n<p>First up was Torvik Hammerbrace, a dwarf smith with a real white beard he says he has been growing since spring for this exact afternoon. He said \"Ho ho\" with great dignity. Then he explained the tithe on gifts to a six-year-old. \"He was very thorough,\" said Pell Dunnock, who was eating roasted chestnuts at the time. \"My boy now knows what a tithe is. He asked for one.\"</p>\n\n<p>Next came Gorm, a bugbear porter from the Undermaw supply lifts. The judges liked his size and his patience. The trouble is that bugbears move very quietly, and Gorm kept turning up behind children to ask what they wanted. Three screamed. One asked for a pony, and Gorm wrote it down. \"Fair,\" he told me afterward. \"I'd jump too.\" He has volunteered to carry the sack.</p>\n\n<p>Then the doppelganger walked on, signed in under the name \"Old Father Yule,\" and was already him. Red coat. Beard. Twinkle. A brass sleigh bell nobody saw it bring, which was very shiny, with a little holly leaf worked into the handle, and it caught the light every time it... anyway. It knew every child's name. It knew what every child wanted before they said it, which the judges found helpful and also the reason somebody fetched the City Watch. \"Reading thoughts at an audition isn't a crime,\" said Watch Sergeant Tamsin Reed. \"We checked twice.\"</p>\n\n<p>Last was Bramble Oakhallow, a woodcutter from past the mill road who had only come to drop off firewood for the Green. He was allegedly talked into it. He sat on the edge of the stage, which creaked. A girl climbed into his lap. Then four more did. By my count there were 23 children on him at the peak, plus one on his head. He never said \"Ho ho.\" He asked each one about their week and listened to all of it. When the judges called time, the children allegedly refused to let go, and at sundown one had to be untangled from his beard by her grandmother.</p>\n\n<p>\"We have our Old Father Yule,\" Plumbrook announced, from a chair. \"Also an understudy, a sack-carrier, and a dwarf to advise on the tithe. A strong start.\" He called the doppelganger's audition \"honestly the strongest,\" and it took the understudy job with a bow, then took the shape of a gift-wrapper and got to work. Asked how gifts for 1,400 children get paid for, Plumbrook said that's \"the fun part.\"</p>\n\n<p>Bramble said he would do it if the children wanted him to. They allegedly want him to. I can confirm the lap is excellent. I sat in it for reporting purposes. Allegedly.</p>\n\n<p><em>— Skritch, on the beat (allegedly)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Two Gift-Bringers at Midnight",
+          "text": "On the night before the midwinter gift-giving, two identical gift-bringers arrive at the town hall, each insisting the other is a doppelganger. The toy guild needs the right one on the sleigh by dawn, and whichever one is false knows exactly where every child's present is stored."
+        },
+        "npc": {
+          "name": "Wenna Holloway",
+          "role": "Toy Guild Organizer",
+          "want": "She wants every present delivered by dawn and no scene in front of the children.",
+          "secret": "The real gift-bringer quit last week, so she quietly hired the doppelganger herself, and now a second one has turned up.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Ribbon Loft",
+          "text": "A drafty hall above the cooper's shop where the town wraps its midwinter gifts. Every package is tagged with a child's name, and three tags are in handwriting nobody on the guild recognizes.",
+          "tavern": false
+        },
+        "rumor": "My cousin swears the gift-bringer knew what she wanted before she opened her mouth, and she hadn't told a soul it was a pony."
+      },
+      "fiction": true
+    },
+    {
+      "id": "ring-of-warmth-wizard-party-sold-cloaks",
+      "title": "Party Sells Its Cloaks for a Ring of Warmth; Wizard Keeps It",
+      "category": "Consumer",
+      "author": "Sterling Vanmoor",
+      "date": "2026-12-04",
+      "excerpt": "An adventuring party sold every cloak and mitten it owned to buy one Ring of Warmth. The wizard tried it on. I call that a bold pivot to centralized heat.",
+      "social": "The Mittenford Company sold five fur cloaks and six pairs of boots to buy one Ring of Warmth for 340 gp. Their wizard put it on to check that it worked. That was nineteen days ago, and the party now walks in single file behind him. Who in your party would never give the ring back?",
+      "content": "<p>A Brindlemoor adventuring party, the Mittenford Company, sold its entire winter wardrobe last month to buy a single Ring of Warmth for 340 gp, and its wizard has worn the ring every hour since. Five fur cloaks went, along with six pairs of lined boots, a bearskin, and what the fighter describes as \"the good scarf.\" The plan was to share the ring in shifts. The wizard, Orrin Spindlecott, put it on nineteen days ago \"to make sure it wasn't a dud.\"</p>\n\n<p>Some people see four shivering adventurers and a man in a tunic humming to himself in a snowdrift. I see consolidation. The Mittenford Company didn't lose its cloaks. It retired five underperforming thermal assets and put all of its warmth into one high-value holding. That's how a lean operation scales.</p>\n\n<p>\"We had a rota,\" said Gerrit Stoll, the party's fighter, through teeth he could no longer feel. \"Two hours each, passed along at every milestone. Orrin's two hours have been going since the eleventh. He keeps saying the ring needs time to settle into his hand.\"</p>\n\n<p>Spindlecott sees it differently. Speaking from the one dry patch of ground on the Gorsewick road (dry because he was standing on it), he told me the ring is \"attuned now, and attunement is a sacred bond, and also I can't remember the release word, and also I don't want to.\" He then took off his gloves, which he no longer needs, and sold them to the party's rogue for 4 silver.</p>\n\n<p>That, friends, is how a market forms.</p>\n\n<p>The party has since moved to what I'd call a hub-and-spoke heating model. Spindlecott walks in front. The other four follow in single file, close enough to catch whatever warmth spills off him, which the cleric puts at \"about as much as a candle that resents you.\" At camp they arrange their bedrolls around the wizard in a ring, which the rogue says is the closest any of them will get to the ring. Two of them have started calling him the Hearth.</p>\n\n<p>Readers may recall the Thornbuckle Company, who bought <a href=\"/a/cursed-item-clearance-sale-thornbuckle-attunes\">a crate of cursed rings they couldn't take off</a>. The Mittenford situation is the premium version. The ring works perfectly. The person wearing it is the problem, and the person wearing it has no plans to stop.</p>\n\n<p>I once shared a sauna bench in Varnholt with a guildmaster who owned eleven counting houses and gave none of them heating. \"Sterling,\" he said, \"warmth is a perk, and perks belong to leadership.\" I've never forgotten it. Spindlecott, a third-level wizard who owns no counting houses, arrived at the same truth on his own, in the snow, which is honestly more impressive.</p>\n\n<p>Stoll told me the party will vote this week on whether to buy a second ring. They would need to sell the bedrolls.</p>\n\n<p>Key takeaways for the ambitious adventurer:</p>\n\n<p>&bull; Shared assets need a clear owner. The owner is whoever reaches the ring first.<br>&bull; A rota is just a promise with a timetable.<br>&bull; Never let the wizard test anything.</p>\n\n<p><em>— Sterling Vanmoor, Guild Visionary. Let's connect at the Yawning Portal.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Ring in the Rota",
+          "text": "A freezing adventuring party hires the heroes to get a Ring of Warmth off their own wizard before the mountain pass, where winter wolves hunt anyone who falls behind. They can pay only in cold gear they no longer have, so they offer a share of the next dungeon's loot instead."
+        },
+        "npc": {
+          "name": "Orrin Spindlecott",
+          "role": "Wizard, ring holder",
+          "want": "He wants to keep the ring through the winter and be thanked for carrying it.",
+          "secret": "He forgot the ring's release command on the first day and is too proud to admit he couldn't take it off even if he tried.",
+          "race": "gnome",
+          "gender": "male",
+          "kind": "magic"
+        },
+        "location": {
+          "name": "The Gorsewick Road Waystone",
+          "text": "A roadside shrine where travelers leave spare mittens for strangers. The pile has been empty for a week, and someone has been selling the mittens in the next village.",
+          "tavern": false
+        },
+        "rumor": "I heard there's a wizard on the north road who glows like a stove, and his friends follow him around like ducklings who owe him money."
+      },
+      "fiction": true
     }
   ]
 }
