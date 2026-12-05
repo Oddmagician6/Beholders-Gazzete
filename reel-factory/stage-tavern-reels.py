@@ -4,7 +4,7 @@ Copies each render into .reel-output/publishing/<tag>/, writes a weekly queue at
 America/Chicago with the Facebook and Instagram captions from reel-factory/tavern-reviews.json,
 the initial Release state, and .github/tavern-reel-queue-<batch>.json.
 
-    py reel-factory/stage-tavern-reels.py --batch=01 --start=2026-11-14 --ids=id1,id2,...
+    py reel-factory/stage-tavern-reels.py --batch=01 --start=2026-11-14 --ids=id1,id2,... [--approved=YYYY-MM-DD]
 """
 import hashlib
 import json
@@ -56,7 +56,7 @@ def main(args):
             'video': {'filename': target.name, 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data), 'durationSeconds': round(float(probe.stdout.strip()), 3)},
         })
     queue = {'schemaVersion': 1, 'id': f'tavern-reviews-{batch}', 'timezone': 'America/Chicago', 'expectedInstagramUsername': 'beholdersgazette',
-             'approved': True, 'approval': f'Owner reviewed the {len(entries)} tavern-review Reels on 2026-11-10 and asked for them to post one a week on Facebook and Instagram with separate captions, starting {start} at 12:00 America/Chicago.',
+             'approved': True, 'approval': f"Owner approved the {len(entries)} tavern-review Reels on {opts.get('approved', '2026-11-10')} and asked for them to post one a week on Facebook and Instagram with separate captions, starting {start} at 12:00 America/Chicago.",
              'entries': entries}
     queue_bytes = dump(queue).encode('utf-8')
     queue_sha = hashlib.sha256(queue_bytes).hexdigest()
