@@ -11113,6 +11113,142 @@
         "rumor": "I heard there's a wizard on the north road who glows like a stove, and his friends follow him around like ducklings who owe him money."
       },
       "fiction": true
+    },
+    {
+      "id": "kobold-toy-workshop-yule-union-game",
+      "title": "Kobolds Build Yule Toys 20 Hours a Day, Think Union Is a Game",
+      "category": "Labor",
+      "author": "Brakka Stonesweat",
+      "date": "2026-12-05",
+      "excerpt": "The kobolds who took the feast pies now run Old Father Yule's toy workshop. Twenty-hour shifts, singing, a tiny trap in every toy. I tried a union.",
+      "social": "The kobolds are building a Yule toy for every one of Brindlemoor's 1,400 children. They work 20 hours a day and sing the whole time. Every toy has a tiny trap in it. Brakka tried to unionize them, and they went on strike twice by hiding behind the coat rack. Would you let a kobold make your kid's Yule present?",
+      "content": "<p>The kobolds are running the toy workshop.</p>\n\n<p>Thirty-four kobolds from the Clatterhole, the little warren under Tanner's Row that <a href=\"/a/kobolds-120-feast-pies-thank-you-notes\">carried off 120 Grand Feast pies</a> last month because it thought they were offerings, have volunteered as Old Father Yule's toy workshop. Nobody asked them. They turned up at the Wool Hall on Thursday with their own hammers, promised a present for each of Brindlemoor's 1,400 children, and have worked twenty hours a day since. Singing. The whole time.</p>\n\n<p>I went down Friday to organize them. I've organized sweeps. I organized a mine full of kobolds once, and those ones had a grievance. These ones have glue.</p>\n\n<p>\"We heard Old Father Yule needs toys,\" said Ozzle Pinchwick of the Clatterhole, the warren's foreman, who wears a pie tin for a hat and was holding a wooden duck in each hand. \"We are very good at toys. We are very good at surprises. A toy is a surprise you can hold.\"</p>\n\n<p>Every toy has a trap in it. A small one. The rocking horses drop a paper flower on the rider at the third rock. The dolls' hats spring off and land back on. The stuffed owlbears have a net the size of a hand behind the beak, and it catches whatever you put near it, gently, usually a finger.</p>\n\n<p>\"The trap is the fun part,\" said Nib Copperwhisk, a spring-winder at the second bench. \"A toy without a trap is a stick that's shaped funny.\"</p>\n\n<p>So I told them about the union. Dues. Stewards. A shift that ends. I explained that a strike is when everybody puts down tools and goes outside. They loved it. Within the hour they had voted in the Clatterhole Toymakers' Local, elected three stewards, and gone on strike twice, both times for about a minute, giggling behind the coat rack until Pinchwick found them. Then they went back to work, because he'd found them, and that is apparently how the game ends.</p>\n\n<p>Their list of demands, chalked on the floor: more glue, longer shifts, a second song, and the duck stays. I crossed out \"longer shifts.\" They wrote it back in and put a little trap on the chalk.</p>\n\n<p>Feastwarden Odo Plumbrook, who is running all of Yuletide on 900 gold and a smile, says the workshop will be paid \"in pie, and gratitude, and very possibly more pie.\" That means they're working for free. Plumbrook meant it kindly, which is the trouble with Plumbrook. The kobolds think one pie each is the best deal anyone ever offered them. Pinchwick asked me if a union could get them two. I said that is exactly what a union is for. He looked at me like I'd invented fire.</p>\n\n<p>We got one thing in writing. A lunch break, half an hour, sitting down. They agreed once I called it a trap for hunger. At noon a bell rings, and thirty-four kobolds shout \"Got you!\" at their sandwiches.</p>\n\n<p>The pile stood at 412 toys by Friday night. I picked up an owlbear to check the stitching and it caught my thumb. Good tension. Clean release. I'd hire whoever made it, and I'd pay them in two pies.</p>\n\n<p><em>Solidarity. And stretch your back. — Brakka</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Toy That Bit Too Hard",
+          "text": "A kobold warren is building Yule gifts for a whole town, each with a harmless joke trap, but this week three toys snapped shut hard enough to bruise. The festival warden hires the party to find out who is swapping the kobolds' gentle springs for real ones before the town cancels the gifts and blames the kobolds."
+        },
+        "npc": {
+          "name": "Mabel Thornquist",
+          "role": "Toy seller on Market Row",
+          "want": "She wants the kobold workshop shut down so the town buys its Yule gifts from her stall again.",
+          "secret": "She bought a crate of real trap springs from a trapsmith in the next town and has been slipping them into the finished pile at night.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Glue-Pot Workshop",
+          "text": "A borrowed guild hall full of benches, sawdust, and singing kobolds who work in shifts around the clock. Every drawer, stool, and door handle in the place has a small, polite trap on it, and the kobolds will cheer for anyone who sets one off.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the kobolds put a real bear trap in one of the presents, but he also says the rocking horse looked at him funny."
+      },
+      "fiction": true
+    },
+    {
+      "id": "bard-40-minutes-silent-monastery-yule",
+      "title": "Bard Lasts 40 Minutes at Silent Monastery Snowed In for Yule",
+      "category": "Travel",
+      "author": "Grashka Ironjaw",
+      "date": "2026-12-05",
+      "excerpt": "A blizzard trapped an adventuring party at a silent monastery for Yule. Guests take a vow of silence. The bard lasted 40 minutes, then sang during soup.",
+      "social": "The Tallow Lamp Company got snowed in for Yule at a monastery where nobody talks. Guests sign a vow of silence at the gate. Their bard lasted 40 minutes, then sang a carol during soup. The abbot answered with a silence spell. How long would your character last?",
+      "content": "<p>A blizzard snowed an adventuring party into the Abbey of the Still Bell for Yule this week. The monks there keep a vow of silence and ask their guests to keep it too. The party's bard lasted 40 minutes.</p>\n\n<p>The Tallow Lamp Company, five strong, reached the abbey gate on the Frostfells pass on Firstday with snow at their knees and rising. Terms were set at the gate, on a slate. No talking. No singing. No instruments. Brother Anselm Pike, the gatekeeper, held the slate up and waited. The company signed. The bard, a half-elf named Jory Wendle, signed with a flourish. I noted the flourish. That was the first warning.</p>\n\n<p>The abbey kept a count of the breach, in chalk. At minute 12 he hummed. At minute 23 he tapped a rhythm on his lute case. Minute 31 brought a whistle he later called \"structural.\" At minute 40 he stood up in the refectory, during soup, and gave the first verse of \"The Hearth-Goose Carol\" at full volume.</p>\n\n<p>Abbot Tobin Ashgrove answered at minute 41 with a silence spell, twenty feet across, centered on the bard. A clear objective, executed fast. I respect it. Wendle then performed the remaining four verses inside the sphere, mouthing every word, with gestures. Forty monks sat through all of it without blinking. They train for this.</p>\n\n<p>The rest of the party held the line better. The fighter never noticed there was a rule. The party's own monk went nine days without a word and has asked about a cell. The barbarian lasted three days before shouting at a draft, then apologized on a slate in letters a foot high. Tension inside the walls held at roughly eleven siege-days.</p>\n\n<p>The remaining parley ran by slate. The abbot offered the bard a cot in the bell tower, where the Still Bell has hung unrung for 300 years. Wendle countered with one song a day. The abbot countered with zero songs and a second blanket. Wendle took the blanket. The handshake was silent and lasted two seconds. No hidden dagger detected, though I checked both sleeves for a kazoo.</p>\n\n<p>On Yule morning the abbey issued its statement: a slate reading \"PEACE.\" It is the shortest press release I have ever read and the only one I have liked. Dinner was gruel and black bread. Honest rations. I had seconds.</p>\n\n<p>The pass cleared on the ninth day and the company left at dawn. Wendle walked to the bottom of the hill, well out of earshot, and sang all five verses to a pine tree. Ottoline Vex will write this up from a gallery seat as a cultural exchange. I counted it as a siege. The abbey held for nine days, and the bard held for forty minutes.</p>\n\n<p><em>Ironjaw, filed from the front.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Whispers in the Cellar",
+          "text": "Snowed in at a mountain monastery that keeps a vow of silence, the party hears someone singing below the floor every night after the bells. The abbot quietly asks them to find the singer before the novices start blaming the guests and turn them out into the storm."
+        },
+        "npc": {
+          "name": "Anselm Pike",
+          "role": "Abbey Gatekeeper and Slate Keeper",
+          "want": "He wants the guests to keep the vow so the abbey's peace lasts through Yule.",
+          "secret": "He is the singer in the cellar, and he has been breaking the vow every night for eleven years.",
+          "race": "human",
+          "gender": "male",
+          "kind": "religious"
+        },
+        "location": {
+          "name": "The Abbey of the Still Bell",
+          "text": "A stone monastery on a snowbound pass where every word is written on slates and the great bell has never been rung. The slates pile up in the cloister by the thousand, and some of them are arguments still going.",
+          "tavern": false
+        },
+        "rumor": "They say the monks up at the abbey can cast silence on you for sneezing, so pack a handkerchief and keep your mouth shut."
+      },
+      "fiction": true
+    },
+    {
+      "id": "yule-party-dungeon-traps-cleared-room-hollyhock",
+      "title": "Yule Party Sets Off 5 Dungeon Traps in Room Marked 'Cleared'",
+      "category": "Adventurers",
+      "author": "Hollis Delvewright",
+      "date": "2026-12-05",
+      "excerpt": "The Hollyhock Company cleared the goblins out in September. Nobody checked for dungeon traps. Then they held the Yule party there.",
+      "social": "The Hollyhock Company held its Yule party in a dungeon room it cleared of goblins back in September. Nobody ever checked it for traps. The gift exchange circle was standing right on top of a ten foot pit. Be honest: would your character have checked the floor before the presents came out?",
+      "content": "<p>THE UNDERMAW, LEVEL 3 — The Hollyhock Company held its Yule party on Friday night in a room it cleared of goblins in September and never once checked for traps. The room had traps. By midnight the party had set off five dungeon traps, lost the punch, and opened every present early from the bottom of a pit trap.</p>\n\n<p>Box score at the second bell: fighter Gwendry Pike, 31 of 44 hit points. Wizard Osk Merriwether, 6 of 19. Brother Tamwell, the cleric, 22 of 30 and out of prayers. The party's bard, who asked to be named, 1 of 24 and still singing. The hireling, a torchbearer named Fen Dabb, stood in the doorway all night on holiday rate and took no damage at all. I have always said the doorway is the best seat in the house.</p>\n\n<p>The trouble started with the wreath. Pike hung it on an iron sconce by the door, and the sconce was a lever. A portcullis came down across the only way out. \"We said it was cozy,\" Pike told me. \"We said that for about an hour.\" Then Merriwether set the punch bowl on a flagstone that sank half an inch, and darts came out of the north wall. Most of them hit the cake. Brother Tamwell says he healed the wizard first and the cake second, and that the cake did not make it.</p>\n\n<p>The gift exchange is where it went wrong. All four Hollyhocks stood in a circle in the middle of the room, which is exactly where anyone who builds dungeons puts a pit. The floor opened. Ten feet down, the presents unwrapped themselves on landing. The bard got a lute. He now has two smaller lutes. The dancing came next and found a glyph of warding under the hearth rug, which went off with a thunderclap and blew out every candle on the level.</p>\n\n<p>The fifth trap was mine, and I won't pretend otherwise. I hung the mistletoe from my ten-foot pole, the pole touched the ceiling, and a scything blade came down and trimmed the Yule tree to a stump. That is my eleventh pole of the season. I rolled poorly on where to stand. I stood under the mistletoe.</p>\n\n<p>Brindlemoor Adventurers' Guild, Chapter 9 lists the room as cleared, and a clerk at the guild counter says the listing is correct. \"Cleared means cleared of monsters,\" she said. \"Traps are a separate survey. That's Form 14. Nobody ever files Form 14.\" The Hollyhocks have never filed Form 14. Neither, readers may remember, did the party that <a href=\"/a/gricks-feast-dinner-unsearched-room-long-rest\">lost its feast dinner to gricks in a room nobody searched</a>.</p>\n\n<p>Dabb was paid in full, plus the holiday rate, plus a slice of cake, which he turned down once he saw where it had been. The Hollyhocks say next year's party will be at The Sleeping Mule Tavern. Keeper Bess Harrowgate says she will be checking the cellar first, and charging for it.</p>\n\n<p><em>— H.D., filing from below</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Room Marked Cleared",
+          "text": "A merchant has rented a cleared dungeon hall for her guild's winter feast, and the guests arrive at sundown. She hires the party to sweep it for traps first, but the last tenants left in a hurry and at least one glyph of warding is still primed somewhere under the garlands."
+        },
+        "npc": {
+          "name": "Marla Quickbrook",
+          "role": "Guild Feast Organizer",
+          "want": "She wants the feast to start on time, with no guest falling through the floor.",
+          "secret": "She got the hall cheap because the last party to hold a feast there ended the night at the bottom of a pit, and she never mentioned it to her guild.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Garland Vault",
+          "text": "A cleared dungeon chamber three levels down, freshly hung with holly and lanterns. The ceiling has scorch marks in a neat circle, and one flagstone near the punch table sits half an inch lower than the rest.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the guild only stamps a room cleared once the goblins are out, and the traps don't count until somebody steps on one."
+      },
+      "fiction": true
+    },
+    {
+      "id": "create-food-water-gruel-30-nights-mutiny",
+      "title": "Create Food and Water Gruel 30 Nights Straight; Party Mutinies",
+      "category": "Health",
+      "author": "Brother Wendell Tumbleberry",
+      "date": "2026-12-05",
+      "excerpt": "Friends, a cleric fed her party Create Food and Water gruel for 30 nights in a snowed-in camp. On night 31 they mutinied over a turnip. Soup is advised.",
+      "social": "A cleric cast Create Food and Water every night for 30 nights in a snowed-in winter camp. Same gray gruel, every bowl. On night 31 her party voted 4 to 1 to take the ladle away, and it all started over a hidden turnip. What would your character have done by night 10?",
+      "content": "<p>Friends, an adventuring party snowed into a winter camp above Gorsewick has mutinied against its own cleric after she fed them the same Create Food and Water gruel for 30 nights running. The Hearthless Company voted 4 to 1 on Tuesday to take the ladle away from Sister Abeline Crofter, who cast the spell every evening since the first snow and saw no reason to stop.</p>\n\n<p>\"It's free, it's warm, and nobody has died,\" Sister Abeline told me from the far side of the fire, where she now sits alone. \"I don't see what more a meal is meant to do.\"</p>\n\n<p>Her party sees plenty. The fighter, a broad fellow named Dorran Hask, says the gruel is the color of a wet sheep and tastes like the idea of porridge. He stopped telling the nights apart around night nine. By night twenty, the wizard was keeping a calendar on the tent pole and had begun to weep quietly at the scratches. The ranger went out hunting on night twenty-six, came back with a single frozen turnip, and hid it in his bedroll for three days like a dragon with a hoard.</p>\n\n<p>The turnip is what did it. On night thirty-one Sister Abeline found it, called it \"contraband,\" and tried to put it in the gruel. The rogue grabbed the pot. The bard wrote a song about it on the spot. It has eleven verses, and I'm told the word \"gray\" rhymes with itself in nine of them.</p>\n\n<p>Now, friends, I'll say this for the spell. It keeps a body going, and it kept five of them alive through a hard month on a mountain. That counts for something. But the old herbals are very clear that the belly wants variety the way the garden wants rain, and a Candlekeep study of 212 caravan cooks found that crews eating one dish for more than three weeks quarreled about twice as often and walked noticeably slower. I believe it. I watched the Hearthless Company trudge into my clinic this morning, and they moved like a funeral for a sandwich.</p>\n\n<p>Their complaints were mostly what you'd expect. Low spirits. Sore gums. A rogue who claims he can no longer taste anything at all, which we tested with a pickle, and he could. The worst case was the wizard, who had stopped sleeping because, in his words, \"tomorrow is just more gruel.\" People who skip sleep make me cross, but I'll forgive this one. It has been a long month for him.</p>\n\n<p>The party has elected the ranger camp cook until the thaw, on the strength of the turnip. Sister Abeline has agreed to keep casting the spell for the water half only. She's also asked me, a little shyly, whether the gruel can be made to taste of anything. I told her I'd look into it, and that a pinch of salt was a fine place to start. If you're reading this from your own winter camp, as some of you surely are, it isn't too late. The Late Supper Company, who <a href=\"/a/adventuring-party-glowing-mushrooms-no-rations-wendell\">forgot to pack rations entirely</a>, learned this same lesson from the other direction.</p>\n\n<p>My friend Nyx says she has a spreadsheet that rotates a party's meals automatically. Nyx, it snowed. Go outside and look at it.</p>\n\n<p>Today's soup is parsnip-and-onion with a heel of rye bread on the side, and a turnip in it if you can find one. Chew it slowly. You've earned the taste of something.</p>\n\n<p><em>Rest well, friends. — Brother Wendell</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Contraband Turnip",
+          "text": "A snowed-in mercenary camp has lived on Create Food and Water gruel for a month, and the camp's cleric now confiscates any outside food as 'spoiled.' The quartermaster wants someone to sneak a cartload of real supplies up the pass before the camp turns on itself, and the cleric's loyal acolytes are watching the road."
+        },
+        "npc": {
+          "name": "Abeline Crofter",
+          "role": "Camp Cleric and Self-Appointed Cook",
+          "want": "She wants everyone fed with no coin spent and no one going hungry on her watch.",
+          "secret": "She lost her sense of taste to a curse years ago and honestly can't tell the gruel from a feast.",
+          "race": "human",
+          "gender": "female",
+          "kind": "religious"
+        },
+        "location": {
+          "name": "Ladle Rock Camp",
+          "text": "A ring of snowbound tents on a mountain shelf where every cookpot holds the same gray gruel. Someone has scratched thirty-one tally marks into the central tent pole, and the last one is gouged deep.",
+          "tavern": false
+        },
+        "rumor": "They say the cleric up at the winter camp can cast that food spell so it tastes of roast duck, she just won't, on principle."
+      },
+      "fiction": true
     }
   ]
 }
