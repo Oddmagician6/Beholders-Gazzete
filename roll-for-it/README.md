@@ -36,3 +36,5 @@ gh workflow run publish-roll-cards-monthNN.yml -f operation=verify   # then oper
 ```
 
 Month 1 (armed November 5, 2026): Goblin's Pocket Nov 9, Notice Board Nov 16, Locked Door Nov 23, Corner Booth Nov 30. Record: `.roll-output/publishing/activation-month01.json`. Never recreate a Release's state after arming.
+
+Month 2 (armed December 3, 2026): What Else Is in the Hoard? Dec 7, Why Did the Hireling Quit? Dec 14, What's in Your Christmas Gift? Dec 21, The Party's New Year Resolution Dec 28. Record: `.roll-output/publishing/activation-month02.json`.

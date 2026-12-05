@@ -192,6 +192,102 @@
       ],
       "question": "Roll a d6. Which resolution does your party break first, and how fast?",
       "week": 8
+    },
+    {
+      "id": "under-the-snow",
+      "status": "approved",
+      "die": 20,
+      "title": "What's Under the Snow?",
+      "kicker": "Turned up when the first thaw hit Tanner's Row",
+      "rows": [
+        "A boot. Still laced. Still occupied",
+        "The party's sled, lost the first night of Yule",
+        "A snowman's coal eyes. Just the eyes. Watching",
+        "A frozen kobold, deeply embarrassed",
+        "Last year's quest notice. The reward doubled",
+        "A treasure map drawn in the snow. Melting fast",
+        "A sword in a stone. The stone is a snowball",
+        "The bard's lute. That explains the quiet",
+        "A tunnel. Something used it all winter",
+        "Eleven copper and a tooth",
+        "A wizard's hat, with the wizard under it, napping",
+        "Footprints that start here and go nowhere",
+        "A sealed letter for you. Dated next year",
+        "The mayor's carriage. Also the mayor",
+        "A warm patch. Nobody wants to know why",
+        "A mimic dressed as a snowdrift",
+        "A crate of fruitcake from the Christmas swap",
+        "An ice-cold potion labeled “Do not thaw”",
+        "A remorhaz. Asleep, for now",
+        "Spring, early. It wants to know where it is"
+      ],
+      "question": "Roll a d20. What did your party dig up in the thaw, and who touched it first?",
+      "week": 9
+    },
+    {
+      "id": "dungeon-closed",
+      "status": "approved",
+      "die": 6,
+      "title": "Why Is the Dungeon Closed?",
+      "kicker": "Notice nailed to the Undermaw gate, first week of the year",
+      "rows": [
+        "Closed for stocktaking. The dragon is counting the hoard twice",
+        "Staff holiday. The skeletons are visiting family in the crypts",
+        "Under new management. Please reroll your characters",
+        "Flooded. The ice on level three melted and took the stairs",
+        "Traps being reset after the Christmas rush",
+        "The lich made a New Year resolution and is “working on herself”"
+      ],
+      "question": "Roll a d6. Why is the dungeon shut, and does your party wait or sneak in?",
+      "week": 10
+    },
+    {
+      "id": "snowed-in-inn",
+      "status": "approved",
+      "die": 20,
+      "title": "Who's Snowed In at the Inn?",
+      "kicker": "The Rimeback Pass is shut. The inn has six rooms",
+      "rows": [
+        "A knight who won't take the armor off. Ever",
+        "Two rival bards sharing one room. Loudly",
+        "A merchant with a crate that hums at night",
+        "A ranger who saw something on the pass",
+        "An old woman knitting a scarf. It's a map",
+        "A paladin on holiday, trying very hard to relax",
+        "A dwarf who got here two days before the snow",
+        "A noble disguised as a peasant. Badly",
+        "A goblin who swears he's a halfling",
+        "The innkeeper's twin. The innkeeper has no twin",
+        "A courier with a sealed letter for the party",
+        "A wizard melting the pass. Slowly. Wetly",
+        "Newlyweds. One of them is a vampire",
+        "A child who already knows everyone's name",
+        "Your party's old rival, in the last good room",
+        "A priest selling blessings by the hour",
+        "A cat. The cat was here first",
+        "A bounty hunter. The bounty is one of you",
+        "A frost giant, very polite, by the fire",
+        "Nobody. So who's been eating the stew?"
+      ],
+      "question": "Roll a d20. You're snowed in with them for a week. Who goes missing first?",
+      "week": 11
+    },
+    {
+      "id": "map-is-wrong",
+      "status": "approved",
+      "die": 6,
+      "title": "Why Is the Map Wrong?",
+      "kicker": "The mapmaker's excuses, in his own handwriting",
+      "rows": [
+        "The river moved. Rivers are allowed to do that, apparently",
+        "It was drawn from a description. The bard's",
+        "North is wherever the compass pointed after the dragon flew past",
+        "That town was a very large mimic, and it has since left",
+        "It's next year's map. The druids haven't planted the forest yet",
+        "Someone spilled ale on the Undermaw. Level four is a stain"
+      ],
+      "question": "Roll a d6. Your map is wrong. Where does the party end up instead?",
+      "week": 12
     }
   ]
 }

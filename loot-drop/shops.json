@@ -128,6 +128,70 @@
       "question": "Which one does your bard win at midnight?",
       "date": "2026-12-31",
       "week": 8
+    },
+    {
+      "id": "ovak-and-kin",
+      "status": "approved",
+      "seed": "1vcraoi",
+      "expect": {
+        "name": "Ovak & Kin"
+      },
+      "items": [
+        "lock",
+        "abacus",
+        "gemstones-1000gp"
+      ],
+      "question": "Christmas is paid for. What do you buy with what's left?",
+      "date": "2027-01-07",
+      "week": 9
+    },
+    {
+      "id": "nettle-down",
+      "status": "approved",
+      "seed": "g54rfr",
+      "expect": {
+        "name": "Nettle Down"
+      },
+      "items": [
+        "blanket",
+        "potion-of-healing",
+        "restorative-ointment"
+      ],
+      "question": "Winter cough. Who gets the blanket, who gets the potion?",
+      "date": "2027-01-14",
+      "week": 10
+    },
+    {
+      "id": "market-square-cartography",
+      "status": "approved",
+      "seed": "1jm9snb",
+      "expect": {
+        "name": "Market Square Cartography"
+      },
+      "items": [
+        "navigation-tools",
+        "tent-two-person",
+        "lantern-hooded"
+      ],
+      "question": "First trip of the year. Who has to share the tent?",
+      "date": "2027-01-21",
+      "week": 11
+    },
+    {
+      "id": "odd-sock-dusty-shelf",
+      "status": "approved",
+      "seed": "w71e3a",
+      "expect": {
+        "name": "Odd Sock & Dusty Shelf"
+      },
+      "items": [
+        "dragon-scale",
+        "phoenix-feather",
+        "forgery-kit"
+      ],
+      "question": "Which one does your warlock swear is real?",
+      "date": "2027-01-28",
+      "week": 12
     }
   ]
 }

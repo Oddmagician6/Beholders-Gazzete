@@ -36,3 +36,5 @@ gh workflow run publish-ad-cards-monthNN.yml -f operation=verify   # then operat
 ```
 
 Month 1 (armed November 5, 2026): Pettibone & Vail Nov 11, Vaultmere Nov 18, Sleeping Mule Nov 25, Hootline Dec 2. Record: `.ad-output/publishing/activation-month01.json`. Lumenwick is approved and rendered, held for month 2. Never recreate a Release's state after arming.
+
+Month 2 (armed December 3, 2026): Lumenwick Glassworks Dec 9, Hopwell Transit Company Dec 16, The Sleeping Mule Dec 23, Shieldwall Mutual Assurance Dec 30. Record: `.ad-output/publishing/activation-month02.json`.

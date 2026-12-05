@@ -168,6 +168,90 @@
       "price": "40 gp",
       "priceNote": "a year",
       "question": "Shieldwall wants your party's year in writing for the renewal. Which claim gets denied?"
+    },
+    {
+      "id": "marrow-finch-christmas-regrets",
+      "status": "approved",
+      "week": 9,
+      "frame": "outfitter",
+      "business": "Marrow & Finch Curios",
+      "kicker": "Buying unwanted Christmas gifts all January",
+      "art": "woodcut/ad-wanted.webp",
+      "artAlt": "a woodcut of a magnifying glass over a scaled egg in a nest of straw",
+      "headline": "We Buy Your Christmas Regrets",
+      "pitch": [
+        "Socks that walk off at night? We'll take them.",
+        "Fruitcake by the pound. Mimics by the box.",
+        "Cursed rings bought, sold, never refunded."
+      ],
+      "tagline": "Marrow & Finch. Your gift was a mistake. Ours is a business.",
+      "finePrint": "All sales final. All curses final. Odalys Marrow pays in coin, store credit, or a ring she found in the back. Do not put on the ring. Owlbear puppies by appointment only.",
+      "price": "5 cp",
+      "priceNote": "per regret",
+      "question": "Which Christmas gift is your party selling to Marrow & Finch, and what does Marrow find wrong with it?"
+    },
+    {
+      "id": "seers-hall-year-ahead",
+      "status": "approved",
+      "week": 10,
+      "frame": "royal",
+      "business": "The Brindlemoor Seers' Hall",
+      "kicker": "Thirteen seers. One new year. No refunds",
+      "art": "woodcut/rumor.webp",
+      "artAlt": "a woodcut of two hooded women, one whispering into the other's ear",
+      "headline": "Your Year, Read Thirteen Ways",
+      "pitch": [
+        "Twelve readings that disagree.",
+        "One that says all of the above.",
+        "Book before your future does."
+      ],
+      "tagline": "The thirteenth seer has never been wrong. The other twelve are working on it.",
+      "finePrint": "Seer-Warden Ysmay Coldharrow posts the year's reading at dawn and declines to discuss it. Seers do not confer. Contradictions are a feature. Omens that come true early are not refundable.",
+      "price": "2 sp",
+      "priceNote": "a prophecy",
+      "question": "Thirteen seers read your party's year. Which prophecy comes true first, and how badly?"
+    },
+    {
+      "id": "sweepwick-slick-leash",
+      "status": "approved",
+      "week": 11,
+      "frame": "outfitter",
+      "business": "Sweepwick Home Goods",
+      "kicker": "The January deep clean, now on a leash",
+      "art": "woodcut/ad-lost.webp",
+      "artAlt": "a woodcut of a leather leash and collar on cobblestones beside a paw print",
+      "headline": "Did Your Slick Get Out at Christmas?",
+      "pitch": [
+        "The Slick Leash. Fits any cube.",
+        "Collar included. Replacement collars weekly.",
+        "Rug warranty void. Rug also void."
+      ],
+      "tagline": "Sweepwick. A cleaner home, a slightly smaller home.",
+      "finePrint": "The Slick Leash is not a recall. Orsolya Pennywhistle asks owners to stop calling it a recall. If your Slick comes home with a sandal, a doormat, or a neighbor, that is between you and the neighbor.",
+      "price": "9 sp",
+      "priceNote": "a leash",
+      "question": "Your party's Slick got out over Christmas. What did it eat on the way home?"
+    },
+    {
+      "id": "chapter-nine-new-party",
+      "status": "approved",
+      "week": 12,
+      "frame": "tavern",
+      "business": "Brindlemoor Adventurers' Guild",
+      "kicker": "Chapter 9 is recruiting. Permits included",
+      "art": "woodcut/ad-for-hire.webp",
+      "artAlt": "a woodcut of a hand holding a fat coin purse and pointing the way",
+      "headline": "Lost Your Party Over the Holidays?",
+      "pitch": [
+        "Fighters, healers, anyone with a pulse.",
+        "Free Undermaw map. The map is accurate.",
+        "Permits processed by spring, probably."
+      ],
+      "tagline": "Chapter 9. The previous eight chapters are not taking questions.",
+      "finePrint": "Dues payable in advance. Casualty figures published quarterly, or when the counting is done. Recruits who split the party are filed under missing until they turn up, or don't.",
+      "price": "5 gp",
+      "priceNote": "guild dues",
+      "question": "Chapter 9 puts your character in a party of strangers. Who's the first one you don't trust?"
     }
   ]
 }

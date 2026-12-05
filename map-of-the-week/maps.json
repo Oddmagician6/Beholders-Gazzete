@@ -96,6 +96,54 @@
       },
       "question": "What color are the lights on New Year's night, and what do they mean?",
       "week": 8
+    },
+    {
+      "id": "elyoost-reach-broken-spire",
+      "status": "approved",
+      "seed": "1r2uh4m",
+      "poi": 6,
+      "expect": {
+        "name": "The Elyoost Reach",
+        "site": "The Broken Spire"
+      },
+      "question": "The dragon is back to renew the treaty for the new year. What's the new term nobody will sign?",
+      "week": 9
+    },
+    {
+      "id": "valilost-silent-wilds",
+      "status": "approved",
+      "seed": "kamrvf",
+      "poi": 0,
+      "expect": {
+        "name": "Valilost",
+        "site": "The Silent Wilds"
+      },
+      "question": "Swanport draws lots for the one traveler. Your name comes up. What do you take with you?",
+      "week": 10
+    },
+    {
+      "id": "elyoria-lost-isle",
+      "status": "approved",
+      "seed": "7zoacp",
+      "poi": 3,
+      "expect": {
+        "name": "The Lands of Elyoria",
+        "site": "The Lost Isle"
+      },
+      "question": "A rope ladder hangs over Bellbridge. Who in your party climbs it first?",
+      "week": 11
+    },
+    {
+      "id": "valdal-observatory-of-eskoford",
+      "status": "approved",
+      "seed": "nixr9x",
+      "poi": 7,
+      "expect": {
+        "name": "The Lands of Valdal",
+        "site": "The Observatory of Eskoford"
+      },
+      "question": "Another party took the same job at the Observatory. Do you race them, or team up?",
+      "week": 12
     }
   ]
 }

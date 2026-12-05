@@ -126,3 +126,5 @@ gh workflow run publish-npc-carousels-week06.yml --repo Oddmagician6/Beholders-G
 ```
 
 Save confirmed activation as `.poi-output/publishing/activation-week06.json` through `activation-week10.json`.
+
+week06 armed November 13, 2026; week07-week10 armed December 3, 2026 (records `activation-week07.json` to `activation-week10.json`).

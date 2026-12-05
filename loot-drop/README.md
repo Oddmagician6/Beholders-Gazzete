@@ -35,3 +35,5 @@ gh workflow run publish-loot-cards-monthNN.yml -f operation=verify   # then oper
 ```
 
 Month 1 (approved and armed November 5, 2026): The Sunken Crucible Nov 12, Coin & Candle Emporium Nov 19, Stirrup & Warhorse Nov 26, Donella's Treasures Dec 3. Spare for month 2: `gross-margins` (re-date and re-render it first). Record: `.loot-output/publishing/activation-month01.json`. Never recreate a Release's state after arming.
+
+Month 2 (armed December 3, 2026): Gross Margins Dec 10, Rack & Ruin Sorceries Dec 17, Crimson Stocking Hattery Dec 24, Yarrow's Parlor Dec 31. Record: `.loot-output/publishing/activation-month02.json`.

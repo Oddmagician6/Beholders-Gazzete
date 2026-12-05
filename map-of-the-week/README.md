@@ -36,3 +36,5 @@ gh workflow run publish-map-cards-monthNN.yml -f operation=verify   # then opera
 ```
 
 Month 1 (approved and armed November 5, 2026): The Valreth Reach / The Black Peak Nov 13, Arorund / The Arania Mine Nov 20, The Sarorford Reach / Belois's Dance Nov 27, The Roseford Expanse / The Smoking Brazier Dec 4. Record: `.map-output/publishing/activation-month01.json`. Never recreate a Release's state after arming.
+
+Month 2 (armed December 3, 2026): Ardor / The Lighthouse at Elyormere Dec 11, Ceddal / The Walking Hovel Dec 18, The Arorheim Reach / The Hut on Hen's Legs Dec 25, Sarilane / The Lightning-Struck Tower Jan 1. Record: `.map-output/publishing/activation-month02.json`.
