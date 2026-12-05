@@ -224,9 +224,11 @@ function setupTavern() {
     // The Handout Maker (F83) rebuilds the tavern from its link as a menu. It has no Pathfinder page yet,
     // so a Pathfinder tavern doesn't offer it. rules= (srd52.js) goes along, so the menu's prices are this page's.
     const handout = document.getElementById('tv-handout');
-    handout.hidden = !ruleLinkOk('handouts');
+    const handoutOk = ruleLinkOk('handouts');
+    handout.hidden = !handoutOk;
+    if (!handoutOk) handout.style.display = 'none';   // .btn's display would beat [hidden]
     handout.addEventListener('click', () => {
-        if (!tavern.seed) return;
+        if (!tavern.seed || !handoutOk) return;
         const { tab, ...p } = typeof rulesLinkParams === 'function' ? rulesLinkParams(tavParams()) : tavParams();
         location.href = 'handouts?' + paramsQuery({ t: 'menu', from: 'tavern', ...p });
     });

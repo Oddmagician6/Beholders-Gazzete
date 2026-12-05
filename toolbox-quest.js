@@ -181,9 +181,11 @@ function setupQuest() {
     window.addEventListener('afterprint', () => document.body.classList.remove('print-quest'));
     // The Handout Maker (F48) rebuilds the quest from its link: a bounty board first, a letter one click away.
     // It has no Pathfinder page yet, so a Pathfinder quest doesn't offer it.
-    document.getElementById('qs-handout').hidden = !ruleLinkOk('handouts');
+    const handoutOk = ruleLinkOk('handouts');
+    document.getElementById('qs-handout').hidden = !handoutOk;
+    if (!handoutOk) document.getElementById('qs-handout').style.display = 'none';
     document.getElementById('qs-handout').addEventListener('click', () => {
-        if (!quest.seed) return;
+        if (!quest.seed || !handoutOk) return;
         // rules= (srd52.js) goes along, so the handout's link back opens this same quest and foe.
         const { tab, ...p } = typeof rulesLinkParams === 'function' ? rulesLinkParams(questParams()) : questParams();
         location.href = 'handouts?' + paramsQuery({ t: 'board', from: 'quest', ...p });

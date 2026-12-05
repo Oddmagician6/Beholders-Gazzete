@@ -254,7 +254,7 @@ const HANDOUT_LISTS = {
         { k: 'text', label: 'Filled in (empty: a line to write on)', max: 90 }
     ] },
     menu: { key: 'items', min: 1, max: 30, add: '➕ Add a Line', one: 'Line', fields: [
-        { k: 'name', label: 'Dish, drink, or room', max: 70 },
+        { k: 'name', label: 'Dish, drink, or room', max: 90 },
         { k: 'price', label: 'Price (gp)', gp: true },
         { k: 'part', label: 'Goes under', options: HANDOUT_MENU_PARTS },
         { k: 'note', label: 'Note', max: 40 }
@@ -345,13 +345,13 @@ const HANDOUT_SOURCES = {
     // list reopens with the prices it was made with, as the shop showed them then.
     shop: { icon: '🏪', label: 'shop', fills: ['prices'], keys: ['type', 'wealth', 'at'], text: ['name'], page: 'shop' },
     // A One-Shot Generator adventure (its address: seed, level, party, len, tone, kind, set, art). Only the D&D page links here.
-    oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild', 'cipher'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' },
+    oneshot: { icon: '🗺️', label: 'one-shot', fills: ['guild', 'cipher'], keys: ['level', 'party', 'len', 'tone', 'kind', 'set', 'art', 'rules'], text: [], long: ['set', 'art'], page: 'dnd-one-shot-generator' },
     // A Worldbuilder town (F78): the Town tab's own keys, its linked pantheon's, and its continent's (kept only for the
     // link back), plus gov=, the rule a continent's realm gave it (rollTown's opts.govs), so no continent needs rolling here.
     town: { icon: '🏘️', label: 'town', fills: ['paper', 'decree', 'ticket'], keys: ['size', 'setting', 'wealth', 'world', 'gov', 'gods', 'gsize', 'gshape', 'gnaming', 'gworld',
         'cont', 'csize', 'cland', 'cnat', 'ctown'], text: [], page: 'worldbuilder?tab=town' },
     // A Worldbuilder site (F81): the Sites tab's own keys (hold= is who should hold it, from the Continent's lairs).
-    site: { icon: '🏚️', label: 'site', fills: ['map'], keys: ['kind', 'size', 'level', 'party', 'hold'], text: [], page: 'worldbuilder?tab=sites' },
+    site: { icon: '🏚️', label: 'site', fills: ['map'], keys: ['kind', 'size', 'level', 'party', 'hold', 'rules'], text: [], page: 'worldbuilder?tab=sites' },
     // A Toolbox tavern (F83): the Tavern tab's keys (its name= and town= are free text), plus at=, the market slot
     // its menu was priced in, as a shop's price list has.
     tavern: { icon: '🍺', label: 'tavern', fills: ['menu'], keys: ['q', 'world', 'rumor', 'rules', 'at'], text: ['name', 'town'], page: 'toolbox?tab=tavern' }
@@ -669,6 +669,7 @@ const HANDOUT_PAPER_RUMOR_TAILS = ['This paper could not confirm it.', 'Our sour
     'Make of it what you will.', 'We print it as we heard it.', 'Three people swore to it. Two of them were sober.', 'Readers who know better may write in.'];
 const HANDOUT_PAPER_PIECES = {
     market: ['Market Day', 'At the Market', 'Bargains and Bunting'],
+    peddler: ['The Peddler\'s Cart', 'When the Peddler Comes', 'Buying and Selling'],
     law: ['By Order', 'Mind the Law', 'A Reminder'],
     legend: ['From the Old Stories', 'As Grandmother Tells It', 'A Tale of {town}'],
     custom: ['Our Ways', 'For Visitors', 'Local Custom'],
@@ -731,7 +732,7 @@ function hoPaperFromTown(tw, ctx) {
         sight: () => `Visitors should not miss ${tw.sights[0]}.`
     };
     const news = hoShuffle(Object.keys(piece).filter(k => k !== 'law' || tw.laws.length))
-        .map(k => ({ head: fill(randomArray(HANDOUT_PAPER_PIECES[k])), text: piece[k]() }));
+        .map(k => ({ head: fill(randomArray(HANDOUT_PAPER_PIECES[k === 'market' && tw.size === 'hamlet' ? 'peddler' : k])), text: piece[k]() }));
     const stories = [];
     for (let k = 0; stories.length < total; k++) {
         if (rumors[k]) stories.push(rumors[k]);
@@ -741,7 +742,7 @@ function hoPaperFromTown(tw, ctx) {
 
     // The town's job in its giver's words, then a shop of the town's or a small ad (its box number at this paper).
     const q = townQuest(tw), g = q.giver;
-    Object.assign(h, { ad1Head: randomArray(HANDOUT_PAPER_JOBS), ad1Text: q.task.replace(/the giver's /g, 'my '), ad1By: `Ask for ${g.name}, ${String(g.profession || '').toLowerCase()}`, ad1Art: 'ad-wanted' });
+    Object.assign(h, { ad1Head: randomArray(HANDOUT_PAPER_JOBS), ad1Text: q.task.replace(/\bthe giver's /g, 'my '), ad1By: `Ask for ${g.name}, ${String(g.profession || '').toLowerCase()}`, ad1Art: 'ad-wanted' });
     const small = typeof CLASSIFIEDS !== 'undefined' ? CLASSIFIEDS.filter(a => ['hire', 'sale', 'lost'].includes(a.k)) : [];
     if (rand() < 0.5 && tw.shops.length || !small.length) {
         const sh = randomArray(tw.shops), s = townShop(sh);
@@ -859,15 +860,18 @@ const HANDOUT_PIGPEN = (() => {
     const gridText = ['┘', '⊔', '└', '⊐', '□', '⊏', '┐', '⊓', '┌'];
     const x = ['M1 1L5 7L9 1', 'M1 1L7 5L1 9', 'M9 1L3 5L9 9', 'M1 9L5 3L9 9'];
     const xDot = [[5, 3], [3, 5], [7, 5], [5, 7]];
-    const xText = ['V', '>', '<', '^'];
+    const xText = ['∨', '⊳', '⊲', '∧'];
     return [
         ...grid.map((d, i) => ({ d, c: gridText[i] })), ...grid.map((d, i) => ({ d, dot: [5, 5], c: gridText[i] + '·' })),
         ...x.map((d, i) => ({ d, c: xText[i] })), ...x.map((d, i) => ({ d, dot: xDot[i], c: xText[i] + '·' }))
     ];
 })();
 
-// Plain text with its accents taken off, in capitals (é -> E), so every letter A–Z can be coded.
-const hoCipherCaps = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+// Plain text with its accents taken off, in capitals (é -> E, Æ -> AE), so every Latin letter can be coded.
+// Only a Latin letter's marks go: other scripts keep theirs, and print as written.
+const HO_CIPHER_FOLD = { 'Æ': 'AE', 'æ': 'AE', 'Œ': 'OE', 'œ': 'OE', 'Ø': 'O', 'ø': 'O', 'Ð': 'D', 'ð': 'D', 'Þ': 'TH', 'þ': 'TH', 'Ł': 'L', 'ł': 'L', 'Đ': 'D', 'đ': 'D', 'ı': 'I' };
+const hoCipherCaps = s => String(s || '').replace(/[ÆæŒœØøÐðÞþŁłĐđı]/g, c => HO_CIPHER_FOLD[c]).normalize('NFD')
+    .replace(/([A-Za-z])\p{M}+/gu, '$1').normalize('NFC').toUpperCase();
 
 // The coded alphabet (26 letters, in the place of A..Z) of a letter shift or a keyword, else null.
 function hoCipherAlphabet(h) {
@@ -886,9 +890,13 @@ function hoCipherWords(h) {
     return lines.map(words => words.map(w => Array.from(w, ch => { const i = HO_ABC.indexOf(ch); return i < 0 ? ch : i; })));
 }
 
+// A line's letters as the eye sees them (a letter with its accents is one).
+const hoGraphemes = l => typeof Intl !== 'undefined' && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(l), x => x.segment)
+    : Array.from(l.normalize('NFC'));
+
 // The coded message as plain text (runes as Unicode runes, pigpen as box-drawing marks, mirror writing reversed).
 function hoCipherCoded(h) {
-    if (h.code === 'mirror') return String(h.msg || '').replace(/\r/g, '').split('\n').map(l => Array.from(l).reverse().join('')).join('\n').trim();
+    if (h.code === 'mirror') return String(h.msg || '').replace(/\r/g, '').split('\n').map(l => hoGraphemes(l).reverse().join('')).join('\n').trim();
     const abc = hoCipherAlphabet(h);
     const one = i => typeof i !== 'number' ? i : abc ? abc[i] : h.code === 'runes' ? HANDOUT_RUNES[i].c : HANDOUT_PIGPEN[i].c;
     return hoCipherWords(h).map(words => words.map(w => w.map(one).join('')).join(' ')).join('\n').trim();
@@ -962,8 +970,8 @@ const HANDOUT_DECREE_YEARS = ['first', 'second', 'third', 'fourth', 'fifth', 'si
 const HANDOUT_DECREE_FOOTS = ['To be read aloud at the market cross and posted at every gate.', 'Whoever tears down this notice shall answer for it.',
     'Posted by order. Read it to those who cannot.', 'Let it be read aloud on three market days running.', 'A fair copy is kept at the town hall for anyone who doubts it.',
     'Copied out by the clerk, at the usual fee.', 'Nailed up by order. The nail is also the town\'s property.', 'Read it twice. The second time, believe it.'];
-// Words a hamlet's decree goes without (it has no market, gates, walls, watch house, or town hall).
-const HANDOUT_DECREE_TOWNISH = /market|gate|watch house|town hall|cells|walls/;
+// Words a hamlet's decree goes without (it has no market, gates, walls, watch, or town hall).
+const HANDOUT_DECREE_TOWNISH = /market|gate|\bwatch\b|town hall|cells|walls/;
 
 // The orders, one per kind: each gives { subject, text, penalty } from the town's words (w) and a coin amount helper (c).
 const HANDOUT_DECREE_KINDS = {
@@ -1068,7 +1076,7 @@ function hoDecreeFromTown(tw, ctx) {
 const HANDOUT_MAP_HEADS = ['{Site}', 'The Way to {site}', 'What Lies in {site}', 'Here It Lies', 'For Whoever Comes After', 'Mine, Not Yours', ''];
 const HANDOUT_MAP_CLUES = [
     'In by {first}, down to {end}. It lies {where}.',
-    'Count {n} rooms from the way in. In the last, it lies {where}.',
+    'Keep to the line, room by room. In the last, it lies {where}.',
     'Not the first door, nor the second. Past {mid}, to {end}. It lies {where}.',
     'Follow the line and nowhere else. It lies {where}.',
     'Where the line ends, the dark begins. It lies {where}.',
@@ -1162,6 +1170,13 @@ const HANDOUT_TICKET_WATER = ['river', 'coast', 'marsh'];
 // Words a hamlet's card goes without (it has no market, gates, cells, curfew, archive, or temple vaults).
 const HANDOUT_TICKET_TOWNISH = /market|gate|cells|curfew|archive|vaults|coaching inn/i;
 
+// An invitation's small print that doesn't contradict who it asks (drawn first, so the card's other draws stay put).
+function hoInviteFoot(foot, guest) {
+    if (guest.includes('one guest')) return /bearer only/.test(foot) ? HANDOUT_TICKET_INVITE_FOOTS[0] : foot;
+    if (guest) return /bearer only|one guest/.test(foot) ? HANDOUT_TICKET_INVITE_FOOTS[2] : foot;
+    return foot;
+}
+
 // A ticket's lines from [label, text] pairs, and a serial number of so many digits.
 const hoTicketLines = pairs => pairs.map(([label, text]) => ({ label, text }));
 const hoTicketNo = digits => String(randomInt(1, 10 ** digits - 1)).padStart(digits, '0');
@@ -1186,15 +1201,16 @@ function hoTicketFromTown(tw, ctx) {
         const events = [...HANDOUT_TICKET_EVENTS, ...water ? HANDOUT_TICKET_EVENTS_WATER : []].filter(e => ok(e, 70));
         const tavern = tw.taverns.length && typeof townTavern === 'function' ? townTavern(randomArray(tw.taverns)).name : '';
         const at = hamlet ? '' : `, ${district}`;   // a hamlet is its own one district
+        let guest = '';   // drawn in the wording below, where it always was
         const where = [byRuler ? `The ${title}'s hall` : `${other}'s house${at}`, ...tavern ? [tavern + at] : [],
             hamlet ? 'The green' : `The great hall, ${district}`, `The temple of ${god}`].filter(w => w.length <= 90);
         return {
             style, head: randomArray(HANDOUT_TICKET_INVITE_HEADS), title: fill(randomArray(events)),
-            text: `${host} requests the pleasure of your company${randomArray(['', ' and that of one guest', ' and your companions'])}. ${fill(randomArray(HANDOUT_TICKET_EXTRA))}`.trim(),
+            text: `${host} requests the pleasure of your company${guest = randomArray(['', ' and that of one guest', ' and your companions'])}. ${fill(randomArray(HANDOUT_TICKET_EXTRA))}`.trim(),
             lines: hoTicketLines([['When', `${randomArray(HANDOUT_TICKET_DAYS.filter(d => ok(d, 90)))}, at the ${randomArray(HANDOUT_TICKET_BELLS)} bell`], ['Where', randomArray(where)],
                 ['Dress', randomArray(HANDOUT_TICKET_DRESS)], ['Reply to', randomArray(HANDOUT_TICKET_REPLY.filter(r => ok(r, 90)))]]),
             no: rand() < 0.3 ? hoTicketNo(2) : '', stub: false, sign: byRuler ? ruler : other, seal: randomArray(Object.keys(HANDOUT_SEALS)),
-            foot: randomArray(HANDOUT_TICKET_INVITE_FOOTS)
+            foot: hoInviteFoot(randomArray(HANDOUT_TICKET_INVITE_FOOTS), guest)
         };
     }
     if (style === 'passage') {
@@ -1224,7 +1240,9 @@ function hoTicketFromTown(tw, ctx) {
 
 // A quest's card: a pass its client signs, for the place the job is. Runs inside a withSeed.
 function hoTicketFromQuest(q) {
-    const g = q.giver, place = hoCap(q.place), role = String(g.profession || '').toLowerCase();
+    const g = q.giver, role = String(g.profession || '').toLowerCase();
+    const near = q.realms && q.realms.city ? `, near ${q.realms.city}` : '';
+    const place = hoCap(q.place) + ((hoCap(q.place) + near).length <= 90 ? near : '');
     return {
         style: 'pass', head: randomArray(HANDOUT_TICKET_PASS_HEADS), title: q.title.slice(0, 70),
         text: `Let the bearer pass without hindrance, on the business of ${hoNoNick(g.name)}${role ? `, ${role}` : ''}. ${randomArray(['Whatever they ask for, put it on my account.', 'They speak for me.', 'Help them, and you help me.', ''])}`.trim(),
@@ -1261,7 +1279,7 @@ const hoNoArticle = s => /^(A|An|The) /.test(s) ? s.charAt(0).toLowerCase() + s.
 
 function hoMenuFromTavern(tv) {
     const at = tv.at * MARKET_SLOT_MS;
-    const line = (part, i) => ({ part, name: i.name.slice(0, 70), price: hoMenuPrice(i.name, i.gp, part, at),
+    const line = (part, i) => ({ part, name: i.name.slice(0, 90), price: hoMenuPrice(i.name, i.gp, part, at),
         note: i.special ? 'House special' : i.known ? 'What we\'re known for' : '' });
     const items = [...tv.menu.food.map(i => line('food', i)), ...tv.menu.drink.map(i => line('drink', i)), ...tv.rooms.list.map(i => line('room', i))];
     // The chalked lines: the special, the game, and a full house.
@@ -1354,11 +1372,11 @@ function handoutFromSource(t, src) {
                     { client: first, names: [first, g.name], deadline: q.deadline, stakes: q.stakes });
                 gp = q.reward.gp;
             } else {
-                const o = src.oneshot, names = [o.villain.name, o.town, o.site.name, o.patron.name];
+                const o = src.oneshot, site = hoMapThe(o.site.name), names = [o.villain.name, o.town, o.site.name, o.patron.name];
                 by = `${o.patron.name}, ${o.patron.role}`;
-                place = `${o.site.name}, out from ${o.town}`;
+                place = `${o.site.name}, out from ${o.town}`;   // starts the line: keeps its capital
                 // An article's job is its own sentence; a rolled one is what the patron wants done.
-                ask = hoGuildPlea(o.given ? o.job : `${randomArray(HANDOUT_GUILD_WANT)} ${o.villain.name} dealt with and ${o.item} brought back from ${o.site.name}.`,
+                ask = hoGuildPlea(o.given ? o.job : `${randomArray(HANDOUT_GUILD_WANT)} ${o.villain.name} dealt with and ${o.item} brought back from ${site}.`,
                     { client: o.patron.name, names, deadline: o.given ? '' : o.deadline, stakes: o.late });
                 gp = o.reward;
             }
@@ -1380,12 +1398,12 @@ function handoutFromSource(t, src) {
                     `${hoCap(when)}, at ${spot}. Bring the money and say ${word}, nothing else.`
                 ]);
             } else {
-                const o = src.oneshot;
+                const o = src.oneshot, site = hoMapThe(o.site.name);
                 signer = o.villain.name;
                 msg = randomArray([
-                    `${hoCap(o.item)} is at ${o.site.name}. Let no one from ${o.town} near it. The word at the gate is ${word}.`,
-                    `Meet at ${spot} ${when}. ${hoCap(o.item)} must leave ${o.site.name} before ${o.town} sends anyone.`,
-                    `Someone in ${o.town} is asking about ${o.site.name}. Find out who. The word is ${word}.`,
+                    `${hoCap(o.item)} is at ${site}. Let no one from ${o.town} near it. The word at the gate is ${word}.`,
+                    `Meet at ${spot} ${when}. ${hoCap(o.item)} must leave ${site} before ${o.town} sends anyone.`,
+                    `Someone in ${o.town} is asking about ${site}. Find out who. The word is ${word}.`,
                     `${hoCap(when)}, at ${spot}. Bring word of ${o.item}. Say ${word} at the door.`
                 ]);
             }
@@ -1761,7 +1779,7 @@ function handoutSheetHtml(h, ink = false) {
                 `<p>${words.map(w => `<span class="ho-c-word">${w.map(ch).join('')}</span>`).join(' ')}</p>`).join('')}</div>`;
         const note = sheet('cipher', `
             ${h.head ? `<div class="ho-c-head">${hoEsc(h.head)}</div>` : ''}
-            ${h.msg.trim() ? coded : '<p class="ho-faint ho-c-code">…</p>'}
+            ${h.msg.trim() && hoCipherCoded(h) ? coded : '<p class="ho-faint ho-c-code">…</p>'}
             ${h.hint ? `<div class="ho-c-hint">${hoEsc(h.hint)}</div>` : ''}
             ${h.sign ? `<div class="ho-hand ho-c-sign">${hoEsc(h.sign)}</div>` : ''}`);
         if (!h.key) return note;

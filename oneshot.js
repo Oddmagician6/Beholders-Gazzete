@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // The patron's guild request slip (F77). Only the D&D page has the button: the Handout Maker replays D&D rolls.
     const handout = document.getElementById('os-handout');
     if (handout && typeof ruleLinkOk === 'function' && !ruleLinkOk('handouts')) handout.hidden = true;
-    else if (handout) handout.addEventListener('click', () => { location.href = `handouts?${paramsQuery({ t: 'guild', from: 'oneshot', ...osSaveParams() })}`; });
+    else if (handout) handout.addEventListener('click', () => { location.href = `handouts?${paramsQuery({ t: 'guild', from: 'oneshot', ...(typeof rulesLinkParams === 'function' ? rulesLinkParams(osSaveParams()) : osSaveParams()) })}`; });
     window.addEventListener('popstate', async () => {
         const art = os.art;
         osFromUrl();

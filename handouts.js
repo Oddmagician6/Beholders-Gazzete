@@ -70,10 +70,31 @@ function hoLoadScript(src) {
         s.src = src;
         s.async = false;   // run in the order asked for
         s.onload = () => done(true);
-        s.onerror = () => done(false);
+        s.onerror = () => { delete hoScriptLoads[src]; s.remove(); done(false); };
         document.body.appendChild(s);
     });
     return hoScriptLoads[src];
+}
+
+// A source link's roll, in the 2014 or 2024 rules its link names (rules=), with the page's put back after:
+// one-shots, sites, quests, and taverns roll from MONSTERS and prices the rules switch swaps.
+// The monsters follow rulesShown (rulesSwap); a tavern's prices follow rulesVersion() (rulesPage), so both move.
+function hoInRules(query, fn) {
+    const want = new URLSearchParams(query || '').get('rules');
+    if (want !== '2014' && want !== '2024' || typeof rulesShown !== 'string' || typeof rulesSwap !== 'function' || typeof rulesVersion !== 'function') return fn();
+    const shown = rulesShown, page = rulesPage;
+    if (want === shown && want === rulesVersion()) return fn();
+    rulesPage = want;
+    const swapped = want !== shown && rulesSwap(want);
+    try { return fn(); } finally {
+        rulesPage = page;
+        if (swapped) rulesSwap(shown);
+    }
+}
+// The handout of type t a source link (a query string or URLSearchParams) fills, with this page's keep wording; or null.
+function hoMake(t, query) {
+    const p = new URLSearchParams(query), sp = handoutSourceParams(p);
+    return hoWithWords(t, hoInRules(sp && sp.query, () => handoutFromSource(t, handoutSource(sp))));
 }
 
 const hoLoadScripts = from => Promise.all(HO_SCRIPTS[from].map(hoLoadScript)).then(ok => ok.every(Boolean));
@@ -93,6 +114,9 @@ function hoLoadRumors() {
 async function hoReadySources(froms = []) {
     const links = [location.search, ...Object.values(ho.forms).map(h => h.src || '')].map(q => new URLSearchParams(q));
     const need = new Set([...froms, ...links.map(p => p.get('from'))].filter(f => Object.hasOwn(HO_SCRIPTS, f)));
+    if (links.some(p => p.get('rules') === '2024') && typeof rulesLoadFull === 'function' && typeof SRD52_OK !== 'undefined' && SRD52_OK) {
+        try { await rulesLoadFull(); } catch (e) { /* offline: those links replay in the page's rules */ }
+    }
     if (need.has('town') && await hoLoadScripts('town')) await hoLoadRumors();
     if (need.has('site')) await hoLoadScripts('site');
     if (need.has('tavern')) await hoLoadScripts('tavern');
@@ -113,7 +137,7 @@ async function hoReadySources(froms = []) {
 function hoIsBlank(t, all = false) {
     const strip = h => { const { src, ...rest } = h; if (!all) HANDOUT_FIELDS[t].forEach(f => { if (f.keep) delete rest[f.k]; }); return rest; };
     // A ticket switched to another kind while blank is still blank (its kind's own labels, F82).
-    const blank = t === 'ticket' ? handoutClean(t, { ...hoTicketStart(ho.forms[t].style), copies: ho.forms[t].copies, noLabel: ho.forms[t].noLabel }) : handoutBlank(t);
+    const blank = t === 'ticket' && !all ? handoutClean(t, { ...hoTicketStart(ho.forms[t].style), copies: ho.forms[t].copies, noLabel: ho.forms[t].noLabel }) : handoutBlank(t);
     return JSON.stringify(strip(ho.forms[t])) === JSON.stringify(strip(blank));
 }
 
@@ -173,9 +197,9 @@ function hoApplyUrl() {
     ho.t = t;
     hoPending = null;
     if (src && fills.includes(t) && ho.forms[t].src !== src.query) {
-        const made = handoutSource(src);
-        const h = hoWithWords(t, handoutFromSource(t, made));
-        if (!h) hoFlash('⚠️ That link names a roll this page could not rebuild.');
+        const made = hoInRules(src.query, () => handoutSource(src));
+        const h = hoMake(t, src.query);
+        if (!h) { hoFlash('⚠️ That link names a roll this page could not rebuild.'); return false; }
         // A handout you've typed into isn't replaced by a link without asking (B387): the link's roll waits.
         else if (!hoIsBlank(t) && hoIsEdited()) hoPending = { t, h, src: made, query: src.query };
         else ho.forms[t] = h;
@@ -295,12 +319,16 @@ function hoSetType(t) {
 async function hoRoll() {
     const party = typeof loadParty === 'function' ? loadParty() : [];
     const t = ho.t, from = { wanted: 'npc', letter: 'quest', board: 'quest', prices: 'shop', guild: 'quest', paper: 'town', cipher: 'quest', decree: 'town', map: 'site', ticket: 'town', menu: 'tavern' }[t];
+    const before = JSON.stringify(ho.forms[t]);
     if (Object.hasOwn(HO_SCRIPTS, from)) await hoReadySources([from]);
     if (t !== ho.t) return;   // the type changed while the engines came in
+    // Typed into while the engines came in: keep the typing (the Roll button asks again).
+    if (JSON.stringify(ho.forms[t]) !== before) { hoFlash('✏️ You typed while the roll loaded, so it kept your words. Roll again to replace them.'); return; }
     const q = new URLSearchParams({ from, seed: newSeed() });
     if (from === 'quest' && party.length) { q.set('lvl', partyLevel(party)); q.set('n', Math.min(8, party.length)); }
     if (from === 'site' && party.length) { q.set('level', partyLevel(party)); q.set('party', Math.min(8, party.length)); }
-    const h = hoWithWords(ho.t, handoutFromSource(ho.t, handoutSource(handoutSourceParams(q))));
+    if (HANDOUT_SOURCES[from].keys.includes('rules') && typeof rulesShown === 'string' && typeof SRD52_OK !== 'undefined' && SRD52_OK) q.set('rules', rulesShown);
+    const h = hoMake(ho.t, q);
     if (!h) { hoFlash('⚠️ The roll failed. Try again.'); return; }
     ho.forms[ho.t] = h;
     if (hoPending && hoPending.t === ho.t) hoPending = null;
@@ -308,7 +336,7 @@ async function hoRoll() {
 }
 
 function hoFillFrom(t, src) {
-    const h = hoWithWords(t, handoutFromSource(t, handoutSource(handoutSourceParams(new URLSearchParams(src)))));
+    const h = hoMake(t, src);
     if (h) ho.forms[t] = h;
     return !!h;
 }
@@ -326,7 +354,8 @@ function hoCopy() {
 function hoCopyLink() {
     const filled = !!hoForm().src;
     const done = ok => hoFlash(!ok ? '⚠️ Copy blocked by the browser.'
-        : filled ? (hoIsEdited() ? '🔗 Link copied. It opens this handout as it was filled from the roll; your edits stay here.' : '🔗 Link copied. It opens this same handout.')
+        : filled ? (hoIsEdited() ? '🔗 Link copied. It opens this handout as it was filled from the roll; your edits stay here.'
+            : hoOwnWords() ? '🔗 Link copied. It opens this same roll in the standard wording; your labels and settings stay here.' : '🔗 Link copied. It opens this same handout.')
         : '🔗 Link copied, but this one was typed by hand, so the link opens a blank one. Use 📋 Copy Text to share the words.');
     // While a link's roll waits behind Replace / Keep, the address bar still holds that link: copy the handout on screen.
     if (!(hoPending && hoPending.t === ho.t)) { copyPageLink(done); return; }
@@ -334,11 +363,17 @@ function hoCopyLink() {
     navigator.clipboard.writeText(`${location.origin}${location.pathname}?${paramsQuery(hoParams())}`).then(() => done(true), () => done(false));
 }
 
+// The sheet's own wording (keep fields) changed from a blank's: a copied link doesn't carry it.
+function hoOwnWords() {
+    const h = hoForm(), blank = handoutBlank(ho.t);
+    return HANDOUT_FIELDS[ho.t].some(f => f.keep && JSON.stringify(h[f.k]) !== JSON.stringify(blank[f.k]));
+}
+
 function hoIsEdited() {
     const h = hoForm();
     if (!h.src) return true;
     // The sheet's own wording (keep fields) isn't part of the roll, so changing it isn't an edit.
-    const fresh = hoWithWords(ho.t, handoutFromSource(ho.t, handoutSource(handoutSourceParams(new URLSearchParams(h.src)))));
+    const fresh = hoMake(ho.t, h.src);
     return !fresh || JSON.stringify(fresh) !== JSON.stringify(h);
 }
 
@@ -425,8 +460,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     hoLoad();
     await hoReadySources();
-    hoApplyUrl();
-    hoRender(false);
+    hoRender(hoApplyUrl() === false ? null : false);
     document.getElementById('ho-form').addEventListener('toggle', e => { if (e.target.id === 'ho-words') hoWordsOpen = e.target.open; }, true);
 
     document.getElementById('ho-types').addEventListener('click', e => {
@@ -444,7 +478,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!b || !hoPending) return;
         const p = hoPending;
         hoPending = null;
-        if (b.id === 'ho-take') { ho.forms[p.t] = p.h; hoRender(false); hoFlash('Filled from the link\'s roll.'); }
+        if (b.id === 'ho-take') { ho.forms[p.t] = hoWithWords(p.t, p.h); hoRender(false); hoFlash('Filled from the link\'s roll.'); }
         else if (b.id === 'ho-keep') { hoRender(false); hoFlash('Kept your handout.'); }
     });
     const roll = document.getElementById('ho-roll');

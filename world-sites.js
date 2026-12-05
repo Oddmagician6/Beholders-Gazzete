@@ -136,6 +136,8 @@ function siteHoardLink(s) {
 function siteHandoutLink(s) {
     const q = new URLSearchParams({ t: 'map', from: 'site', seed: s.seed, kind: s.kind, size: s.size, level: s.level, party: s.party });
     if (siteState.hold) q.set('hold', siteState.hold);
+    // rules= too: the site's foes come from the 2014 or 2024 monsters, as this tab shows them.
+    if (!SITE_PF2E && typeof rulesLinkParams === 'function') { const r = rulesLinkParams({ seed: s.seed }).rules; if (r) q.set('rules', r); }
     return 'handouts?' + q.toString();
 }
 

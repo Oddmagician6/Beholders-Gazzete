@@ -426,6 +426,7 @@
   .ho-guild { width: 5.6in; }
   .ho-g-ask { min-height: 3.3in; }
   .ho-paper { width: 7.6in; }
+  .ho-p-cols3 .ho-p-body { column-count: 3; }   /* the 700px container rule would make it two */
   .ho-cipher { width: 5.6in; }
   .ho-decree { width: 6.6in; }
   .ho-m-wrap { filter: none; }
@@ -437,5 +438,5 @@
   /* Tickets: 3.6in cards, two across, each with a dashed line to cut along. */
   .ho-tickets, .ho-tickets.ho-t-many { grid-template-columns: 3.6in; gap: 0.22in; }
   .ho-tickets.ho-t-many { grid-template-columns: repeat(2, 3.6in); }
-  .ho-t-card { min-height: 2.1in; outline: 1px dashed #999; outline-offset: 0.08in; }
+  .ho-t-card { min-height: 2.1in; outline: 1px dashed #999; outline-offset: 0.08in; break-inside: avoid; }
 }
