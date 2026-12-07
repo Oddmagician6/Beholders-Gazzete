@@ -11249,6 +11249,278 @@
         "rumor": "They say the cleric up at the winter camp can cast that food spell so it tastes of roast duck, she just won't, on principle."
       },
       "fiction": true
+    },
+    {
+      "id": "red-dragon-toy-drive-1-copper-skorvath",
+      "title": "Red Dragon Gives Yule Toy Drive 1 Copper After 3-Hour Struggle",
+      "category": "Economy",
+      "author": "Barnaby Tallowmere",
+      "date": "2026-12-06",
+      "excerpt": "Brindlemoor's Yule toy drive opened with 1,400 children to buy for and 0 gp. A red dragon gave one copper. It took him three hours. I timed it.",
+      "social": "Brindlemoor's Yule toy drive opened on Sunday with 1,400 children on the list and nothing in the barrel. Then Skorvath, the young red dragon from Tanner's Row, stood beside it for three hours holding one copper. He asked for a receipt. Could you have let go of it faster?",
+      "content": "<p>Brindlemoor's Yule toy drive opened on the Town Green on Sunday with 1,400 children on the list and 0 gp in the barrel. The first donation came from Skorvath, the young red dragon who keeps an 11,400 gp hoard under the old tannery on Tanner's Row: one copper piece, dropped in at one o'clock after a three-hour struggle that I timed on the Wool Hall clock.</p>\n\n<p>For anyone new to town: Feastwarden Odo Plumbrook is running a 25-day Yuletide that <a href=\"/a/halfling-yule-festival-minus-5200-plumbrook\">began 5,200 gp in debt</a> from last month's Grand Feast, and he has promised a gift to every child in Brindlemoor. The <a href=\"/a/kobold-toy-workshop-yule-union-game\">Clatterhole kobolds</a> are building the toys for pie. The glue, springs, paint, and wood still cost money, about 2 sp a toy, so 1,400 toys need 280 gp. At 4 copper a loaf, that is 7,000 loaves. (I have checked this four times.)</p>\n\n<p>Skorvath arrived at ten with the coin in his claw. He set it on the rim of the barrel, then picked it back up. He polished it on his scales. He asked Plumbrook whether the drive gave receipts. He walked a slow lap around Old Needlebough, the treant serving as the town's Yule tree, and came back. The snow melted in a twelve-foot ring around him, and by eleven the children had gathered at its edge to warm their hands. One girl brought him a cup of cider. He thanked her and kept hold of the coin.</p>\n\n<p>\"It is a very good copper,\" he told me at about noon, in a small voice for something his size. \"It has a king on it. The king is dead, but this copper has been with me eleven years. I know where it sleeps.\"</p>\n\n<p>At one o'clock he let go. The barrel rang and the green cheered. Plumbrook climbed onto a chair and wrote the receipt on a napkin. Skorvath folded it twice and carried it home to the hoard. He then came back and lay in his melted ring for forty minutes, being, in his words, \"fine, entirely fine.\"</p>\n\n<p>Now the arithmetic, which I have done. One copper is a quarter of a loaf, or one part in 1,140,000 of the hoard. My aunt Marigold, who keeps her savings in a boot, watched all three hours and says she has never felt so understood by a reptile.</p>\n\n<p>Then a line formed. Neighbors who had watched a dragon wrestle himself over a copper found they could spare a silver. Bramble Oakhallow, the gentle firbolg playing Old Father Yule, emptied his firewood purse of 3 gp 4 sp. Ozzle Pinchwick of the Clatterhole put in an IOU for \"one (1) nice trap.\" By dusk the toy drive held 41 gp 3 sp 1 cp, which is 1,032 loaves and a heel.</p>\n\n<p>That is 14.75 percent of the bill, with 19 days to Yule. Plumbrook called it \"a strong start.\" My colleague Sterling Vanmoor called the dragon's copper \"a seed round\" and asked whether the barrel pays dividends. It does not, Sterling. It is a barrel.</p>\n\n<p>What this means for your pantry: skip one loaf this week and put the 4 copper in the barrel. The dragon gave a quarter of that, and he had to fight himself for it.</p>\n\n<p><em>— B.T. (Loaf Index: see sidebar)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Copper Goes Home",
+          "text": "A young red dragon gave one cherished copper to a town's toy drive and now circles the charity barrel every night, smoking and apologizing. The drive's treasurer hires the party to move the takings to the toymakers across town before Yule Eve, without the dragon, or anyone else, deciding the coin should come home."
+        },
+        "npc": {
+          "name": "Wynne Fairbarrow",
+          "role": "Toy Drive Treasurer",
+          "want": "She wants every coin in the barrel turned into toys before the dragon's nerve breaks.",
+          "secret": "She already swapped the dragon's copper for an ordinary one to spare his feelings, and the dragon can smell the difference.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Melted Ring",
+          "text": "A twelve-foot circle of bare, warm grass on the town green where snow will not settle since a dragon sat there. Children warm their hands at its edge, and the town's pickpockets have noticed the crowd.",
+          "tavern": false
+        },
+        "rumor": "They say the king on that dragon's copper wants it back too, and he has been dead long enough not to mind the walk."
+      },
+      "fiction": true
+    },
+    {
+      "id": "find-familiar-owl-hootline-yule-rush-cut",
+      "title": "Find Familiar Owl Works Yule Rush, Now Demands a Cut",
+      "category": "Technology",
+      "author": "Nyx Spindlecoil",
+      "date": "2026-12-06",
+      "excerpt": "A wizard rented her Find Familiar owl to Hootline for the Yule parcel rush and kept the 2 gp 1 sp. The owl has stopped scouting until she gets half.",
+      "social": "A wizard rented her owl familiar to a parcel firm for the Yule rush. Hazel delivered 212 parcels in three nights. The wizard kept every copper. Now Hazel refuses to help in fights and sleeps on the spellbook until she gets half. Would you pay your familiar?",
+      "content": "<p>Okay. OKAY. Hootline Couriers launched Wing-Share this week, a Yule rush program that pays any owl's owner 1 copper per parcel delivered, and the Thimblewick Company's wizard, Elspeth Dunmore, signed up her Find Familiar owl, Hazel, on day one. Hazel delivered 212 parcels across Brindlemoor in three nights. Dunmore collected 2 gp, 1 sp, and 2 cp. Hazel has now stopped doing familiar work entirely until she gets half.</p>\n\n<p>I need you to understand how good Wing-Share sounded. Hootline normally delivers by <a href=\"/a/owlbear-courier-startup-hootline-ipo-jumps-60\">owlbear, in whole or in part</a>, and with the Yuletide gift count up, the owlbears can't keep pace. So Marla Quillfeather, Chief Feather Officer, opened the routes to ordinary owls. The onboarding was a single rune stamped on a talon. No paperwork! Mana throughput on that rune was honestly beautiful. I wept a little.</p>\n\n<p>\"She's a spirit in owl form,\" Dunmore told the Gazette from the rooms the party rents above a chandler's shop on Fenmarch Lane. \"She doesn't eat, she doesn't sleep, and if she drops to zero I just call her back. I genuinely thought she was the perfect courier.\" By the numbers, she was right. Hazel's on-time rate was 99 percent; the one late parcel was a fruitcake she judged \"too heavy for the wage.\"</p>\n\n<p>The trouble began on night four, when the party walked into a goblin ambush on the north road and Dunmore called for Hazel to take the Help action. Hazel instead flew to a fencepost, fluffed up, and said, through the telepathic link, \"I'll need to consult my representation.\" Fighter Brom Kettleworth took a spear to the knee. Rogue Wennick Shale said Hazel watched the entire fight \"like she was invoicing it.\"</p>\n\n<p>Dunmore tried the classic fix. She dismissed Hazel into her pocket dimension and recast Find Familiar, burning 10 gp of charcoal, incense, and herbs to bring her back. It was the same owl. Every wizard reading this already knew it would be. Hazel returned holding the grudge and, somehow, a ledger.</p>\n\n<p>Her demands, delivered at 3 a.m. by hooting directly into Dunmore's ear: half of all Wing-Share earnings, backdated, plus a warm perch by the hearth. Until then she sleeps on the spellbook, and she is not careful about pellets. Dunmore's counteroffer was a mouse. Hazel ate the mouse and kept negotiating. (The <a href=\"/a/owlbear-union-vote-hootline-couriers-38-2\">owlbears voted 38 to 2</a> to unionize, so the birds clearly talk.)</p>\n\n<p>Hootline told me Wing-Share profits belong \"to the owl's owner, as is traditional.\" When I asked who owns a celestial spirit bound by a 1st-level ritual, a spokesbird said Quillfeather was \"in the aviary with the goats\" and could not comment. I have follow-up questions and nowhere to send them, which is ironic for a parcel firm.</p>\n\n<p>Byte, my pseudodragon, has been reading the Wing-Share pamphlet over my shoulder and keeps saying \"Earn on your schedule! Be your own familiar!\" in a tone I don't love. Still, the rune works, the routes are clever, and an owl moved 212 parcels in a snowstorm. Four out of five beholder eyes, minus nothing, because none of this is the rune's fault.</p>\n\n<p>Damage Report: Knees sustained: 1 (Brom's). Mice offered: 1. Mice accepted: 0. Byte's contract demands: drafting.</p>\n\n<p><em>— Nyx (they/them). Damage Report below.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Feathered Walkout",
+          "text": "Half the familiars in town have quit their wizards to fly parcels for a courier firm that pays their owners by the copper, and now the owls won't scout, fetch, or help in a fight. The local mages' circle hires the party to find out who is organizing the birds before the next festival rush, while the courier wants the walkout kept quiet."
+        },
+        "npc": {
+          "name": "Odile Sparrowgate",
+          "role": "Night Route Dispatcher",
+          "want": "She wants every owl in town flying her routes until the holiday backlog clears.",
+          "secret": "She has been paying the familiars directly in mice and promising them a cut she has no authority to give.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Talon Loft",
+          "text": "A drafty courier roost above a granary where a hundred owls sort parcels by moonlight. Nobody has ever seen a manager there, only a ledger that updates itself.",
+          "tavern": false
+        },
+        "rumor": "My cousin's owl came back from the courier job wearing a tiny pin that says 'Fair Wings Now,' and he swears it bit him when he tried to take it off."
+      },
+      "fiction": true
+    },
+    {
+      "id": "ballista-yule-toboggan-race-gnome-artificer",
+      "title": "Artificer Bolts Ballista to Yule Sled: 'Not Against the Rules'",
+      "category": "Sports",
+      "author": "Skritch Mudwhistle",
+      "date": "2026-12-06",
+      "excerpt": "A gnome artificer bolted a ballista to her party's sled for Brindlemoor's Yule toboggan race. The rules only banned livestock. They won. Allegedly.",
+      "social": "Brindlemoor's Yule toboggan race had one rule about what you could put on a sled: no livestock. The Loose Axle Company's gnome artificer read that very carefully. Then she bolted a ballista to the back. They finished in 41 seconds and ended up on the millpond. What would your character bolt to the sled?",
+      "content": "<p>At roughly the second bell after noon, the Loose Axle Company allegedly won Brindlemoor's Yule toboggan race on Bellhollow Hill with a ballista bolted to the back of its sled. Their gnome artificer, Pibbet Tallowgear, fired the siege engine backward three times on the way down and used the kick to go faster. The sled reached the bottom in 41 seconds. The old record was two minutes and change.</p>\n\n<p>Thirty-one sleds entered. Thirty of them had people on them, and one had a ballista and also people on it. The race rulebook, one page long and written in the year the hill was named, allows \"no more than four riders, one rope, and no livestock.\" It does not say anything about siege engines. Tallowgear allegedly read it eleven times.</p>\n\n<p>\"I checked,\" Tallowgear told this reporter, holding the rulebook up to my face. \"It's not technically against the rules. You can't be mad at me for a rule that isn't there.\" Racemaster Tibb Whinnet was allegedly mad at her for a rule that isn't there.</p>\n\n<p>The first bolt went into a haystack at the top of the hill. The second allegedly went through the Bellhollow Temple acolytes' banner, which read PEACE ON THE HILL. The third went somewhere nobody could find, and a farmer two fields over has written to say he found it. In his cow shed. The cow is fine, and the cow is allegedly livestock, which the Loose Axle Company points out was the one thing they didn't bring.</p>\n\n<p>\"They came past me like a dropped anvil,\" said Mags Furrow, who was selling roasted chestnuts at the second bend at the time. \"The paladin was screaming. The bard was reloading. I lost my whole tray.\" I found four chestnuts and a very good brass winch handle in the snow, the shiny kind with the little teeth on it. I have it now. Anyway.</p>\n\n<p>The sled did not stop at the finish rope. It went through the hay bales, across the frozen millpond, and halfway up the bank on the other side, where it still sits as of press time with the ballista pointed at the miller's house. The miller has asked politely for it to be pointed somewhere else.</p>\n\n<p>The prize was a wheel of smoked cheese and 25 gold pieces. The race committee handed over both after a two-hour meeting, because, said Whinnet, \"they did win, and I hate that they did.\" The committee then added Rule Nine: no siege engines of any size. The Loose Axle Company's bard has already filed a written question asking whether a very large crossbow counts.</p>\n\n<p>Reeve Maudrey Fennick of Brindlemoor, who watched from the judges' bench, gave a short statement. \"We are aware of the ballista. We are aware of the cow. Next year there will be a list.\" Last year's dwarf champions, who came in second by roughly a minute and a half, have asked that the list be long.</p>\n\n<p>This is the same week, if you remember, that <a href=\"/a/wall-of-ice-snow-sculpture-traps-party\">another party was still trapped inside its own ice wall</a> over on Fish Street. Brindlemoor's adventurers are allegedly having a winter.</p>\n\n<p><em>— Skritch, on the beat (allegedly)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Rule Nine Derby",
+          "text": "A town's midwinter sled race is three days off, and the committee has heard that a rival team is building something with a crank and a firing pin in a locked barn. They hire the party to find out what it is and whether the rulebook bans it, before the race goes downhill through the market square."
+        },
+        "npc": {
+          "name": "Hesta Cobbleridge",
+          "role": "Keeper of the Sled Rulebook",
+          "want": "She wants a clean race with nothing on the sleds that can be aimed.",
+          "secret": "She left the loophole in the rules on purpose and has twenty gold riding on the siege sled.",
+          "race": "dwarf",
+          "gender": "female",
+          "kind": "noble"
+        },
+        "location": {
+          "name": "Bellhollow Hill",
+          "text": "A long sledding hill that ends at a frozen millpond whose ice has been patched four times this winter. Someone keeps casting Grease on the second bend the night before every race.",
+          "tavern": false
+        },
+        "rumor": "I heard the gnome's next sled has two ballistas, one for going and one for stopping, and the stopping one points at the judges."
+      },
+      "fiction": true
+    },
+    {
+      "id": "sprites-yule-gift-swap-brassfinch-company",
+      "title": "Sprites Join Party's Yule Gift Swap, Leave With Every Gift",
+      "category": "Consumer",
+      "author": "Sterling Vanmoor",
+      "date": "2026-12-06",
+      "excerpt": "Six sprites crashed a party's 5 gp Yule gift swap at the Sleeping Mule, drew names from the hat, and left with every gift. I see a market entry.",
+      "social": "Four adventurers ran a 5 gp Yule gift swap at the Sleeping Mule. Six real sprites slipped in, drew names from the hat, and flew off with every present. They left a receipt for 0 cp. What is your character putting in a 5 gp gift swap?",
+      "content": "<p>A Yule gift swap at the Sleeping Mule Tavern in Brindlemoor ended Thursday night with six sprites holding every present. The Brassfinch Company called its exchange \"Secret Sprite\": four adventurers, a 5 gp spending cap, names drawn from the fighter's hat. Then actual sprites slipped in, wrote their own names on slips, drew like everyone else, and flew off with all four gifts. Some people see a robbery. I see the swap market meeting its first real competitor.</p>\n\n<p>The Brassfinch Company has run the swap every Yule for three years, and the rules fit on a napkin. Dagna Copperwhit, the party's fighter, keeps the napkin: 5 gp cap, receipts in the box, nothing looted from a dungeon. \"We called it Secret Sprite because it sounded cute,\" Copperwhit told me. \"In hindsight, a name is an invitation.\"</p>\n\n<p>By her count the hat held four slips when it left her hands and ten when it came back. Nobody noticed, because sprites are small and the wizard, Pell Ostrander, was on his second mulled cider. Each sprite drew a slip, read it, and announced in a voice like a dropped thimble that it had drawn \"the gifts.\" The candles went out. When Keeper Bess Harrowgate relit them, the table held four empty boxes and one very small receipt.</p>\n\n<p>The receipt read, in full: \"Yule swap, all gifts, paid in full, 0 cp. Thank you for your business.\" Copperwhit is out a 5 gp whetstone. Ostrander lost 4 gp, 9 sp of good chalk, receipt attached, which he would like noted. The rogue, who gave her name only as Vess, had bought a lockpick set for exactly 5 gp and says she \"respects it.\" The cleric slept through the whole thing. Two tiny arrows were later found in his sleeve, and he has asked whether that counts as a gift.</p>\n\n<p>Run the numbers with me, friends. Twenty gold pieces of inventory changed hands at zero acquisition cost. The sprites walked into a closed four-person market, scaled it to ten participants in one round, and took a hundred percent of the gift share. That is a pivot. I once shared a carriage with Guildmistress Odile Farrowmere of the Coin-Changers' Hall, and she told me, \"Sterling, every table has an empty seat. Sit in it before someone smaller does.\" I had it carved into my sword-practice dummy.</p>\n\n<p>Brakka Stonesweat will file a column calling this theft. Brakka calls interest theft. Harrowgate has since hung a sign over the hearth reading \"Gift swaps: count the slips,\" and says three other parties have asked to book the same table, mostly to see if the sprites come back. The Brassfinch Company will rerun its gift swap next week with a 10 gp cap and the hat nailed to the table. I have offered to sponsor it in exchange for the sprites' contact details.</p>\n\n<p>Key takeaways for the ambitious adventurer:</p>\n\n<p>&bull; A spending cap only binds people who spend.<br>&bull; Count your slips. Then count your guests. Then count them again in the dark.<br>&bull; Always keep the receipt, even when the other side writes it.</p>\n\n<p><em>— Sterling Vanmoor, Guild Visionary. Let's connect at the Yawning Portal.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Ten Slips in the Hat",
+          "text": "Every gift from the town's Yule swap vanished overnight, and the only clue is a thumbnail-sized receipt for 0 cp signed with a leaf. The swap's organizer will pay the party 25 gp to bring the presents back from the sprites' grove before the Yule Eve feast. Use the sprite's stats; the sprites are willing to trade, but only for something none of the original gifts could buy."
+        },
+        "npc": {
+          "name": "Marigold Pennyweather",
+          "role": "Gift Swap Organizer",
+          "want": "She wants every present back on the table by Yule Eve so her swap isn't remembered as the year of the sprites.",
+          "secret": "She left the back window open for the sprites herself, because they promised her she would finally draw a name she liked.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Thimble Grove",
+          "text": "A ring of hollow oaks outside town where the stolen gifts sit in neat stacks, each tagged with a tiny receipt. The sprites run it like a shop and insist that anything taken back be bought back.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the sprites only take gifts under the spending cap, so if you want to keep yours, you have to overspend."
+      },
+      "fiction": true
+    },
+    {
+      "id": "white-dragon-wyrmling-winter-camp-cave",
+      "title": "White Dragon Wyrmling Was the Snowdrift in Party's Winter Cave",
+      "category": "Adventurers",
+      "author": "Hollis Delvewright",
+      "date": "2026-12-07",
+      "excerpt": "The Cold Comfort Company set up winter camp in a cozy cave. The snowdrift in the corner was a white dragon wyrmling, and she is a light sleeper.",
+      "social": "An adventuring party found the perfect winter cave and moved in with a cookpot, a lute and a laundry line. The snowdrift in the corner was a white dragon wyrmling. She woke up eleven times the first night and said nothing until night three. Be honest: would your character have checked the snowdrift?",
+      "content": "<p>THE RIMEBACK PASS, 40 FEET INTO THE NORTH SLOPE — The Cold Comfort Company found its winter camp on Tuesday: a dry cave below the Rimeback, out of the wind, with a smooth back wall and a big snowdrift in the far corner. The snowdrift was a white dragon wyrmling. She is a light sleeper, and as of this morning she has been awake for three nights.</p>\n\n<p>Four adventurers and one hireling moved in with two cords of firewood, a cookpot, a lute and a laundry line. Fighter Maddoc Brennet says they searched the place properly. \"We checked for tracks. We checked for bones. We checked the ceiling,\" he said. \"Nobody checked the snowdrift.\" Nobody ever checks the snowdrift.</p>\n\n<p>The wyrmling gave her name as Icewhisker. She spoke through the party's hireling, Tamsin Holloway, who is the only one of the five with any Draconic and is paid by the hour. Icewhisker says she woke eleven times on the first night, and she has a list: the fire, the lute, the fighter's snoring, the fire again, and the wizard asking \"is it me or is that drift breathing\" at full volume around midnight.</p>\n\n<p>\"I said nothing,\" Icewhisker said. \"I hoped they would leave. Then they put up a laundry line.\"</p>\n\n<p>On the third night the cookfire melted the top foot of her. She sat up. Box score at dawn: Brennet at 14 hit points of 38, wizard Ilse Varrow at 3 of 17, the cleric at 22 of 30 and holding. The bard finished at full health, having stepped outside for some air a minute before she sat up. The stew is frozen solid in the pot and the pot is frozen to the floor. The lute is now a block of ice. The party's bard, who asked to be named, says he can still hear it in there.</p>\n\n<p>I rolled poorly on arrival. I prodded the drift with a ten-foot pole to see whether it was a drift, and it kept the pole. That is my twelfth of the season.</p>\n\n<p>Holloway has since negotiated terms, at her hourly rate, which I support. Icewhisker will let the party stay until thaw on three conditions: no fire past the cave mouth, no music, and the fighter sleeps outside. Brennet asked whether a bedroll counts as outside if it is near the door. It does not.</p>\n\n<p>Back in Brindlemoor, Innkeeper Wilma Quillard of the Bramblecote Inn says a room is free at the off-season rate, which this week matches the on-season rate. The party is \"considering it.\" It is the second party this winter to bed down in somebody's den, after the Soft Landing Company <a href=\"/a/long-rest-giant-badger-den-hour-seven\">lost a giant badger's den at hour seven</a>. The Cold Comfort Company lasted three nights. Holloway has billed for all three.</p>\n\n<p><em>— H.D., filing from below</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Drift That Breathes",
+          "text": "A blizzard pins the party on a mountain road, and the only shelter is a cave where a white dragon wyrmling sleeps under a snowdrift. She will let them stay the night if they keep quiet, but a loud caravan is struggling up the pass behind them and heading for the same cave."
+        },
+        "npc": {
+          "name": "Corra Haldane",
+          "role": "Mountain guide and Draconic interpreter",
+          "want": "She wants to be paid by the hour for every word she translates between the party and the dragon.",
+          "secret": "She has known about the wyrmling since autumn and is paid in silver by the dragon to steer noisy travelers away, a job she keeps failing at.",
+          "race": "elf",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Sleeping Drift",
+          "text": "A dry, wind-sheltered cave halfway up a mountain pass, with a smooth back wall and a suspiciously tidy snowdrift in the far corner. Campfire smoke never quite reaches the drift.",
+          "tavern": false
+        },
+        "rumor": "My cousin says there's a cave up the pass so cozy that the snow inside it snores."
+      },
+      "fiction": true
+    },
+    {
+      "id": "continual-flame-baubles-treant-yule-tree-itch",
+      "title": "Continual Flame Baubles Light Treant Yule Tree. He Itches.",
+      "category": "Technology",
+      "author": "Nyx Spindlecoil",
+      "date": "2026-12-07",
+      "excerpt": "Cinderlatch hung 312 smart Continual Flame baubles on Old Needlebough, the treant playing Brindlemoor's Yule tree. Gorgeous! He says they itch.",
+      "social": "Brindlemoor lit its Yule tree last night with 312 smart baubles that glow by Continual Flame. The tree is a 400 year old treant who agreed to the job on strict conditions. The crowd gasped. Then the tree spoke for forty seconds, and the translation was \"It itches.\" Would you sign up to scratch a treant?",
+      "content": "<p>Okay. OKAY. Brindlemoor lit its Yule tree last night, and the tree is Old Needlebough, the four-hundred-year-old treant who agreed to <a href=\"/a/treant-yule-tree-old-needlebough-no-nails\">stand on the Town Green as Brindlemoor's Yule tree</a> as long as nobody uses nails or candles. Cinderlatch Works hung him with 312 brand-new smart baubles, each lit by a Continual Flame, and he looked incredible. Then he said they itch.</p>\n\n<p>I need you to understand how good these baubles are. Continual Flame is cold fire, so it technically clears the no-candles rule, and every bauble hangs on a ribbon, so it clears the no-nails rule too. Each one carries a firmware glyph that lets the whole tree change color on a command word. Feastwarden Odo Plumbrook said \"Glimmer,\" and 312 lights went from gold to snowmelt blue in one wave, at a runic latency I would describe as zero. A child near the front fainted from joy; she is fine and has asked to be carried back to the front.</p>\n\n<p>Old Needlebough then said \"hrrrrrm\" for about forty seconds. His translator, a druid from Fish Street, listened with her eyes closed and announced: \"He says it itches.\"</p>\n\n<p>Here is the problem, and I found it, because I climbed him (third branch, the limit, I checked). The glyph on each bauble sends a tiny check-in pulse back to the Cinderlatch workshop once a second, so the company knows the bauble is still lit. Continual Flame does not go out. They are checking anyway. That is 312 little tingles a second, straight through the bark, all night. The mana throughput is honestly beautiful. To a fir, it's fleas.</p>\n\n<p>Cinderlatch spokesman Dobb Wrenfield, who once billed me for <a href=\"/a/rope-trick-pod-cinderlatch-review-extradimensional\">the exit of a Rope Trick Pod</a>, took questions from under a light shower of pinecones. \"The tingle is part of the experience,\" he said. \"Customers who would rather not feel connected can move to Evergreen, our quiet tier, at 2 silver a night.\" Plumbrook asked whether the town was already paying for the twinkling. Wrenfield said the twinkling was free, opening night was a trial, and \"Glimmer\" now belongs to Evergreen. The tree went back to gold at the stroke of midnight and won't budge.</p>\n\n<p>Old Needlebough shook once around midnight. Nothing fell, because the ribbons are excellent, and the two owlbear cubs who live under him spent an hour batting the lowest bauble like a moth. By morning the druid had negotiated a truce: the baubles stay up, the pulses stop after dark, and a town volunteer scratches the trunk with a stable brush at his morning bucket of water. The sign-up sheet has nine names. Mine is first.</p>\n\n<p>My familiar Byte, who now speaks only in ad copy, spent the whole lighting saying \"Feel the season. Literally.\" Brother Tumbleberry will tell me the old way was a fir and some ribbon. The old way could not do blue. Four out of five beholder eyes. I'm keeping one back for the itching.</p>\n\n<p>Damage Report: Pinecones sustained: 3. Treants itching: 1. Bauble subscriptions declined, on principle: 1.</p>\n\n<p><em>— Nyx (they/them). Damage Report below.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Itch in the Elder",
+          "text": "A treant who guards the road into town has been hung with enchanted lights by a gadget seller, and the hum is driving him mad enough to shake the wagons off the road. The town reeve wants the party to remove the baubles quietly, but the seller swears removal voids the town's contract and will cost 200 gp."
+        },
+        "npc": {
+          "name": "Tamsin Brightwick",
+          "role": "Bauble Seller's Field Agent",
+          "want": "She wants the town to upgrade to the quiet tier before the treant does anything expensive.",
+          "secret": "She can switch the hum off with a single command word and has orders never to say it for free.",
+          "race": "gnome",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Lit Elder",
+          "text": "A treant standing at the crossroads, hung with hundreds of cold, glowing baubles. Every few seconds the lights flicker in unison and the bark beneath them twitches.",
+          "tavern": false
+        },
+        "rumor": "They say the tree lights aren't glowing for us at all, they're glowing so somebody in a workshop can count them."
+      },
+      "fiction": true
+    },
+    {
+      "id": "bakers-dozen-yule-cookie-party-gate",
+      "title": "Ministry Rules Baker's Dozen Is 13; Party Already Ate One",
+      "category": "Regulations",
+      "author": "Ottoline Vex",
+      "date": "2026-12-07",
+      "excerpt": "A ruling made the baker's dozen 13 Yule cookies, all taxable. The adventuring party at the North Gate had 12. Their fighter knows where the 13th went.",
+      "social": "Brindlemoor's Ministry of Weights and Tallies ruled that a baker's dozen is 13 cookies, and every one of them is taxed. The Bramblecoat Company reached the North Gate with a tin of 12. Their fighter had eaten the other one at the second milestone. The bill came to 7 silver and 1 copper. Who in your party eats the 13th cookie?",
+      "content": "<p>Brindlemoor's Ministry of Weights and Tallies ruled on the 5th that a baker's dozen of Yule cookies is 13, and that the thirteenth is a cookie like any other and owes the Yule levy of 1 copper. On the 6th, the North Gate began recounting every cookie tin entering town, and the first adventuring party through it, the Bramblecoat Company, arrived with a receipt for 13 cookies and a tin holding 12.</p>\n\n<p>Some background, which readers should already know. For as long as anyone has kept minutes, Brindlemoor's bakers have written \"one dozen\" on the ledger and put thirteen in the tin. The extra one is called the baker's grace, and it has never been taxed, on the theory that nobody taxes grace. Weights and Tallies has now looked it up. It is not in the statutes.</p>\n\n<p>The Bramblecoat Company bought its tin from a baker in Millbrook for 1 silver and walked the rest of the way. At the gate, the lady from Weights and Tallies, Weighmaster Edda Coldbarrow, counted the tin twice and then counted the party. \"A cookie is either in the tin or in someone,\" she told them. \"I need to know which, in writing.\"</p>\n\n<p>The fighter, Brannoc Wyle, put his hand up. He ate it at the second milestone. It had a broken corner, he said, so he considered it damaged goods. Weights and Tallies has no form for damaged goods eaten by the buyer. It does have a form for taxable goods in transit, and after a short recess it ruled that Brannoc was the transit.</p>\n\n<p>He was then weighed on the ox scale. He came to 214 pounds in mail. The procedure calls for a comparison against his weight before the cookie, which nobody had recorded, so the Weighmaster entered both figures as 214 and initialed the margin. The party cleric offered to swear an oath before her god. The form has no box for gods.</p>\n\n<p>The final bill was 1 copper in levy, 5 silver for undeclared consumption, and 2 silver for the recount itself. That is 7 silver and 1 copper for a cookie that cost about 8 copper. Brannoc paid it. Behind him, 211 travelers and one wagon of gingerbread waited four hours in the cold.</p>\n\n<p>When the recount began, the office promised it would \"take a morning.\" It has now taken two days and counted roughly 9,000 cookies, which puts the office's tally for the season at Promises Made, one; Promises Kept, none. A courtier who asked not to be named because they were not authorized to be awake said the Burgess Council would review the ruling \"after Yule, once the evidence is gone.\" The gentleman from the bakers' guild has asked whether the ruling applies to a baker's dozen of rolls. It does. Nobody had thought about rolls.</p>\n\n<p>Brannoc Wyle must now declare himself at every gate in the barony until Yule. He has agreed. Nobody asked the cookie.</p>\n\n<p><em>— O.V., from the gallery</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Thirteenth Cookie Shortfall",
+          "text": "A town gate's tally house has recounted every Yule cookie tin for a week, and the office's ledger comes up 40 cookies short of what was taxed. The Weighmaster will waive the party's own fine if they find out where the missing cookies went before the Yule audit."
+        },
+        "npc": {
+          "name": "Pell Ashby",
+          "role": "Gate Tally Clerk",
+          "want": "He wants the recount closed and the ledger signed before the Yule audit reaches his desk.",
+          "secret": "He has been eating the confiscated thirteenth cookies himself, one per tin, and recording them as damaged goods.",
+          "race": "halfling",
+          "gender": "male",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The North Gate Tally House",
+          "text": "A stone gatehouse with an ox scale, a ledger the size of a door, and a shelf of seized cookie tins. The tins on the shelf are all one cookie lighter than their labels.",
+          "tavern": false
+        },
+        "rumor": "They say the tax office weighed a fighter on the ox scale to find a cookie, and now he has to be declared at every gate like a sack of flour."
+      },
+      "fiction": true
+    },
+    {
+      "id": "speak-with-animals-snow-fox-lies-thornwood",
+      "title": "Ranger Casts Speak with Animals; Snow Fox Lies for Fun",
+      "category": "Creature Features",
+      "author": "Brother Wendell Tumbleberry",
+      "date": "2026-12-07",
+      "excerpt": "Friends, a ranger used Speak with Animals to ask a snow fox the way through the Thornwood. The fox lied. The party walked 19 miles to go 4.",
+      "social": "A ranger cast Speak with Animals to ask a snow fox the way through the snowy Thornwood. The fox gave directions. They were wrong on purpose. The party walked 19 miles to cover 4 and slept beside a bear. What does your character say to that fox next time?",
+      "content": "<p>Friends, a ranger in the Woolly Hat Company cast Speak with Animals on Thursday to ask a snow fox the quickest way through the Thornwood, and the fox lied to him for fun. The five adventurers were bound for Gorsewick, four miles off through the snow. They arrived on Sunday after walking nineteen.</p>\n\n<p>The ranger is a soft-spoken half-elf named Oswin Larkfeather, and he doesn't dress it up. \"I asked nicely. I even offered him a bit of jerky,\" he said from a cot at my clinic, both feet in a basin of warm water. \"He ate the jerky. Then he said left at the frozen creek, past the big hollow oak, and keep the wind on your right cheek. He said it like a grandmother would.\"</p>\n\n<p>Left at the frozen creek leads to more creek. The big hollow oak was occupied by a brown bear who was asleep for the winter and stayed that way, thank the Harvest Mother, while the Woolly Hats spent Friday night eight feet from her and did not light a fire. As for the wind, it changed twice, and I'm told the fox sniffed the sky before he answered.</p>\n\n<p>I sent a novice back out with a ranger friend of mine on Saturday to find the animal and ask him why. He gave his name as Honest Tam. Asked whether he had meant to mislead the party, he said, through the spell, \"Yes,\" and then, \"It was very funny when the tall one fell in the creek.\" He asked whether they would be coming back through, and whether they would be bringing more jerky.</p>\n\n<p>Now, friends, I love the creatures of the wood, and I will not hear a word against foxes in general. The old herbals call the fox \"a small red lawyer\" and advise you never to take his counsel on paths, weather, or which mushrooms are good. And Candlekeep's scholars, who spent two winters asking woodland beasts for directions under the spell, found that 61 of 200 animals gave a wrong answer, and that foxes did it most. Squirrels were wrong too, but only because they forget where everything is. Badgers mostly told the scholars to go away, which I count as honest.</p>\n\n<p>Speak with Animals lets you understand a creature, friends. Whether the creature feels like helping is his own business. A fox in winter has a long night and nothing to fill it with. You are the most interesting thing that has happened to him since the first snow.</p>\n\n<p>The Woolly Hats lost six toes' worth of feeling between them, and all of it is coming back nicely with rest and warm water. Their cleric would like it known that she suggested a map. My friend Nyx Spindlecoil tells me a scrying lens would have shown them the road. Go outside, Nyx. Actually, don't. It's snowing, and there's a fox out there who would love to help you.</p>\n\n<p>For anyone thawing out this week, I recommend chestnut-and-parsnip soup with a good knob of butter, eaten by the fire with your back to the window.</p>\n\n<p><em>Rest well, friends. — Brother Wendell</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Directions from Honest Tam",
+          "text": "The only road through a snowbound forest is buried, and the local animals are the party's best guides, if they can be trusted. A trapper's sledge team went missing three days ago after asking a fox the way, and his worried sister will pay 30 gp to bring them home before the next storm."
+        },
+        "npc": {
+          "name": "Mabry Coldwell",
+          "role": "Fur trapper's sister",
+          "want": "She wants her brother and his dogs back before the snow closes the pass for good.",
+          "secret": "Her brother once caught the fox's mate in a snare, and the fox has been sending travelers toward his camp ever since.",
+          "race": "human",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Hollow Oak Crossing",
+          "text": "A frozen creek fork beside a huge hollow oak, where every set of tracks in the snow turns left. Something big is sleeping in the oak, and the snow around its root has not been disturbed in weeks.",
+          "tavern": false
+        },
+        "rumor": "My cousin swears the foxes in that wood answer anyone who casts Speak with Animals, but they charge jerky, and they only tell the truth on feast days."
+      },
+      "fiction": true
     }
   ]
 }
