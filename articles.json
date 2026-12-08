@@ -11521,6 +11521,142 @@
         "rumor": "My cousin swears the foxes in that wood answer anyone who casts Speak with Animals, but they charge jerky, and they only tell the truth on feast days."
       },
       "fiction": true
+    },
+    {
+      "id": "fighter-yule-bouncer-snow-sleeping-mule",
+      "title": "Fighter Takes Yule Bouncer Job, Stands in Snow All Night",
+      "category": "Labor",
+      "author": "Brakka Stonesweat",
+      "date": "2026-12-08",
+      "excerpt": "A fighter took a Yule week bouncer job at the Sleeping Mule for 2 silver a night. Turns out the bouncer stands outside in the snow, eleven hours a shift.",
+      "social": "Haldor Venn took a Yule week bouncer job at the Sleeping Mule for 2 silver a night. The job is outside, in the snow, from sixth bell to dawn. On Wednesday a snowman the children built next to him made 7 copper in tips. He made 2. Would your fighter take the job, or hold out for a stool?",
+      "content": "<p>Haldor Venn, a fighter, took a bouncer job for Yule week. He has not been inside since.</p>\n\n<p>Venn signed on Friday as door warden at The Sleeping Mule Tavern on Tanner's Row in Brindlemoor. The posting read: \"Door Warden wanted. Two silver a night. Warm work. All the ale you can see.\" Warm work, I'm told, means the door is warm. Venn stands on the other side of it, in the snow, from sixth bell to dawn. Eleven hours. You can see the ale fine. It's through the window.</p>\n\n<p>\"I asked where I stand,\" said Venn, who wears plate and a cloak you could read a letter through. \"She opened the door, pointed at the step, and shut it.\"</p>\n\n<p>Keeper Bess Harrowgate doesn't see the problem. \"A bouncer inside is a customer,\" she told me. \"I have customers.\"</p>\n\n<p>Four nights in, here's the tally. Snow to the knee. People bounced: none. Nobody wants to leave a warm tavern in Yule week, and nobody picks a fight on a step that cold. The only thing trying to get in is the weather. Venn swung at it Tuesday. Action Surge and all. The weather won on points. He uses his Second Wind about four times a shift now, mostly to find out if he still has feet.</p>\n\n<p>Then came the snowman. On the second night some children built one next to him, with a stick for a sword and a bucket for a helm. Patrons started tipping it. I counted Wednesday. Snowman: 7 copper. Venn: 2 copper and half a mince pie.</p>\n\n<p>\"The snowman's got better posture,\" said Gil Tunnock, a barrel-roller at the brewery down the Row. \"And he doesn't ask your name at the door.\"</p>\n\n<p>After midnight his only company is Mortimer, the tavern's mule, who brays at him from the woodshed. Venn says they have an understanding. Both of them got moved outside so somebody else could be comfortable.</p>\n\n<p>The rest of his party, the Thin Cloak Company, has two rooms upstairs. Those rooms are paid for out of his two silver. Their wizard waves at him from the window. \"With a mug,\" said Venn. \"He waves with a mug.\"</p>\n\n<p>So I put it to Harrowgate plain. A brazier. A stool. One hot ale at midnight, in his hand, not in the window. She said house rule nine: the door warden stands. I asked who wrote house rule nine. She said she did. Friday.</p>\n\n<p>Friday is the day she hired him. A rule you write the morning you hire somebody is a job description you left off the posting.</p>\n\n<p>Ulla Coldmitten, steward of the Brindlemoor Shovellers' Lodge, came by on Thursday with spare mittens and a Lodge card. Lodge contracts carry a hot lunch, every one of them. Venn took the mittens. He's still looking at the card. I know that look. He's doing sums with frozen fingers.</p>\n\n<p>Yule Eve is sixteen days off. He's signed through it. Somebody get that man a stool.</p>\n\n<p><em>Solidarity. And stretch your back. — Brakka</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Empty Step",
+          "text": "The door warden at the Frozen Latch vanished mid-shift, leaving his boots upright in the snow and a line of huge paw prints heading for the hills. The innkeeper wants him found, or replaced, before the Yule Eve crowd arrives in three nights. Use the winter wolf's stats for whatever has been circling the inn."
+        },
+        "npc": {
+          "name": "Marnie Coldbrook",
+          "role": "Keeper of the Frozen Latch",
+          "want": "She wants someone armed standing on her front step every night through Yule, for as little silver as possible.",
+          "secret": "She knew a winter wolf had been sniffing at the step for a week and decided a hired fighter was cheaper than fixing the back gate.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Frozen Latch",
+          "text": "A roadside inn whose front step has never thawed, not even in high summer. The regulars won't sit by the front window, and none of them will say why.",
+          "tavern": true
+        },
+        "rumor": "They say the last door warden at the Frozen Latch never quit, he froze solid, and she hangs coats on him now."
+      },
+      "fiction": true
+    },
+    {
+      "id": "hill-giant-yule-log-smoke-complaint-longhaul",
+      "title": "Hill Giants Burn Whole Tree as Yule Log; Haulers Take Blame",
+      "category": "International",
+      "author": "Grashka Ironjaw",
+      "date": "2026-12-08",
+      "excerpt": "Hill giants burned an entire oak trunk as their Yule log. Brackwater filed a smoke complaint. It names the party paid 40 gold to haul the thing in.",
+      "social": "Hill giants wanted a Yule log. They meant the whole tree. The Longhaul Company took 40 gold to drag ninety feet of oak to the giants' fire, and Brackwater's smoke complaint now names them on eight of its nine pages. Would your party have taken the job?",
+      "content": "<p>The hill giants of Gullet Hollow, in the hills above Ashenfold, lit an entire oak trunk as their Yule log on Thursday, and the barony of Brackwater has filed a smoke complaint. The complaint names the giants. It also names the Longhaul Company, the four-member adventuring party paid 40 gold to drag the Yule log there.</p>\n\n<p>The trunk is ninety feet long. The giants call it a log. The party called it a log too, for about two miles.</p>\n\n<p>\"The posting said 'haul Yule log, 40 gold, hot meal,'\" said Marta Rookwell, the Longhaul's fighter and leader. \"We've hauled logs. A log fits on a cart. This one took six mules, two floating disks end to end, and our wizard shouting 'left' for three days.\" The hot meal was half an ox. The giants ate the other half while the party watched.</p>\n\n<p>Hill giant custom holds that the Yule log burns until Yule. That is seventeen days. The wind blows from the west. Brackwater lies east.</p>\n\n<p>By Saturday, Brackwater's washing hung gray on every line. The temple ringer rang the fire bell eleven times, then went to bed. One goose went missing and came home smoked.</p>\n\n<p>Envoy Teodra Hallowmere of Brackwater filed at Monday's parley on the Quillmarch Bridge. Nine pages. Page one names Chief Brummok the Wide of Gullet Hollow. The other eight name the Longhaul Company, by name and by height. \"The giants ate the summons,\" Hallowmere said. \"The party is within reach and owns a mule. I tax intent. They intended to deliver a log. A log was delivered.\"</p>\n\n<p>Envoy Halric Dunmere of Ashenfold said the Hollow sits outside his barony's line \"by one hill, give or take the hill.\" He then shook Hallowmere's hand. Firm, two seconds, no hidden dagger detected. Soot on both palms.</p>\n\n<p>Proposals followed. The Longhaul's rogue offered to haul the log back out. The giants offered to eat the rogue. The party's wizard volunteered a Gust of Wind every morning to push the smoke west, which is to say over Ashenfold. Dunmere objected in writing and then out loud. Tension holds at thirty-one siege-days. The fire holds at fourteen days to go.</p>\n\n<p>Brackwater has history with large neighbors. It still owes a feast attendance to <a href=\"/a/frost-giant-drinking-contest-warlock-signs-treaty\">the frost giant jarl who settles treaties by drinking contest</a>. Hill giants are simpler. They do not drink you under the table. They burn the table.</p>\n\n<p>Chief Brummok, reached at the Hollow by shouting up the slope, called it \"good log\" and asked whether the party could fetch another next year. \"Bigger,\" he said. Rookwell said the Longhaul would consider it at 60 gold, plus a cart, plus a contract with the word \"tree\" in it.</p>\n\n<p>Ottoline Vex covered the lighting from a gallery seat upwind. This correspondent ate field rations downwind. They tasted of oak. An improvement.</p>\n\n<p><em>Ironjaw, filed from the front.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Log That Won't Die",
+          "text": "Hill giants on the ridge above town are burning a whole tree as a holiday log, and the smoke has choked the valley for a week. The town council will pay 150 gp to anyone who ends the smoke without starting a war, because the giants have sworn to answer any insult to the log by rolling the next one downhill."
+        },
+        "npc": {
+          "name": "Fen Corliss",
+          "role": "Barony Chimney and Smoke Warden",
+          "want": "He wants the smoke gone before the barony's winter fair so his own office isn't blamed for it.",
+          "secret": "He sold the giants the dead oak in the first place and pocketed the fee.",
+          "race": "dwarf",
+          "gender": "male",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Smoking Ridge Hearth",
+          "text": "A pit the size of a village pond, dug by hill giants, where a ninety-foot trunk smolders day and night. Ravens sit on the unburnt end and refuse to leave.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the giants only light that log so their chief can cook his whole winter's meat at once, and if you bring him a bigger ox he'll put it out himself."
+      },
+      "fiction": true
+    },
+    {
+      "id": "hat-of-disguise-yule-ball-three-dukes",
+      "title": "Hat of Disguise Yule Crash: Three Heroes Pick the Same Duke",
+      "category": "Consumer",
+      "author": "Sterling Vanmoor",
+      "date": "2026-12-08",
+      "excerpt": "Three members of one adventuring party each bought a Hat of Disguise to crash a Yule ball. All three picked the same duke. I see brand equity.",
+      "social": "Three adventurers each bought a Hat of Disguise to sneak into the Wool Hall Yule ball. Nobody told the rest of the party. All three walked in as Duke Wendmoor of Varnholt, and then the real duke showed up. His own courtiers voted 6 to 5 for the bard. Whose face would your character wear to crash a party?",
+      "content": "<p>Three members of the Lark's Errand Company each bought a Hat of Disguise on Lantern Row last week to sneak into the Chandlers' Yule Ball at the Wool Hall on Saturday night. None of them told the others. All three picked the same face: Duke Osgar Wendmoor of Varnholt, who has stayed on in Brindlemoor since the Grand Feast while his nineteen trunks are repacked.</p>\n\n<p>Friends, I call that a demand signal. Felbrook Millinery on Lantern Row has sold 46 Hats of Disguise since the first of the month, against 3 in all of November, and proprietor Ambrose Felbrook tells me 31 of those buyers asked for Duke Wendmoor. \"He's the face of the season,\" Felbrook said. \"Eleven courtiers, a litter, and nobody at a door has ever asked him for a ticket. I keep a sketch of him by the till now.\"</p>\n\n<p>The first duke reached the Wool Hall door at eight bells. That was the party's rogue, Pip Dunlow, in borrowed furs, and doorman Brannigan Toll bowed him in. The second duke, the bard Merrit Vane, turned up six minutes later, humming. Toll assumed the first one had stepped out for air and bowed again. The third, the wizard Odessa Crump, arrived at a quarter past with ink on her fingers and her staff held like a walking cane. \"By then,\" Toll told me, \"I figured it was a Varnholt custom.\" Their fighter, Garrick Stoat, owns no hat and had no plan. He walked in through the kitchen carrying a ham, which I'd call the leanest go-to-market strategy of the night.</p>\n\n<p>The three dukes met at the wassail bowl, and each took the other two for doppelgangers. Guests say they circled the punch for ten minutes, demanding that the others name the duke's favorite hound. Nobody knew it.</p>\n\n<p>At nine bells the real Duke Wendmoor arrived by litter. His Grace, who calls everyone by a description and never by a name (you may remember him <a href=\"/a/giant-eagles-refuse-updraft-company-escort-duke\">turning down a giant eagle escort</a> on the way in), looked over his three new selves and named them \"the short one, the humming one, and the one with the wizard's fingernails.\" Then he told his eleven courtiers to point out the real duke. They voted 6 to 5 for the bard. Toll checked the guest list, which read \"Duke Wendmoor, admit one,\" and walked the last-arriving duke back to his litter. That was the real one. The Lark's Errand Company danced until midnight. Stoat finished the ham.</p>\n\n<p>Brakka Stonesweat will call this fraud. I call it user-generated content. The duke owns the most copied face in Brindlemoor and he's giving it away. A licensing deal at 5 gp a wear would have cleared him 155 gp off Felbrook's customers alone, and that's before the after-market in courtier faces. His Grace has strong views on hats, I'm told, since his old feud with Greymere began with a remark about one. He declined to comment through a courtier, who called me \"the one with the card.\" I'll take it.</p>\n\n<p>When I met Guildmaster Tobrin Ashgrove at a gala in Waterdeep, he leaned over the canapés and said, \"Sterling, a brand nobody copies is a brand nobody wants.\" I had it stitched inside my sword-practice gloves. Felbrook sold nine more hats Sunday morning. Eight were the duke.</p>\n\n<p>Key takeaways for the ambitious adventurer:</p>\n\n<p>&bull; When three people copy your product on the same night, you have product-market fit.<br>&bull; Talk to your party before the heist, or don't, and corner the market.<br>&bull; Arrive first. The list only admits one of you.</p>\n\n<p><em>— Sterling Vanmoor, Guild Visionary. Let's connect at the Yawning Portal.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Four Dukes at the Door",
+          "text": "At a winter ball in any market town, five guests are wearing the visiting baron's face, and one of them is a doppelganger, not a hat. The host hires the party to sort the real baron from the copies before midnight, when the baron signs the town's new grain charter in front of everyone."
+        },
+        "npc": {
+          "name": "Corisande Mallet",
+          "role": "Head Doorwarden of the ballroom",
+          "want": "She wants to get through the night without bowing in a sixth baron.",
+          "secret": "She sold the milliner the sketch of the baron's face for 10 gp and doesn't want anyone to find out.",
+          "race": "human",
+          "gender": "female",
+          "kind": "guard"
+        },
+        "location": {
+          "name": "The Gilded Ledger Ballroom",
+          "text": "A merchants' hall rented out for winter balls, with one door, one guest list, and a coat check holding forty identical fur cloaks. Its wassail bowl is big enough to hide in, and someone has.",
+          "tavern": false
+        },
+        "rumor": "My cousin swears the baron at the ball had his own face on backwards, but she'd had four cups of wassail, so who can say."
+      },
+      "fiction": true
+    },
+    {
+      "id": "druids-ration-mistletoe-doorway-collisions-clinic",
+      "title": "Druids Ration Mistletoe; Clinic Treats 47 Doorway Collisions",
+      "category": "Health",
+      "author": "Brother Wendell Tumbleberry",
+      "date": "2026-12-08",
+      "excerpt": "Friends, the druids have rationed Yule mistletoe to one sprig per street, and my clinic has treated 47 doorway collisions in three days. Bring soup.",
+      "social": "Brindlemoor's druids have rationed the Yule mistletoe to one sprig per street. Since then Brother Wendell's clinic has treated 47 doorway collisions in three days, fourteen of them at the Feastwarden's own speech. One dwarf won't let anyone hammer the dent out of his helmet. Would you wait your turn under the sprig, or bring a stepladder?",
+      "content": "<p>Friends, the druids of Brindlemoor have rationed this year's Yule mistletoe to one sprig per street, and in the three days since, my clinic behind the Harvest Mother's chapel has treated 47 people for doorway collisions. Most of it is bumped noses. There were also two chipped teeth, a sprained wrist, and a dwarf who won't let anyone hammer the dent out of his helmet, because of how he got it.</p>\n\n<p>The ration comes from the Oakmoot, the town's circle of druids, who say the oaks of the Thornwood put out a thin crop this year. Elder Corriwen Brackley, Keeper of the Mistletoe, told me the circle needs most of it for druidic foci. \"A druid without a sprig is just a person waving at the weather,\" she said. What was left, 64 sprigs, went out one per street on December 5, cut with the golden sickle. Feastwarden Odo Plumbrook, who is running <a href=\"/a/halfling-yule-festival-minus-5200-plumbrook\">this year's 25-day Yuletide</a>, had asked for 900. \"Sixty-four is a strong start,\" he told me.</p>\n\n<p>Here is the trouble. A street with one sprig has one doorway under it, and every sweetheart on that street wants it at half past seven. On Tanner's Row they come at it from both ends at a jog. Two people lean in, a third arrives from the side with good intentions, and three foreheads meet where two were invited. A gnome on Fish Street brought a stepladder. The ladder is fine. The gnome is resting.</p>\n\n<p>The busiest evening was the 6th, at the Wool Hall, where Plumbrook hung his own sprig over the door and then gave a speech from a chair directly under it. Fourteen well-wishers came forward to thank him at the same moment. He has a lump the size of a plum and calls it \"the fun part.\" Everyone apologized to everyone, then several kissed anyway, which I'm told was the point.</p>\n\n<p>The old herbals say mistletoe cures falling sickness, quarrels, and bad luck at cards. A Candlekeep study of 1,100 doorway kisses found it cures shyness in about four people out of ten and nothing else. Please don't eat the berries. They only win you an afternoon with me and a bucket. Same for animals. The owlbear cubs who live under <a href=\"/a/treant-yule-tree-old-needlebough-no-nails\">Old Needlebough</a> found a dropped sprig on Sunday, and I took it off them, and I am still not calm about it. Asked to hold a sprig himself, Needlebough gave a long \"hrrrm\" that his Fish Street druid translated as \"I am a tree. Find a doorway.\"</p>\n\n<p>One happy note. Bramble Oakhallow, our Old Father Yule, is nine feet tall and fits under no doorway in town, so the children of the mill road tied their sprig to a fishing pole and hold it over him while he asks about their week. No injuries there. I'd like that on the record.</p>\n\n<p>My friend Nyx has sent round a map of every sprig in Brindlemoor, with waiting times. Hence the jogging. Go outside, Nyx, and walk. Everyone else: take turns, look sideways before you lean, and hold something cold to any bump for ten minutes. Then have a bowl of parsnip-and-ginger soup. It warms the hands and gives the mouth something to do while it waits its turn.</p>\n\n<p><em>Rest well, friends. — Brother Wendell</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Last Sprig",
+          "text": "The night before the village's midwinter rite, the grove's only ripe mistletoe vanished from the old oak, and the grove-keeper needs it back by moonrise. The oak itself saw everything, but it is an awakened tree, it holds grudges, and it wants an apology from someone in the village before it will talk."
+        },
+        "npc": {
+          "name": "Maelis Thornby",
+          "role": "Grove-Keeper of the Oak",
+          "want": "She wants the sprig back before moonrise so the rite can go ahead and nobody learns how close it came.",
+          "secret": "She cut half the crop herself last week and sold it to the innkeeper to pay for the grove's new fence.",
+          "race": "human",
+          "gender": "female",
+          "kind": "religious"
+        },
+        "location": {
+          "name": "The Two-Door Inn",
+          "text": "A village inn with a sprig of mistletoe over both its doors and a bandage basket on the bar. One of the two sprigs is painted wood, and the innkeeper won't say which.",
+          "tavern": true
+        },
+        "rumor": "They say the old oak dropped its own mistletoe on purpose, because it's sweet on the miller's widow and wanted her to stand under it."
+      },
+      "fiction": true
     }
   ]
 }
