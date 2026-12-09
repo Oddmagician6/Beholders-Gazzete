@@ -685,6 +685,34 @@
       "hashtags": "#PickleTheBlinkDog #BlinkDog #HoundHouse #QuietfootCompany",
       "publishAt": "2026-12-01T02:30:00Z",
       "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "naughty-list-appeals-40-days-yule-16",
+      "release_tag": "reel-stage-dec09-naughty-list-ig-20261209",
+      "hashtags": "#NaughtyOrNice #Chapter9 #FatherYule #Brindlemoor",
+      "publishAt": "2026-12-09T20:00:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "paladin-daylight-spell-wakes-dungeon-long-gallery",
+      "release_tag": "reel-stage-dec09-paladin-daylight-ig-20261209",
+      "hashtags": "#DaylightSpell #BrightMorningCompany #Undermaw #LongGallery",
+      "publishAt": "2026-12-09T22:30:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "dwarven-smith-yule-gifts-backlog-wintercross",
+      "release_tag": "reel-stage-dec09-smith-backlog-ig-20261209",
+      "hashtags": "#WintercrossCompany #IngritStonebrace #AnvilRow #YuleGifts",
+      "publishAt": "2026-12-10T01:00:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "portable-hole-yule-wreath-cat-fish-street",
+      "release_tag": "reel-stage-dec09-portable-hole-ig-20261209",
+      "hashtags": "#PortableHole #BiscuitTheCat #TallowCandleCompany #YuleWreath",
+      "publishAt": "2026-12-10T03:30:00Z",
+      "custom_artwork_confirmed": true
     }
   ]
 }
