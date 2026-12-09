@@ -11657,6 +11657,142 @@
         "rumor": "They say the old oak dropped its own mistletoe on purpose, because it's sweet on the miller's widow and wanted her to stand under it."
       },
       "fiction": true
+    },
+    {
+      "id": "dwarven-smith-yule-gifts-backlog-wintercross",
+      "title": "Dwarven Smith Takes Party's Yule Order, Delivers Next Yule",
+      "category": "Economy",
+      "author": "Barnaby Tallowmere",
+      "date": "2026-12-09",
+      "excerpt": "An adventuring party ordered Yule gifts from a dwarven smith with 418 orders ahead of them. Delivery is Yule Eve. Next year's. I have checked twice.",
+      "social": "Four adventurers ordered Yule gifts from a master dwarven smith in Brindlemoor on Monday. There were 418 orders ahead of them, so the gifts arrive next Yule Eve. Her order board is nailed to her door, and it says who bought what for whom. What would your character write on the IOU card?",
+      "content": "<p>An adventuring party called the Wintercross Company commissioned four Yule gifts from master dwarven smith Ingrit Stonebrace of Anvil Row on Monday, paid 170 gp down, and was given a delivery date of Yule Eve. Next year's Yule Eve. Mistress Stonebrace has 418 commissions ahead of theirs and finishes about one a day, with forge-rest days off. (I have counted her order board twice. It is nailed to her door and has spread onto the frame.)</p>\n\n<p>Let us put the money on the table first, because nobody else will. The full bill for the four gifts is 340 gp. The 170 gp deposit, at the current 4 cp loaf, is 4,250 loaves, handed over a full year before a single gift comes back. That is enough bread to feed the Wintercross Company for roughly three years, assuming nobody gets peckish after a dungeon, which in my experience they always do.</p>\n\n<p>The deposit is not the worst of it. Each of the four went to Anvil Row alone, in secret, to buy for another member. The board lists every order by buyer and recipient. \"I only went to see where my order was,\" said Brogan Tallaxe, the party's fighter. \"Then I read that Elowen is getting me a mithral shirt. Then I read that I'm getting her one. Then I read that Pip and Tamsin are each getting the other a silvered dagger. So it's two pairs of matching gifts, a year from now, and we all know.\" Order 419 carries a note in chalk: <em>do NOT tell Brogan.</em> It is at eye level.</p>\n\n<p>Mistress Stonebrace was unbothered. \"Steel doesn't care what month it is,\" she said, hammering. \"Neither do I.\" She is charging what she charged six winters ago and has no plans to change it.</p>\n\n<p>This is the part I must explain gently. When a line runs past next Yule, the price is too low. Raise it and the line shortens, and she earns more for every swing of the hammer. Instead she holds 418 deposits at no interest. At an average of 60 gp each, that is about 25,080 gp, or 627,000 loaves, kept in a strongbox under the anvil. (I asked if I could see it. She said no. I am trying not to think about it.) My colleague Sterling Vanmoor says a backlog is \"just demand wearing a winter coat\" and that the market will sort it out. The market has had six winters to sort it out.</p>\n\n<p>My aunt Marigold ordered a reinforced boot from Anvil Row three Yules ago, for her savings. It came in October. She says it is beautiful and has already ordered a second, \"so there's one ready when the first one fills up.\"</p>\n\n<p>The Wintercross Company will exchange handwritten IOU cards on Yule morning. Tamsin's reads <em>One silvered dagger, eventually.</em> Mistress Stonebrace did offer a rush: triple the price moves an order up 40 places. The party worked out it would still land in the autumn and said no thanks.</p>\n\n<p>What this means for your pantry: if you want anything forged for next Yule, order it this week, and keep the bread money separate.</p>\n\n<p><em>— B.T. (Loaf Index: see sidebar)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Order Two Hundred Twelve Walks",
+          "text": "A half-finished commission at a busy smithy, a suit of armor enchanted to guard its owner, woke early and walked off into town to find the buyer itself. The smith wants it back before word gets out that her orders can leave the line on their own, and every customer ahead of it wants to know why it jumped the queue."
+        },
+        "npc": {
+          "name": "Odda Flintmarrow",
+          "role": "Smithy apprentice and queue keeper",
+          "want": "She wants the runaway armor found quietly so her master never checks the order board.",
+          "secret": "She has been taking silver from rich customers to rewrite their place in line, and order 212 was one of them.",
+          "race": "dwarf",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Board at Anvil Row",
+          "text": "A smithy door covered in chalked orders that spill onto the frame and the next house's shutters. Some entries have been scrubbed and rewritten in a different hand.",
+          "tavern": false
+        },
+        "rumor": "They say the smith's line is so long that a fellow who ordered a sword as a young man finally got it as a grandfather, and it was the wrong length."
+      },
+      "fiction": true
+    },
+    {
+      "id": "paladin-daylight-spell-wakes-dungeon-long-gallery",
+      "title": "Paladin Casts Daylight, Wakes a Mile of Dungeon at 3 a.m.",
+      "category": "Dungeon Report",
+      "author": "Hollis Delvewright",
+      "date": "2026-12-09",
+      "excerpt": "A paladin cast the Daylight spell in a mile-long Undermaw corridor at three in the morning. Every monster along it got up for the day four hours early.",
+      "social": "A paladin wanted a better look at a dungeon corridor, so she cast Daylight on her shield at three in the morning. The corridor runs a mile. Thirty hobgoblins stood to morning drill and a troll went looking for breakfast. Your party needs light at 3 a.m. in a dungeon: lantern or Daylight?",
+      "content": "<p>THE UNDERMAW, LEVEL 5 — At three in the morning on Tuesday, a paladin of the Bright Morning Company cast the Daylight spell on her shield at the west end of the Long Gallery, and everything along that corridor got up for the day. The Long Gallery runs a mile, dead straight, lined end to end with old dwarven bronze. The bronze is very well polished. The light went all the way.</p>\n\n<p>\"I wanted to see the corridor,\" said Dame Isolde Fernhallow, the paladin, from behind the shield in question. \"It's a beautiful corridor.\" She is right about that. I have walked the Long Gallery with a lantern, and it is the best-mapped stretch of stone on Level 5. As of Tuesday it is also the busiest.</p>\n\n<p>The hobgoblin barracks went first: all thirty stood to morning drill. The kobold warren under the Ninth Arch lit its cookfires and sent the day shift off to the trap works. A troll who keeps a nook near the east end went out looking for breakfast and found the party. An ogre who has slept through two cave-ins got up and made his bed, which witnesses say he has never done before.</p>\n\n<p>Chapter 9's map calls Level 5 \"mostly asleep after dark.\" Deputy Registrar Pell Oddingwick stands by that. \"After dark, it is,\" he said. \"Nobody told us anyone would bring the dawn down with them.\" Oddingwick says the map will gain a new line: no daylight in the Long Gallery before the sixth bell.</p>\n\n<p>The box score at the end of the hour: Fernhallow 38 of 52 hit points, the fighter at 11, the wizard at 6 and wedged in a supply nook. The torchbearer, a hireling named Tamsin Reed, finished at full health and out of work. \"I was hired to carry the light,\" Reed told me. \"Then she made one the size of a sunrise. Nobody has said a word about my wages.\" I asked Chapter 9 about Reed's pay. Oddingwick called it \"a matter for the party.\" The party called it a matter for the paladin.</p>\n\n<p>The party's bard, who asked to be named, called the first minute \"genuinely lovely.\" The minutes after that were less lovely. The spell lasts an hour. When it ended, the hobgoblins did not go back to bed, and their sergeant had them running laps by the fourth bell.</p>\n\n<p>Last month a rogue's failed Stealth check <a href=\"/a/failed-stealth-check-hibernating-hydra-bugbears\">woke a hydra and forty bugbears</a>. This time nobody failed anything; the spell went off exactly as written. I rolled poorly on where to stand, which was right next to her shield. A hobgoblin sergeant took my ten-foot pole to fly the morning colors on. That is my seventeenth of the season, and the first one requisitioned.</p>\n\n<p>The Bright Morning Company is back in Brindlemoor. Shieldwall Mutual is reviewing the claim. Fernhallow has promised to cast Light, the small one, next time. The troll, as of this filing, is still up.</p>\n\n<p><em>— H.D., filing from below</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Morning That Wouldn't End",
+          "text": "A cleric cast daylight in a mine's mirrored gallery at midnight, and the hobgoblins and kobolds below now think it is permanently morning, running drills and trap shifts around the clock. The mine's foreman will pay 150 gp to anyone who can get the lower tunnels back to sleep before his day crew goes down again."
+        },
+        "npc": {
+          "name": "Mira Tolland",
+          "role": "Acolyte of the Dawn Shrine",
+          "want": "She wants the party to believe the endless morning is a blessing and to leave the light alone.",
+          "secret": "She has been recasting daylight every hour from a hidden alcove so the hobgoblins stay too busy drilling to raid her shrine's storeroom.",
+          "race": "human",
+          "gender": "female",
+          "kind": "religious"
+        },
+        "location": {
+          "name": "The Gallery of Shields",
+          "text": "A dead-straight mine gallery lined with polished bronze shields left by a dwarven garrison. Any light lit at one end shines the whole length of it.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the hobgoblins down the mine salute the sunrise now, and the sun's been up for three days straight."
+      },
+      "fiction": true
+    },
+    {
+      "id": "naughty-list-appeals-40-days-yule-16",
+      "title": "Guild's Naughty List Appeals Take 40 Days. Yule Is in 16.",
+      "category": "Regulations",
+      "author": "Ottoline Vex",
+      "date": "2026-12-09",
+      "excerpt": "Chapter 9 posted Brindlemoor's official naughty list today. Appeals take 40 days. Yule is in 16. I have checked the arithmetic twice.",
+      "social": "Brindlemoor now has an official naughty list, stamped and posted on the guild hall door. Nine children made it, along with a treant who sheds. Appeals take 40 days and Yule is in 16. The guild spokesman says the whole thing is on track. What would your character's appeal say?",
+      "content": "<p>Chapter 9 of the Brindlemoor Adventurers' Guild posted its official Naughty-or-Nice Registry on the guild hall door this morning, ranking all 1,400 of the town's children ahead of Yule. Appeals of a naughty listing take 40 days to process. Yule is in 16. For newcomers: this is the town's first <a href=\"/a/halfling-yule-festival-minus-5200-plumbrook\">25-day Yuletide</a>, which promised one present for every child, and the guild has decided that a promise that large needs paperwork.</p>\n\n<p>The reasoning, as explained to me at the permit window, is as follows. Old Father Yule's rooftop route crosses guild-mapped territory. Crossing guild-mapped territory requires a delivery permit. A delivery permit requires a manifest, and a manifest of presents, the guild says, requires a list of who is getting them. The motion to create the Registry carried at a Tuesday sitting attended by four clerks and a coat rack. Nobody read it.</p>\n\n<p>The results are warm, which I did not expect. Of 1,400 children, 1,391 were filed as nice. Nine were filed as naughty, for offenses including \"named the goat after the Reeve,\" \"asked why\" (seven times, at this same window), and \"licked the Yule tree.\" The Yule tree is Old Needlebough, a treant, who has said he does not mind and would like it noted that he was also listed naughty, for shedding. Feastwarden Odo Plumbrook appears under a separate heading, Adults, Budgetary.</p>\n\n<p>The Registry's methods were thorough in their way. A clerk named Tibb Marrowfield cast Detect Evil and Good up and down Lantern Row for three evenings and found nothing evil and nothing particularly good, only a cat. The rest was compiled from complaints left in the guild's suggestion box, which until Monday had been used mostly for apple cores.</p>\n\n<p>Deputy Registrar Pell Oddingwick, the gentleman from the permit window, told me the Registry is \"on track.\" Asked how a 40-day appeal finishes before a holiday 16 days away, he said appeals granted after Yule will be honored retroactively, with presents delivered in what he called \"a January soft launch.\" The appeal fee is 2 silver. Children may pay in buttons. A courtier who asked not to be named because they were not authorized to be awake told me the buttons \"go in a jar and nobody counts them.\"</p>\n\n<p>Reeve Maudrey Fennick of Brindlemoor said she had \"seen the list\" and was \"aware of the goat.\" She has filed an appeal on the goat's behalf.</p>\n\n<p>Then there is Bramble Oakhallow, the large and very gentle firbolg who plays Old Father Yule. He stood by the guild hall door most of the afternoon, reading the Registry with his lips moving. When he finished, he said he had never in his life checked a list, and did not mean to start. \"Every chimney,\" he said. \"Every child. The goat too, if it wants something.\" Then he asked Oddingwick, politely, where he might file the permit for that. Oddingwick said it was on track.</p>\n\n<p>By my count this brings Yuletide's Promises Made to nineteen and Promises Kept to four, one of them the tree. Under the guild's own bylaws the Registry has no enforcement clause, a fact on page two. Nobody got to page two.</p>\n\n<p><em>— O.V., from the gallery</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Registry Appeal",
+          "text": "A town guild has published a list of which children get Yule presents, and a worried parent hires the party to get her son struck off the naughty column before the holiday, since the official appeal takes longer than the days left. The party can argue the case before a clerk under a zone of truth, hunt down whoever filled the suggestion box with complaints, or find a way around the delivery permit entirely."
+        },
+        "npc": {
+          "name": "Tibb Marrowfield",
+          "role": "Junior Registry Clerk",
+          "want": "He wants the Registry to be accurate, because it has his name on the bottom of every page.",
+          "secret": "Half the complaints in the suggestion box are in his own little sister's handwriting, and she listed herself as nice on every one.",
+          "race": "gnome",
+          "gender": "male",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Appeals Window",
+          "text": "A small hatch in the side of the guild hall with a bell, a button jar, and a sign reading 'Back in 40 Days.' The bell rings by itself when someone tells a lie within ten feet.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the clerk who wrote the naughty list is on it himself, under a different name, for stealing biscuits from the Reeve."
+      },
+      "fiction": true
+    },
+    {
+      "id": "portable-hole-yule-wreath-cat-fish-street",
+      "title": "Wizard Hangs Portable Hole as Yule Wreath; Cat Goes In",
+      "category": "Local Chaos",
+      "author": "Skritch Mudwhistle",
+      "date": "2026-12-09",
+      "excerpt": "A wizard hung his party's portable hole on their front door as a Yule wreath. The cat went in. Fish Street spent the night fishing for it, allegedly.",
+      "social": "A wizard on Fish Street hung his party's portable hole on the front door as a Yule wreath. It was round, so he figured it counted. Then the party cat, Biscuit, walked straight into it and the rescue took fifty feet of rope and a herring. Who in your party goes down the hole after the cat?",
+      "content": "<p>At roughly the second bell after sundown, a wizard on Fish Street allegedly hung his adventuring party's portable hole on their front door as a Yule wreath, and the party cat walked into it. The portable hole, a circle of black cloth that opens onto a ten-foot pit to nowhere, was pinned up with a red ribbon and a sprig of holly. It was there for about an hour before Biscuit, a ginger tom of no fixed loyalty, decided it looked like a good place to sit.</p>\n\n<p>The wizard, Orrin Featherlow of the Tallow Candle Company, told the Gazette he saw nothing wrong with the decoration. \"It's round. Wreaths are round,\" he said, from the doorstep, holding an empty cat bowl. \"I didn't have time to buy pine. I had a hole.\" He allegedly also argued it was the most secure wreath on the street, since nobody can steal something they fall into.</p>\n\n<p>\"I saw the whole thing,\" said Grella Pumm, who was carrying a wheel of cheese home at the time. \"The cat walks up, sniffs the ribbon, steps in. Then there's no cat. Just a door with a hole on it and a wizard going very pale.\"</p>\n\n<p>What followed, according to Pumm, was the longest night the Tallow Candle Company has had since their last dungeon crawl. The party's fighter tried to reach in and came up with a dented helmet and a sack of turnips nobody remembered buying. The cleric shouted down a blessing. The cat allegedly did not respond to blessings. Their rogue, a halfling named Pip Wether, was finally lowered in on fifty feet of rope with a herring tied to her belt.</p>\n\n<p>There was a very good silver bell on the ribbon, by the way. Proper silver, with a little holly leaf stamped on it. I asked if I could have it after. They said no. Anyway.</p>\n\n<p>Wether came back up four minutes later holding Biscuit, the herring, and the 300 gold piece ring the party had allegedly lost in a goblin warren in spring. \"He was sitting on it,\" she said. \"Like a dragon. He bit me when I took it.\" Biscuit was unharmed and in a foul mood, which Pumm says is his normal mood.</p>\n\n<p>The City Watch arrived around midnight and ruled that a ten-foot pit hung on a public-facing door is a pit trap under the city code, wreath or not. Featherlow was fined 5 silver and told to take it down. The portable hole has been folded up and put back in his pack. Biscuit has allegedly been sitting on the pack ever since, waiting.</p>\n\n<p>This is the same street where a gnome <a href=\"/a/ballista-yule-toboggan-race-gnome-artificer\">bolted a ballista to her Yule sled</a> last week. I love this neighborhood. Up in the Tower District they hang glass baubles on their doors and nobody has fallen into one yet.</p>\n\n<p><em>— Skritch, on the beat (allegedly)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Cat Who Wouldn't Leave",
+          "text": "A widow's cat has gone into a portable hole hung as a holiday wreath on a merchant's door, and the merchant refuses to take it down until his rival's shop gets the same fine. The widow will pay 20 gp to whoever brings the cat out, and the cat has found something down there it will fight to keep."
+        },
+        "npc": {
+          "name": "Dorrit Haskwell",
+          "role": "Chandler and wreath enthusiast",
+          "want": "He wants the best-decorated door on his street and will not lose to the chandler across the way.",
+          "secret": "He knows the portable hole was stolen from a wizard, and the wizard's old belongings are still inside it.",
+          "race": "human",
+          "gender": "male",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "Haskwell's Candle Shop",
+          "text": "A narrow candle shop with a black cloth circle wreathed in holly on its front door. Customers enter through the side window now, and something inside the circle purrs.",
+          "tavern": false
+        },
+        "rumor": "They say the cat came back up with a ring, so half the street is lining up to lower their own cats in to see what else is down there."
+      },
+      "fiction": true
     }
   ]
 }
