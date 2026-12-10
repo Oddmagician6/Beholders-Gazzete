@@ -11793,6 +11793,142 @@
         "rumor": "They say the cat came back up with a ring, so half the street is lining up to lower their own cats in to see what else is down there."
       },
       "fiction": true
+    },
+    {
+      "id": "adventuring-party-40-casks-share-one-empty",
+      "title": "Adventuring Party Hauls 40 Casks Uphill, Paid One Empty Cask",
+      "category": "Labor",
+      "author": "Brakka Stonesweat",
+      "date": "2026-12-10",
+      "excerpt": "An adventuring party hauled 40 casks of Yule ale up the Rimeback Pass for 'a share.' Nobody read page two. The share was one cask. Empty.",
+      "social": "The Copper Kettles hauled 40 casks of Yule ale up the Rimeback Pass for a brewery, in exchange for 'a share.' It took three days on an iced pass. Their share was one cask, and it was empty. Page two said so. Nobody read page two. Do you read the contract, or do you let the bard sign it?",
+      "content": "<p>Forty casks up a mountain, and the adventuring party got paid one. Empty.</p>\n\n<p>The party is the Copper Kettles, four adventurers out of Brindlemoor. On Monday they signed on with Gammerly's Brewhouse to haul 40 casks of Yule ale up the Rimeback Pass to the dwarven hold at Coldhearth. The pay was \"a share.\" Nobody asked what a share was, and nobody read page two. There was a page two.</p>\n\n<p>Here it is. \"Compensation shall be one share of the consignment, rendered in kind, the share to be selected at the Brewhouse's discretion.\" That means one barrel, and he picks which. He picked the one that's been sitting empty behind the mash tun since the Harvest Fair.</p>\n\n<p>\"We thought a share meant a fair bit of forty,\" said Tamsin Orle, the party's fighter, who carried six casks herself on a frame she built out of a door. \"Ten casks. Four. I'd have taken two. I got a barrel that echoes.\"</p>\n\n<p>The haul took three days on ice the whole way. A yeti followed them for most of the second day, which the party's cleric, Ober Quell, describes as \"curious, not hostile, though he did lick a cask.\" The mule quit at the halfway hut. The party kept going, because the party had signed something.</p>\n\n<p>The bard signed it. Lissel Thorne put her name on the contract in the rain, using a cask for a desk. \"He said it was standard,\" she said of the brewmaster. \"Everything's standard when the man saying so has a fur collar.\"</p>\n\n<p>Brewmaster Corvin Gammerly stands by the deal. \"The contract says one cask,\" he told me from an office with a very good fire in it. \"It does not say one cask of ale. We're very clear about that. On page two.\" He called the arrangement \"an exposure-forward carry partnership.\" That means he didn't pay them.</p>\n\n<p>Up at Coldhearth, the hold's steward, Bruni Hammerhelm, confirms the Brewhouse collected 400 gold on delivery. She fed the Kettles hot soup and sent them down on the ore sled for nothing. \"Up here we pay haulers by weight,\" she said. \"Bring me that barrel and I'll weigh it. Won't take long.\"</p>\n\n<p>I have seen this one before. Last month it was <a href=\"/a/loot-split-equal-share-torchbearer-20-gold\">a torchbearer's \"equal share\"</a> of 20 gold out of a 3,000 gold hoard. A share is a word bosses love because it sounds like a number and isn't one. Make them write the number down, then read page two. No page two? Ask where they hid it.</p>\n\n<p>The Kettles kept the barrel. Orle says it makes a good drum, and she plans to bang it outside the Brewhouse every morning until Yule, or until Gammerly finds page three.</p>\n\n<p><em>Solidarity. And stretch your back. — Brakka</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Barrel on Page Two",
+          "text": "Haulers keep coming back down the pass with empty barrels for pay, and one hauler's sister wants their wages out of the brewer before Yule. The only honest copy of the contract is locked in his strongbox, and page two is protected by a glyph of warding."
+        },
+        "npc": {
+          "name": "Wenna Corrick",
+          "role": "Brewhouse Contract Clerk",
+          "want": "To quit with a clean conscience before the next caravan leaves.",
+          "secret": "She wrote page two herself on the brewer's orders, and she kept the original, fair draft sewn into her coat lining.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Halfway Hut",
+          "text": "A stone shelter on the mountain pass where pack mules traditionally quit. Its walls are stacked with empty barrels left by cheated haulers, each one carved with a name and a date.",
+          "tavern": false
+        },
+        "rumor": "They say the beast on the pass only licks the casks that are full, so if he walks past yours, you've already been robbed."
+      },
+      "fiction": true
+    },
+    {
+      "id": "yule-gift-exchange-turnips-baronies-regift",
+      "title": "Yule Gift Swap: Rival Baronies Both Send One Turnip",
+      "category": "International",
+      "author": "Grashka Ironjaw",
+      "date": "2026-12-10",
+      "excerpt": "Ashenfold and Brackwater swapped Yule gifts on neutral ground. Both sent a turnip. Then an identify spell showed who regifted, and it was everybody.",
+      "social": "Two rival baronies swapped Yule gifts at Brindlemoor's Yule Market. Both boxes held one turnip. The Feastwarden paid a wizard a silver a turnip to cast identify and settle who regifted. Is a regifted turnip still a gift?",
+      "content": "<p>Ashenfold and Brackwater exchanged Yule gifts on Wednesday at Brindlemoor's Yule Market, the first gift swap between the two baronies anyone can remember. Both boxes held a turnip. By supper the envoys were arguing over who had regifted.</p>\n\n<p>The swap was Feastwarden Odo Plumbrook's idea. He put it on the Yuletide program between the carol hour and the kobold toy raffle and booked the gazebo on the Town Green. Neutral ground. Two chairs and a single sprig of mistletoe, which the druids counted twice before they let it go.</p>\n\n<p>The handshake: firm, two seconds, no hidden dagger detected. Envoy Halric Dunmere of Ashenfold handed over a box in green paper. Envoy Teodra Hallowmere of Brackwater handed over a box in red. The two sides had spent two hours that morning agreeing to open on a count of three. Plumbrook counted, and they opened.</p>\n\n<p>Turnip. Turnip. The silence ran eleven seconds by my count. A child at the front asked if that was all. It was.</p>\n\n<p>Hallowmere fired first. \"This is one of yours,\" she told Dunmere. Readers will recall the <a href=\"/a/wish-spell-border-parley-swords-turnips-ashenfold\">wish spell that turned 212 Ashenfold swords into turnips</a> at a border parley. Brackwater has taxed those turnips as weapons ever since. \"Ashenfold has sent Brackwater a sword for Yule,\" she said. \"With a bow on it.\"</p>\n\n<p>Dunmere said he bought his turnip that morning off a farm cart at the market. Fresh. Then he turned her gift over in his hands. \"This one has a dent where a crossguard would go,\" he said. \"Where did you get it, Envoy?\" Hallowmere said a lady does not discuss her larder. Two Brackwater aides studied their boots.</p>\n\n<p>Plumbrook stood on a chair and sent for a wizard. A hedge mage named Pellis Marrow cast identify on both turnips at one silver each, billed to the Yuletide budget. It took her a minute. Brackwater's gift hums faintly of a wish. It is an Ashenfold sword, and Brackwater gave it back to Ashenfold for Yule. Ashenfold's gift is an honest turnip from the farm cart, and the farmer, when found, said he grows them on the Brackwater side of the river.</p>\n\n<p>So each barony gave the other its own property back, wrapped. Nobody won the parley. I have covered these two for months and never once written that sentence.</p>\n\n<p>Plumbrook proposed both turnips go into one pot. The kitchen at the Sleeping Mule mashed them. The envoys ate from one bowl in the gazebo with two spoons, and a committee clerk checked with string that the spoons were the same length. Dunmere said it needed salt. Hallowmere agreed. That is the first joint statement from the two baronies in nine years. Tension fell to two siege-days, the lowest on my books.</p>\n\n<p>Gorvash Pennyfist, troll of Quillmarch Bridge, sent a card. It wished both envoys a merry Yule and reminded them the toll is four copper.</p>\n\n<p>I gave each envoy a field ration. Nobody regifts a field ration, because nobody will take one. Ottoline Vex watched from a gallery seat and called the swap \"a thaw.\" It was a turnip.</p>\n\n<p><em>Ironjaw, filed from the front.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Twice-Given Turnip",
+          "text": "A rival house's Yule gift arrives at the lord's hall: one plain turnip in a velvet box, humming faintly with old magic. The steward hires the party to trace where it came from before Yule Eve, because his lord will either thank the sender at the feast or declare a feud there."
+        },
+        "npc": {
+          "name": "Merrit Calloway",
+          "role": "Steward of the Winter Hall",
+          "want": "He wants the turnip's history found quietly so his lord says nothing unforgivable at the Yule Eve feast.",
+          "secret": "He regifted this exact turnip to the rival house himself last winter and has only now recognized the dent.",
+          "race": "human",
+          "gender": "male",
+          "kind": "noble"
+        },
+        "location": {
+          "name": "The Gift Gazebo",
+          "text": "A painted gazebo on a town green, booked every Yule for gift swaps between feuding neighbors. Every gift opened under its roof is entered in a ledger, and the ledger goes back ninety years.",
+          "tavern": false
+        },
+        "rumor": "My cousin swears that turnip has changed hands at every Yule for forty years, and one day somebody's going to cast identify on it and find out it was a crown."
+      },
+      "fiction": true
+    },
+    {
+      "id": "wand-of-wonder-yule-gift-indoors-rhino",
+      "title": "Sorcerer Opens Wand of Wonder Indoors; Rhino Now in Parlor",
+      "category": "Technology",
+      "author": "Nyx Spindlecoil",
+      "date": "2026-12-10",
+      "excerpt": "The Gingerwick Company gave its sorcerer a Wand of Wonder for Yule. She tried it in the parlor. Six charges later, a rhinoceros lives there.",
+      "social": "The Gingerwick Company gave their sorcerer a Wand of Wonder for Yule. She tried it out in the parlor, right there by the tree. Six charges later the rug is a lawn, the fighter is blue, and a rhinoceros is grazing on it. Be honest: does your character test it indoors?",
+      "content": "<p>Okay. OKAY. The Gingerwick Company gave its sorcerer, Isolde Vosk, a Wand of Wonder for Yule this morning, and she unwrapped it in the front parlor of the party's rented rooms on Candle Row in Brindlemoor. Then she tested it there. Six charges later the parlor has a lawn, a blue fighter, a burnt Yule tree and a rhinoceros, and I saw all of it from the sofa, because they invited me to cover the unboxing!</p>\n\n<p>And what an unboxing. The party pooled every copper they had, plus the fighter's spare boots, at a curio stall on Fish Street. Velvet-lined case. Silver ribbon. A little card inside that says \"Results May Vary.\" I love a maker who is honest up front.</p>\n\n<p>Isolde held it up to the window, said \"just one little test,\" and pointed it at the mantel. Charge one: six hundred butterflies. Honestly? Festive. Byte, my pseudodragon, who now speaks only in ad copy, chased them in circles yelling \"Now with more wings!\"</p>\n\n<p>Charge two turned the rug into grass. Ankle-deep, wall to wall, a real lawn. Brother Tumbleberry has spent a year telling me to touch grass, and Wendell, I can now do that without leaving the house. Charge three hit the fighter, Dunstan Crabbe, who went bright blue and has stayed that way. \"I asked for socks,\" he said.</p>\n\n<p>The mana throughput on this thing is unreal, by the way. Zero runic latency. You point, it happens, and you learn what happened at the same moment as everyone else in the room. Charge four was the rhinoceros. It appeared between the sofa and the Yule tree, sniffed the new lawn and started grazing, and it was the calmest creature in the parlor for the rest of the morning.</p>\n\n<p>Charge five was a fireball. To be fair to the wand, it hit the Yule tree and not a person. The cleric, Aubrey Mallow, had barely started a prayer when Isolde, in tears, flicked the wand a sixth time \"to fix it.\" That got us a heavy rainstorm, indoors, which put out the tree and soaked every present. It also watered the lawn. The rhino approved.</p>\n\n<p>Their landlady, Hester Quarrow, came up at noon and asked who was paying for the ceiling. Nobody answered. Nobody has asked the rhino to leave either, because nobody wants to be the one who asks. Isolde says the wand recharges at dawn and she would like to \"try it outside next time.\" Which brings me to my favorite feature. It recharges for free! No monthly fee, no premium tier, no \"Wonder Plus.\" When was the last time anything in a velvet case did that?</p>\n\n<p>Four out of five beholder eyes. One eye off for the rhinoceros, who is lovely but was not on anybody's list.</p>\n\n<p>Damage Report: Burns sustained: 0 (the tree took all of them). Fighters dyed blue: 1. Rhinoceroses in residence: 1. Butterflies: still counting. Eyebrows: fine, but damp.</p>\n\n<p><em>— Nyx (they/them). Damage Report below.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Rhino in the Parlor",
+          "text": "A sorcerer's new Wand of Wonder left a rhinoceros grazing in a rented parlor, and the landlady wants it gone before the guild inspector visits tomorrow. The sorcerer insists the wand will fix things once it recharges at dawn, and the party has to get the rhino down a narrow staircase, or stop her trying, before the floor gives way."
+        },
+        "npc": {
+          "name": "Hester Quarrow",
+          "role": "Landlady of Candle Row",
+          "want": "She wants the rhinoceros out, the ceiling patched, and somebody's coin in her hand for both.",
+          "secret": "She has been charging neighbors 2 copper each to peek at the rhino through the keyhole and has made more than the rent.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Lawn Parlor",
+          "text": "A rented front parlor whose rug is now ankle-deep grass, with a charred Yule tree in the corner. The ceiling still drips from an indoor rainstorm, and the floorboards creak every time the rhinoceros shifts its weight.",
+          "tavern": false
+        },
+        "rumor": "My cousin swears the blue fighter only turned blue because he peeked at his present early, so mind your own wrapping this year."
+      },
+      "fiction": true
+    },
+    {
+      "id": "unidentified-potions-23-vials-shelf-yule-cheese",
+      "title": "Party Drinks 23 Unlabeled Potions to Free Up One Shelf",
+      "category": "Health",
+      "author": "Brother Wendell Tumbleberry",
+      "date": "2026-12-10",
+      "excerpt": "Friends, the Bare Cupboard Company drank 23 unidentified potions on Tuesday to clear a pantry shelf for a Yule cheese. Nine weren't potions at all.",
+      "social": "The Bare Cupboard Company needed one pantry shelf for a Yule cheese. So they drank all 23 unlabeled vials sitting on it. Nine of them were not potions at all, and the fighter is now sleeping in the barn because he no longer fits the house. Which vial is your character drinking first?",
+      "content": "<p>Friends, an adventuring party in Brindlemoor drank 23 unidentified potions on Tuesday night to clear one shelf in their winter pantry. The Bare Cupboard Company wanted the space for a wheel of Yule cheese, and by Wednesday morning all four of them were in my clinic, along with the cheese, which still does not fit on the shelf.</p>\n\n<p>The vials had piled up over three years of dungeon work. Nobody labeled them. \"If a thing has no label, it has no purpose,\" said the party's wizard, Hesper Dunwold, who made the rule and then drank the first vial to prove it. Her theory was that you won't miss a potion you never knew you had. She was half right.</p>\n\n<p>I sorted the empties on my counter with a pair of tongs. Fourteen were real potions. The other nine were three bottles of vinegar, two of lamp oil, the landlady's good vanilla, a jar of last winter's goodberry juice gone fizzy, some ink, and one vial of what I believe was bathwater kept for sentimental reasons.</p>\n\n<p>Here is the damage. The fighter, Rook Haverly, drank a potion of growth and stands about ten feet tall. He's sleeping in the barn with the landlady's goat, who has been very understanding. The rogue, Siskin Pell, drank a potion of climbing and spent most of Wednesday on my ceiling, apologizing. Ms. Dunwold drank an oil of slipperiness. Friends, oils go on the outside. She can't hold a spoon, and I can't hold her.</p>\n\n<p>The bard, Corliss Wren, found a philter of love on the shelf and became devoted to the first thing he saw, which was the cheese. He has written it four songs. He won't let us cut it.</p>\n\n<p>The old herbals say never to take a draught you didn't brew, buy, or watch someone else survive. A Candlekeep infirmary survey from last spring agrees with them: in adventurers' homes, six unlabeled vials in ten were not potions at all, and one in twenty was a potion of poison. The Bare Cupboard Company drew no poison, and that was luck alone. This is the third party this season to drink its way through a mystery satchel, after <a href=\"/a/unidentified-potions-brass-kettle-healing-last-vial\">the Brass Kettle Company's hunt for one healing vial</a> and <a href=\"/a/unidentified-potions-identify-fee-pinchpenny-company\">the Pinchpenny Company's war on the Identify fee</a>. Please, friends. A stick of chalk costs one copper.</p>\n\n<p>My friend Nyx tells me there's a labeling rune now that reads the vial aloud when you pick it up. Go outside, Nyx. Chalk works fine.</p>\n\n<p>The landlady has since labeled every jar in the house, the pump handle, and both stairs. Everyone should be back to normal size and grip by Friday. Until then I've sent the party home with a pot of parsnip and white bean soup, which will settle a stomach after the vinegar and lamp oil. Mr. Wren insists on serving it to the cheese first.</p>\n\n<p><em>Rest well, friends. — Brother Wendell</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Pantry of Unmarked Vials",
+          "text": "A late alchemist left a cellar of 40 unlabeled vials, and his heirs plan to settle the will by drinking them in turn. The executor will pay the party to sort the vials before Yule dinner, using Identify, a nervous cat, or anything else that works. At least one vial is a potion of poison, and one of the heirs already knows which."
+        },
+        "npc": {
+          "name": "Maud Ferrowby",
+          "role": "Executor of the Alchemist's Will",
+          "want": "She wants every vial sorted and the heirs kept alive until the will is read.",
+          "secret": "She has already sold the three best potions and refilled the bottles with cold tea.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Alchemist's Root Cellar",
+          "text": "A cold stone cellar with shelves of dusty vials, each with a pale ring on the wood where a label used to be. Something on the bottom shelf hums when anyone says the word cheese.",
+          "tavern": false
+        },
+        "rumor": "I heard the big lad from the Bare Cupboard drank a growth draught and now he has to duck under the clouds."
+      },
+      "fiction": true
     }
   ]
 }
