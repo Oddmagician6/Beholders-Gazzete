@@ -713,6 +713,34 @@
       "hashtags": "#PortableHole #BiscuitTheCat #TallowCandleCompany #YuleWreath",
       "publishAt": "2026-12-10T03:30:00Z",
       "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "wand-of-wonder-yule-gift-indoors-rhino",
+      "release_tag": "reel-stage-dec10-rhino-ig-20261210",
+      "hashtags": "#WandOfWonder #GingerwickCompany #CandleRow #YuleUnboxing",
+      "publishAt": "2026-12-10T17:30:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "adventuring-party-40-casks-share-one-empty",
+      "release_tag": "reel-stage-dec10-empty-cask-ig-20261210",
+      "hashtags": "#CopperKettles #RimebackPass #YuleAle #Coldhearth",
+      "publishAt": "2026-12-10T20:30:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "unidentified-potions-23-vials-shelf-yule-cheese",
+      "release_tag": "reel-stage-dec10-cheese-ig-20261210",
+      "hashtags": "#BareCupboardCompany #MysteryPotions #YuleCheese #Brindlemoor",
+      "publishAt": "2026-12-10T23:30:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "yule-gift-exchange-turnips-baronies-regift",
+      "release_tag": "reel-stage-dec10-turnip-swap-ig-20261210",
+      "hashtags": "#YuleMarket #Ashenfold #Brackwater #TurnipDiplomacy",
+      "publishAt": "2026-12-11T02:30:00Z",
+      "custom_artwork_confirmed": true
     }
   ]
 }
