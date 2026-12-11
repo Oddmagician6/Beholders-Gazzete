@@ -11929,6 +11929,142 @@
         "rumor": "I heard the big lad from the Bare Cupboard drank a growth draught and now he has to duck under the clouds."
       },
       "fiction": true
+    },
+    {
+      "id": "yule-dinner-35-gp-wizard-toast-bramblecote",
+      "title": "Yule Dinner for Six Costs 35 gp; the Wizard's Toast Was Extra",
+      "category": "Economy",
+      "author": "Barnaby Tallowmere",
+      "date": "2026-12-11",
+      "excerpt": "A Yule dinner for six at a Brindlemoor inn cost 35 gp 3 sp: one roast, 40 potatoes at 8 gp, and a wizard's toast billed hourly. I have the bill.",
+      "social": "Six adventurers sat down to Yule dinner at a Brindlemoor inn. The bill came to 35 gold and 3 silver. Forty potatoes were 8 gold of that, and the wizard's toast ran 47 minutes and was charged by the quarter hour. Which line would you have refused to pay?",
+      "content": "<p>A Yule dinner for six at the Bramblecote Inn in Brindlemoor came to 35 gold and 3 silver this week, and I have the bill. The Rattlepan Company ordered one roast and 40 potatoes, and their wizard brought his ego, which the inn also charged for. (I have added it up four times. It comes out the same every time, which is the worst part.)</p>\n\n<p>Innkeeper Wilma Quillard let me copy the bill at the counter. Anyone planning a Yule dinner for a party of six should have it in front of them, so here it is, line by line.</p>\n\n<p>One Yule roast, boar: 6 gp. Forty potatoes: 8 gp. Seat charge for Yule Eve, 5 sp a head: 3 gp. Three pitchers of mulled ale: 3 gp. Hearth surcharge: 2 gp, \"because the hearth works harder at Yule,\" Quillard told me, while standing in front of it.</p>\n\n<p>Then come the wizard lines. A chair at the head of the table for Alder Quist, who would not sit anywhere else: 1 gp. Lectern hire for his Yule toast, which ran 47 minutes, at 5 sp a quarter-hour, rounded up: 2 gp. Spellcasting deposit: 10 gp, kept in full.</p>\n\n<p>The deposit needs explaining. The Rattlepan Company still owes the Sleeping Mule 63 gold and 4 silver for the east wall, ever since Quist <a href=\"/a/thunderwave-tavern-brawl-sleeping-mule-wall\">ended a brawl there with Thunderwave</a>. Quillard reads this paper. She asked for the 10 gp at the door, and Quist promised no spells. Thirty-one minutes into the toast he cast Prestidigitation to warm the gravy. \"A measured response,\" he told me. The gravy had been warm already. Quillard kept the deposit.</p>\n\n<p>Two small lines close it out: a Yule apple for the stable mule, 1 sp, mandatory, and tea served during the party's complaint about the bill, 2 sp.</p>\n\n<p>Now the economics. Forty potatoes cost 4 silver at the Brindlemoor market this week, so the Bramblecote charged twenty times the market price. Quillard says Yule potatoes are dearer because \"they are peeled with care.\" Fighter Brega Holm put it more plainly: \"We ate them all. They were good potatoes. They were not eight gold potatoes.\"</p>\n\n<p>On the Loaf Index, at 4 copper a loaf, the whole Yule dinner is 882 and a half loaves. The potatoes alone are 200 loaves, which is more loaves than there were potatoes by a factor of five. Split six ways it is 5 gp and about 9 sp a head, or 147 loaves each. (I asked the baker about the half loaf. She will not sell me one.)</p>\n\n<p>My aunt Marigold hosts Yule for nine every year out of the boot where she keeps her savings, and her potatoes cost her 9 copper because she grows them. She has never once hired a lectern. When I told her about the toast she said a wizard who talks for 47 minutes should be paying the room, which I think is sound policy.</p>\n\n<p>What this means for your pantry: buy your own potatoes, and if a wizard is coming, ask the price of the lectern first.</p>\n\n<p><em>— B.T. (Loaf Index: see sidebar)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Itemized Feast",
+          "text": "The party's Yule dinner at a snowbound inn arrives with a bill for 35 gp 3 sp: 8 gp of potatoes, a 2 gp hearth surcharge, and a 10 gp spellcasting deposit forfeited because someone cast Prestidigitation on the gravy. The innkeeper will hold the party's horses until it's paid, but the hearth surcharge appears twice in the inn's ledger, and the town magistrate hears disputes at dawn."
+        },
+        "npc": {
+          "name": "Odo Brackwater",
+          "role": "Tally clerk at the inn",
+          "want": "He wants every Yule bill paid in full before the inn's ledger closes at midnight.",
+          "secret": "He adds a second hearth surcharge to every bill and pockets it to buy his mother a cottage.",
+          "race": "halfling",
+          "gender": "male",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Gilded Ladle",
+          "text": "A roadside inn whose chalk price board gets rewritten whenever a guest looks away. The Yule menu prices potatoes one at a time.",
+          "tavern": true
+        },
+        "rumor": "My cousin swears the Gilded Ladle charges a silver every time a wizard says the word 'actually' at the table."
+      },
+      "fiction": true
+    },
+    {
+      "id": "giant-elk-yule-sleigh-shares-ninth-lantern",
+      "title": "Giant Elk Hired for Yule Sleigh, Paid Full Party Shares",
+      "category": "Adventurers",
+      "author": "Hollis Delvewright",
+      "date": "2026-12-11",
+      "excerpt": "The Ninth Lantern brought eight giant elk out of the Thornwood for Old Father Yule's sleigh. The paladin gave each one a name and a full 10 gp share.",
+      "social": "The Ninth Lantern went into the Thornwood to fetch eight giant elk for Old Father Yule's sleigh. They came back with eight new party members. Every elk got a name, a hoofprinted contract, and a full 10 gp share of the fee. Would your character give the elk a full share, a half share, or apples?",
+      "content": "<p>THE THORNWOOD, GROUND LEVEL, UNDER TWO FEET OF SNOW — The Ninth Lantern went into the Thornwood on Tuesday to bring back eight giant elk for Old Father Yule's sleigh, and walked out Thursday with eight new party members. Each elk now has a name, a signed contract, and a full share of the fee.</p>\n\n<p>For anyone new in town: Brindlemoor is having a 25-day Yuletide, and its Old Father Yule, a nine-foot firbolg woodcutter named Bramble Oakhallow, needs something big enough to pull his sleigh past 1,400 houses on Yule Eve. Ponies were ruled out shortly after <a href=\"/a/doppelganger-old-father-yule-audition-firbolg\">the audition</a>, when somebody measured Bramble.</p>\n\n<p>Feastwarden Odo Plumbrook hired the Ninth Lantern for the job, the party best known for <a href=\"/a/paladin-frees-41-prisoners-party-pays\">freeing 41 prisoners and paying their way home</a>. That should have been a warning. The party's druid cast Speak with Animals at the edge of a clearing, and the paladin, Ser Edda Brightvow, opened negotiations the way she opens cells. All the way.</p>\n\n<p>\"They're doing the work, so they're in the split,\" Ser Edda told me, with snow in her eyebrows. \"That's how a party works.\" Plumbrook's fee of 130 gp is now divided thirteen ways: four adventurers, one porter, eight elk. That comes to 10 gp a head, in coin, not oats, on the advice of the lead cow. Then Ser Edda asked for names. The elk picked their own, through the druid: Mossback, Turnip, Ledger, Hesk, Puddle, Old Wet Nose, and Quill. The eighth asked to be named and then would not say what. I know the type. The party's bard, who asked to be named, wept a little.</p>\n\n<p>The contract is one page, signed in hoofprint. It promises a hot mash at every hundredth house, no bells on the antlers after midnight, and a rest stop \"whenever Hesk says so.\" Hesk had it read to her twice. I read it once, and it beats most hireling contracts I have seen in eleven years underground.</p>\n\n<p>The one sour face belonged to the porter, Hobb Delvering, who has carried the Ninth Lantern's pots for years on a half share. \"Eight elk walk in and get a full share in an afternoon,\" said Delvering. \"I've been asking since spring.\" Ser Edda raised him to a full share on the spot, which is how the count got to thirteen. This desk will take a win for hirelings wherever it turns up, elk included.</p>\n\n<p>Box score: Ser Edda finished at 38 of 44 hit points after Mossback stepped on her foot during the signing. The druid is at full. I rolled poorly getting out of the herd's way and am at 9 of 14. Turnip ate my ten-foot pole, the eleventh I have lost this season and the first to an elk.</p>\n\n<p>The herd reached the Town Green at dusk Thursday. Bramble walked down the line and asked each elk about its week, then listened to all eight answers through the druid, which took most of an hour. \"They walked a long way,\" he said. \"Somebody ought to ask.\" Plumbrook called the fee \"a strong start\" and has not said where the 130 gp came from.</p>\n\n<p>The elk are stabled behind the Wool Hall until Yule Eve. On Friday morning three of them took their shares to the Yule Market and bought apples. Ledger bought a scarf.</p>\n\n<p><em>— H.D., filing from below</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Herd at the Gate",
+          "text": "A town hired a herd of giant elk to haul its midwinter festival sleigh, and the last party to deal with them wrote the elk a contract. Now the herd stands at the town gate refusing to move, saying they have been shorted their pay, and the festival is tomorrow night. Someone has to talk to the elk and find out where their wages went."
+        },
+        "npc": {
+          "name": "Marta Holloway",
+          "role": "Festival Stablemaster",
+          "want": "She wants the elk hitched and the sleigh moving by dawn so nobody looks too closely at the books.",
+          "secret": "She spent the elks' wage chest on a new set of sleigh bells for herself and plans to blame the adventurers who wrote the contract.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Frost Gate Paddock",
+          "text": "A fenced field outside the town gate where a herd of giant elk stand in a perfect line in the snow. They will not take a single step until someone reads their contract aloud, slowly, twice.",
+          "tavern": false
+        },
+        "rumor": "My cousin swears the big bull elk can count coin better than the reeve, and he says he's two silver short."
+      },
+      "fiction": true
+    },
+    {
+      "id": "snowball-fight-adventuring-party-surrenders-children",
+      "title": "Party Loses Snowball Fight to Children, Signs Worse Treaty",
+      "category": "Local Chaos",
+      "author": "Skritch Mudwhistle",
+      "date": "2026-12-11",
+      "excerpt": "An adventuring party fought Fish Street's children in a snowball fight with spells and a battle plan. They lost, then signed the worse treaty. Allegedly.",
+      "social": "Four armed adventurers went into a Fish Street snowball fight with a battle plan, a Fog Cloud, and a paladin. They came out holding a surrender treaty written in crayon by a nine year old. The party now owes the children a snow fort and 2 silver for cocoa. What would your character have offered at the parley?",
+      "content": "<p>At roughly the second bell after noon on Tuesday, an adventuring party allegedly lost a snowball fight to eleven Fish Street children and signed a surrender treaty on a cooper's barrel. The Bent Pike Company, four grown adventurers with real swords, came out of the talks owing the children a snow fort and 2 silver for cocoa. The children gave up nothing. Allegedly.</p>\n\n<p>It started when a snowball hit the party's paladin, Ser Ambrose Kettlewick, in the back of the helmet. Anybody else would have laughed it off. Ser Ambrose called for formation. \"He said 'shield wall' out loud,\" said Nettie Crump, who was salting her front steps at the time. \"To children. One of them was holding a mitten on a string.\"</p>\n\n<p>What followed was allegedly a full battle, with spells. The cleric cast Bless on the whole party. The rogue vanished behind a rain barrel to flank. The wizard, a half-elf named Corliss Danby, cast Fog Cloud over the street so the party could advance unseen. That worked for about four seconds, which is how long it took the party to lose each other in the fog. The children, who know every doorway on Fish Street by feel, did not get lost. Mrs. Crump described the sound from inside the cloud as \"mostly thumps, then the paladin apologizing to a lamppost.\"</p>\n\n<p>The rogue was found an hour later, still flanking.</p>\n\n<p>The children held the roof of Gorm's coal shed, which is high ground, which I am told matters. Ser Ambrose lost a brass button off his cloak in the retreat. It was a really nice button. It had a little stag on it. I have it now. Anyway.</p>\n\n<p>Ser Ambrose raised a white handkerchief and asked for parley. The children sent out their negotiator, Pim Gadsby, age nine, who arrived with a written list. \"They wanted to talk about honor,\" Pim told the Gazette. \"I wanted to talk about cocoa.\" The final terms, written in red crayon and signed by both sides, are as follows. The Bent Pike Company builds the children a snow fort to the children's design. The party pays 2 silver for cocoa. The paladin gives back the snowball he caught, which the children called \"evidence.\" In return, the children promise not to aim for faces until Yule. Faces after Yule were left open.</p>\n\n<p>\"We had them on numbers,\" Ser Ambrose said, packing snow into a fort wall under supervision. \"We had them on reach. We did not have them on mittens.\" Corliss would only say the fog \"performed as written.\"</p>\n\n<p>The City Watch allegedly declined to get involved, on the grounds that the treaty was \"honestly pretty fair, for the kids.\" Fish Street already has one party <a href=\"/a/snowball-fight-ice-knife-watch-9-wands\">barred from snowball fights for the winter</a> after last month's Ice Knife business. The Bent Pike Company is allowed back, as long as it brings cocoa.</p>\n\n<p><em>— Skritch, on the beat (allegedly)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Terms of the Snow Fort",
+          "text": "The town's children have won a snowball war and now hold a snow fort on the square, and the mayor needs the square cleared by dawn for the winter market. The children will only leave under a new treaty, and their negotiator drives a hard bargain. Fight them and the party wins nothing and loses the whole town's good opinion."
+        },
+        "npc": {
+          "name": "Tilly Brockwell",
+          "role": "Chief Negotiator, Snow Fort",
+          "want": "She wants cocoa, a bigger fort, and a written promise that adults stay off the coal shed roof.",
+          "secret": "She has a stack of the party's lost belongings in the fort and plans to trade them back one at a time.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "Gorm's Coal Shed Roof",
+          "text": "A flat shed roof that overlooks three streets and is the best high ground in the neighborhood. Every child in town knows the hidden barrel steps up the back, and no adult does.",
+          "tavern": false
+        },
+        "rumor": "I heard the kids on the shed roof have a wizard now, or at least a boy who says he does Fog Cloud better than the last one."
+      },
+      "fiction": true
+    },
+    {
+      "id": "robe-useful-items-yule-rowboat-patch-feud",
+      "title": "Party Chips In for Robe of Useful Items, Fights Over Rowboat",
+      "category": "Consumer",
+      "author": "Sterling Vanmoor",
+      "date": "2026-12-11",
+      "excerpt": "Five heroes pooled 520 gp for a Robe of Useful Items as a Yule gift to themselves. Then came the rowboat patch. I call it fractional ownership.",
+      "social": "The Copperwick Company chipped in 104 gp each for a Robe of Useful Items, a Yule gift to the whole party. Nobody could agree who owned the rowboat patch. The halfling tried to claim it by pulling the patch. Indoors. Which patch are you claiming first?",
+      "content": "<p>The Copperwick Company, a five-member adventuring party out of Brindlemoor, pooled 520 gp on Tuesday to buy itself a Robe of Useful Items as a group Yule gift. By Wednesday night the robe had no owner, a 12-foot rowboat was jammed sideways in the common room of the Drowsy Heron, and two of the five were not speaking. Some people see a Yule gift gone wrong. I see the boldest experiment in fractional ownership this realm has run all year.</p>\n\n<p>The numbers, per the party's own ledger: 104 gp a head. Besides the usual dagger, lantern, and rope, the robe came out of the shop with a rowboat, a bag of 100 gold, an iron door, two mastiffs, a ladder, and a pit sewn on. Each patch turns into the real thing when the wearer pulls it off. Nobody had decided who the wearer was.</p>\n\n<p>The rowboat went first. Fighter Dagna Hollowmere claimed it because she is \"the only one here who has ever rowed anything.\" The halfling rogue, Pip Underbough, claimed it because he found the shop. While the two argued over the bar, Underbough put the robe on and pulled the patch to \"establish possession.\" Indoors.</p>\n\n<p>\"It took the chandelier and two tables,\" said innkeeper Oswin Tarrow, who has since put cushions in the boat and rents it as a booth for 3 silver an evening. That is a pivot, folks. Tarrow saw a liability on Wednesday and had a premium seating tier by Thursday breakfast.</p>\n\n<p>Next came the bag of 100 gold. The wizard, Elsbet Crane, did the math out loud: whoever gets it nearly breaks even on their 104 gp. Four hands went up. The cleric then suggested the party hold the robe in common and rotate custody by the week, with a vote on each patch. Frankly, that is how unions start, and I was glad when the bard pulled the pit patch under the table to \"end the debate.\" Only the paladin's ale went in. The debate is now ten feet deep and still going.</p>\n\n<p>When I met Guildmaster Tobrin Ashgrove at a balloon launch two summers ago, he told me, \"Sterling, never split an asset you can rent.\" I think about that every day. The Copperwicks had a portable boat, a door, and two dogs on retainer, and they could have leased every one of them to the dock district by the hour. Instead they split a bathrobe five ways and argued. Brakka Stonesweat will call this five people losing 104 gold each on a coat. Brakka has never understood a cap table.</p>\n\n<p>As of press time, Tarrow holds the Robe of Useful Items as collateral for the chandelier. The mirror and the dagger are unclaimed. Four members want the mastiffs. The wizard is allergic, and she has asked that this be noted.</p>\n\n<p>Key takeaways for the ambitious adventurer:</p>\n\n<p>&bull; Decide who wears the robe before you pay for it.<br>&bull; Never pull a rowboat indoors unless the room is longer than twelve feet.<br>&bull; A boat in your tavern is a booth with a story. Charge for it.</p>\n\n<p><em>— Sterling Vanmoor, Guild Visionary. Let's connect at the Yawning Portal.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Robe in Hock",
+          "text": "An innkeeper holds a half-plucked Robe of Useful Items as collateral after a party pulled a rowboat patch indoors and wrecked his chandelier. The party's former members each want it back, and each quietly offers the heroes money to steal it for them alone before the innkeeper sells it at the Yule market."
+        },
+        "npc": {
+          "name": "Oswin Tarrow",
+          "role": "Innkeeper and boat landlord",
+          "want": "He wants 60 gp for the chandelier or a buyer for the robe before Yule.",
+          "secret": "He already pulled the bag of 100 gold patch himself one night and is hoping nobody counts the patches.",
+          "race": "human",
+          "gender": "male",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Drowsy Heron",
+          "text": "A cramped riverside inn with a 12-foot rowboat wedged across the common room, rented out as a booth. There is also a ten-foot pit under the corner table, covered with a rug.",
+          "tavern": true
+        },
+        "rumor": "I heard there's still a pit patch on that robe, and whoever wears it next can make the whole inn disappear down a hole."
+      },
+      "fiction": true
     }
   ]
 }
