@@ -1,5 +1,5 @@
 {
-    "generated":  "2026-12-11",
+    "generated":  "2026-12-12",
     "writers":  [
                     {
                         "id":  "ottoline-vex",
@@ -30,8 +30,13 @@
                                            "name":  "Grashka Ironjaw"
                                        }
                                    ],
-                        "article_count":  44,
+                        "article_count":  45,
                         "articles":  [
+                                         {
+                                             "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                             "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                             "date":  "2026-12-12"
+                                         },
                                          {
                                              "id":  "naughty-list-appeals-40-days-yule-16",
                                              "title":  "Guild\u0027s Naughty List Appeals Take 40 Days. Yule Is in 16.",
@@ -51,11 +56,6 @@
                                              "id":  "halfling-yule-festival-minus-5200-plumbrook",
                                              "title":  "Halfling Plans 25-Day Yule Festival on Minus 5,200 gp",
                                              "date":  "2026-12-01"
-                                         },
-                                         {
-                                             "id":  "halfling-feast-5200-over-yuletide-plumbrook",
-                                             "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
-                                             "date":  "2026-11-29"
                                          }
                                      ]
                     },
@@ -253,8 +253,13 @@
                                            "name":  "Brother Wendell Tumbleberry"
                                        }
                                    ],
-                        "article_count":  47,
+                        "article_count":  48,
                         "articles":  [
+                                         {
+                                             "id":  "alarm-spell-snowflake-intruder-winter-camp",
+                                             "title":  "Wizard\u0027s Alarm Spell Treats Every Snowflake as an Intruder",
+                                             "date":  "2026-12-12"
+                                         },
                                          {
                                              "id":  "wand-of-wonder-yule-gift-indoors-rhino",
                                              "title":  "Sorcerer Opens Wand of Wonder Indoors; Rhino Now in Parlor",
@@ -274,11 +279,6 @@
                                              "id":  "immovable-rod-yule-tree-stand-brassbuckle",
                                              "title":  "Immovable Rod Yule Tree Stand Works; Tree Can\u0027t Come Down",
                                              "date":  "2026-12-04"
-                                         },
-                                         {
-                                             "id":  "silent-image-campfire-bard-kindlewood-freeze",
-                                             "title":  "Bard\u0027s Silent Image Campfire Looks Great, Warms No One",
-                                             "date":  "2026-12-01"
                                          }
                                      ]
                     },
@@ -363,8 +363,13 @@
                                            "name":  "Nyx Spindlecoil"
                                        }
                                    ],
-                        "article_count":  47,
+                        "article_count":  48,
                         "articles":  [
+                                         {
+                                             "id":  "ranger-forages-violet-fungus-winter-supper",
+                                             "title":  "Ranger Forages Violet Fungus for Supper. Supper Fights Back.",
+                                             "date":  "2026-12-12"
+                                         },
                                          {
                                              "id":  "unidentified-potions-23-vials-shelf-yule-cheese",
                                              "title":  "Party Drinks 23 Unlabeled Potions to Free Up One Shelf",
@@ -384,11 +389,6 @@
                                              "id":  "create-food-water-gruel-30-nights-mutiny",
                                              "title":  "Create Food and Water Gruel 30 Nights Straight; Party Mutinies",
                                              "date":  "2026-12-05"
-                                         },
-                                         {
-                                             "id":  "treant-yule-tree-old-needlebough-no-nails",
-                                             "title":  "Party Swings Axe at Yule Tree. The Yule Tree Was a Treant.",
-                                             "date":  "2026-12-03"
                                          }
                                      ]
                     },
@@ -423,8 +423,13 @@
                                            "name":  "Hollis Delvewright"
                                        }
                                    ],
-                        "article_count":  48,
+                        "article_count":  49,
                         "articles":  [
+                                         {
+                                             "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                             "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                             "date":  "2026-12-12"
+                                         },
                                          {
                                              "id":  "snowball-fight-adventuring-party-surrenders-children",
                                              "title":  "Party Loses Snowball Fight to Children, Signs Worse Treaty",
@@ -444,11 +449,6 @@
                                              "id":  "doppelganger-old-father-yule-audition-firbolg",
                                              "title":  "Doppelganger Loses Old Father Yule Audition to Gentle Firbolg",
                                              "date":  "2026-12-04"
-                                         },
-                                         {
-                                             "id":  "wall-of-ice-snow-sculpture-traps-party",
-                                             "title":  "Wall of Ice Wins Snow Sculpture Contest, Traps Party in Yard",
-                                             "date":  "2026-12-01"
                                          }
                                      ]
                     },
@@ -598,8 +598,13 @@
                       "short":  "Brindlemoor",
                       "type":  "place",
                       "blurb":  "A frontier market town built on top of the entrance to the Undermaw. Its economy runs on adventurers, and so does its hospital.",
-                      "appearances":  183,
+                      "appearances":  184,
                       "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
+                                       },
                                        {
                                            "id":  "giant-elk-yule-sleigh-shares-ninth-lantern",
                                            "title":  "Giant Elk Hired for Yule Sleigh, Paid Full Party Shares",
@@ -618,11 +623,6 @@
                                        {
                                            "id":  "adventuring-party-40-casks-share-one-empty",
                                            "title":  "Adventuring Party Hauls 40 Casks Uphill, Paid One Empty Cask",
-                                           "date":  "2026-12-10"
-                                       },
-                                       {
-                                           "id":  "unidentified-potions-23-vials-shelf-yule-cheese",
-                                           "title":  "Party Drinks 23 Unlabeled Potions to Free Up One Shelf",
                                            "date":  "2026-12-10"
                                        }
                                    ]
@@ -666,8 +666,23 @@
                       "short":  "the Company",
                       "type":  "organization",
                       "blurb":  "A Brindlemoor adventuring party that brought a sack of shrieker mushrooms home from the Undermaw to sell, and kept Tanner\u0027s Row awake for four nights.",
-                      "appearances":  98,
+                      "appearances":  101,
                       "articles":  [
+                                       {
+                                           "id":  "alarm-spell-snowflake-intruder-winter-camp",
+                                           "title":  "Wizard\u0027s Alarm Spell Treats Every Snowflake as an Intruder",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "ranger-forages-violet-fungus-winter-supper",
+                                           "title":  "Ranger Forages Violet Fungus for Supper. Supper Fights Back.",
+                                           "date":  "2026-12-12"
+                                       },
                                        {
                                            "id":  "robe-useful-items-yule-rowboat-patch-feud",
                                            "title":  "Party Chips In for Robe of Useful Items, Fights Over Rowboat",
@@ -677,21 +692,6 @@
                                            "id":  "snowball-fight-adventuring-party-surrenders-children",
                                            "title":  "Party Loses Snowball Fight to Children, Signs Worse Treaty",
                                            "date":  "2026-12-11"
-                                       },
-                                       {
-                                           "id":  "yule-dinner-35-gp-wizard-toast-bramblecote",
-                                           "title":  "Yule Dinner for Six Costs 35 gp; the Wizard\u0027s Toast Was Extra",
-                                           "date":  "2026-12-11"
-                                       },
-                                       {
-                                           "id":  "unidentified-potions-23-vials-shelf-yule-cheese",
-                                           "title":  "Party Drinks 23 Unlabeled Potions to Free Up One Shelf",
-                                           "date":  "2026-12-10"
-                                       },
-                                       {
-                                           "id":  "wand-of-wonder-yule-gift-indoors-rhino",
-                                           "title":  "Sorcerer Opens Wand of Wonder Indoors; Rhino Now in Parlor",
-                                           "date":  "2026-12-10"
                                        }
                                    ]
                   },
@@ -802,8 +802,13 @@
                       "short":  "Reeve Fennick",
                       "type":  "person",
                       "blurb":  "Brindlemoor\u0027s chief magistrate. Signs every dungeon permit, every bounty, and every apology to the farmers downwind.",
-                      "appearances":  65,
+                      "appearances":  66,
                       "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
+                                       },
                                        {
                                            "id":  "naughty-list-appeals-40-days-yule-16",
                                            "title":  "Guild\u0027s Naughty List Appeals Take 40 Days. Yule Is in 16.",
@@ -823,11 +828,6 @@
                                            "id":  "halfling-yule-festival-minus-5200-plumbrook",
                                            "title":  "Halfling Plans 25-Day Yule Festival on Minus 5,200 gp",
                                            "date":  "2026-12-01"
-                                       },
-                                       {
-                                           "id":  "halfling-feast-5200-over-yuletide-plumbrook",
-                                           "title":  "Feast Ran 5,200 gp Over Budget; Halfling Rehired for Yuletide",
-                                           "date":  "2026-11-29"
                                        }
                                    ]
                   },
@@ -968,6 +968,40 @@
                                    ]
                   },
                   {
+                      "name":  "the City Watch",
+                      "short":  "the Watch",
+                      "type":  "institution",
+                      "blurb":  "Underpaid, overworked, and frequently outmatched by griffins.",
+                      "appearances":  41,
+                      "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "snowball-fight-adventuring-party-surrenders-children",
+                                           "title":  "Party Loses Snowball Fight to Children, Signs Worse Treaty",
+                                           "date":  "2026-12-11"
+                                       },
+                                       {
+                                           "id":  "portable-hole-yule-wreath-cat-fish-street",
+                                           "title":  "Wizard Hangs Portable Hole as Yule Wreath; Cat Goes In",
+                                           "date":  "2026-12-09"
+                                       },
+                                       {
+                                           "id":  "doppelganger-old-father-yule-audition-firbolg",
+                                           "title":  "Doppelganger Loses Old Father Yule Audition to Gentle Firbolg",
+                                           "date":  "2026-12-04"
+                                       },
+                                       {
+                                           "id":  "wall-of-ice-snow-sculpture-traps-party",
+                                           "title":  "Wall of Ice Wins Snow Sculpture Contest, Traps Party in Yard",
+                                           "date":  "2026-12-01"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "Shieldwall Mutual Assurance Society",
                       "short":  "Shieldwall Mutual",
                       "type":  "organization",
@@ -1002,46 +1036,17 @@
                                    ]
                   },
                   {
-                      "name":  "the City Watch",
-                      "short":  "the Watch",
-                      "type":  "institution",
-                      "blurb":  "Underpaid, overworked, and frequently outmatched by griffins.",
-                      "appearances":  40,
-                      "articles":  [
-                                       {
-                                           "id":  "snowball-fight-adventuring-party-surrenders-children",
-                                           "title":  "Party Loses Snowball Fight to Children, Signs Worse Treaty",
-                                           "date":  "2026-12-11"
-                                       },
-                                       {
-                                           "id":  "portable-hole-yule-wreath-cat-fish-street",
-                                           "title":  "Wizard Hangs Portable Hole as Yule Wreath; Cat Goes In",
-                                           "date":  "2026-12-09"
-                                       },
-                                       {
-                                           "id":  "doppelganger-old-father-yule-audition-firbolg",
-                                           "title":  "Doppelganger Loses Old Father Yule Audition to Gentle Firbolg",
-                                           "date":  "2026-12-04"
-                                       },
-                                       {
-                                           "id":  "wall-of-ice-snow-sculpture-traps-party",
-                                           "title":  "Wall of Ice Wins Snow Sculpture Contest, Traps Party in Yard",
-                                           "date":  "2026-12-01"
-                                       },
-                                       {
-                                           "id":  "giant-boar-acorn-pension-9-piglets-adopted",
-                                           "title":  "Giant Boar Retires on Acorn Pension; Her 9 Piglets Adopted",
-                                           "date":  "2026-11-28"
-                                       }
-                                   ]
-                  },
-                  {
                       "name":  "Feastwarden Odo Plumbrook",
                       "short":  "Plumbrook",
                       "type":  "person",
                       "blurb":  "A Brindlemoor halfling appointed Feastwarden of the Grand Feast. He has promised to feed 2,000 people and has never once doubted it.",
-                      "appearances":  34,
+                      "appearances":  35,
                       "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
+                                       },
                                        {
                                            "id":  "giant-elk-yule-sleigh-shares-ninth-lantern",
                                            "title":  "Giant Elk Hired for Yule Sleigh, Paid Full Party Shares",
@@ -1061,11 +1066,6 @@
                                            "id":  "druids-ration-mistletoe-doorway-collisions-clinic",
                                            "title":  "Druids Ration Mistletoe; Clinic Treats 47 Doorway Collisions",
                                            "date":  "2026-12-08"
-                                       },
-                                       {
-                                           "id":  "continual-flame-baubles-treant-yule-tree-itch",
-                                           "title":  "Continual Flame Baubles Light Treant Yule Tree. He Itches.",
-                                           "date":  "2026-12-07"
                                        }
                                    ]
                   },
@@ -1176,8 +1176,13 @@
                       "short":  "the Keep",
                       "type":  "place",
                       "blurb":  "The official white seat of the High Council. The High Lord visits it between stays at the Golden Tower.",
-                      "appearances":  23,
+                      "appearances":  24,
                       "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
+                                       },
                                        {
                                            "id":  "cleric-spell-slots-third-helpings-ghouls",
                                            "title":  "Cleric Burns All 9 Spell Slots on Third Helpings, Then Ghouls",
@@ -1197,11 +1202,6 @@
                                            "id":  "adventuring-party-ruined-keep-4800-gp-upkeep",
                                            "title":  "Adventuring Party Spends 4,800 gp Reward on Ruined Keep",
                                            "date":  "2026-11-04"
-                                       },
-                                       {
-                                           "id":  "lich-merger-400-skeleton-layoffs-desks",
-                                           "title":  "Lich Merger Rightsizes 400 Skeletons, Who Keep Coming In",
-                                           "date":  "2026-10-31"
                                        }
                                    ]
                   },
@@ -1312,8 +1312,13 @@
                       "short":  "the ring",
                       "type":  "item",
                       "blurb":  "A dull brass ring inscribed Compound Daily. Its wearer cannot stop investing whatever coin is nearby.",
-                      "appearances":  18,
+                      "appearances":  19,
                       "articles":  [
+                                       {
+                                           "id":  "alarm-spell-snowflake-intruder-winter-camp",
+                                           "title":  "Wizard\u0027s Alarm Spell Treats Every Snowflake as an Intruder",
+                                           "date":  "2026-12-12"
+                                       },
                                        {
                                            "id":  "portable-hole-yule-wreath-cat-fish-street",
                                            "title":  "Wizard Hangs Portable Hole as Yule Wreath; Cat Goes In",
@@ -1333,11 +1338,6 @@
                                            "id":  "wall-of-ice-snow-sculpture-traps-party",
                                            "title":  "Wall of Ice Wins Snow Sculpture Contest, Traps Party in Yard",
                                            "date":  "2026-12-01"
-                                       },
-                                       {
-                                           "id":  "cursed-item-clearance-sale-thornbuckle-attunes",
-                                           "title":  "Cursed Items at 70% Off: Party Attunes, Can\u0027t Take Them Off",
-                                           "date":  "2026-11-30"
                                        }
                                    ]
                   },
@@ -1818,6 +1818,74 @@
                                    ]
                   },
                   {
+                      "name":  "Varnholt",
+                      "short":  "Varnholt",
+                      "type":  "place",
+                      "blurb":  "A harbor kingdom with strict customs rules and a berth fee for everything that floats, including some things that should not.",
+                      "appearances":  13,
+                      "articles":  [
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "hat-of-disguise-yule-ball-three-dukes",
+                                           "title":  "Hat of Disguise Yule Crash: Three Heroes Pick the Same Duke",
+                                           "date":  "2026-12-08"
+                                       },
+                                       {
+                                           "id":  "ring-of-warmth-wizard-party-sold-cloaks",
+                                           "title":  "Party Sells Its Cloaks for a Ring of Warmth; Wizard Keeps It",
+                                           "date":  "2026-12-04"
+                                       },
+                                       {
+                                           "id":  "hippogriff-tariff-varnholt-customs-front-half",
+                                           "title":  "Hippogriff Tariff: Varnholt Taxes Only the Front Half",
+                                           "date":  "2026-11-30"
+                                       },
+                                       {
+                                           "id":  "healing-potions-hangover-temple-queue-last-round",
+                                           "title":  "Party Uses Healing Potions on Hangovers, Waits in Temple Queue",
+                                           "date":  "2026-11-28"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Gorsewick",
+                      "short":  "Gorsewick",
+                      "type":  "place",
+                      "blurb":  "A farming village a short ride from Brindlemoor with a harvest fair, a choir that meets at the ninth bell, and forty shared Sending Stones.",
+                      "appearances":  12,
+                      "articles":  [
+                                       {
+                                           "id":  "ranger-forages-violet-fungus-winter-supper",
+                                           "title":  "Ranger Forages Violet Fungus for Supper. Supper Fights Back.",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "speak-with-animals-snow-fox-lies-thornwood",
+                                           "title":  "Ranger Casts Speak with Animals; Snow Fox Lies for Fun",
+                                           "date":  "2026-12-07"
+                                       },
+                                       {
+                                           "id":  "create-food-water-gruel-30-nights-mutiny",
+                                           "title":  "Create Food and Water Gruel 30 Nights Straight; Party Mutinies",
+                                           "date":  "2026-12-05"
+                                       },
+                                       {
+                                           "id":  "ring-of-warmth-wizard-party-sold-cloaks",
+                                           "title":  "Party Sells Its Cloaks for a Ring of Warmth; Wizard Keeps It",
+                                           "date":  "2026-12-04"
+                                       },
+                                       {
+                                           "id":  "long-rest-giant-badger-den-hour-seven",
+                                           "title":  "Long Rest Ends at Hour 7: Party Slept in Giant Badger\u0027s Den",
+                                           "date":  "2026-11-24"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "the Thornwood",
                       "short":  "the Thornwood",
                       "type":  "place",
@@ -1852,40 +1920,6 @@
                                    ]
                   },
                   {
-                      "name":  "Varnholt",
-                      "short":  "Varnholt",
-                      "type":  "place",
-                      "blurb":  "A harbor kingdom with strict customs rules and a berth fee for everything that floats, including some things that should not.",
-                      "appearances":  12,
-                      "articles":  [
-                                       {
-                                           "id":  "hat-of-disguise-yule-ball-three-dukes",
-                                           "title":  "Hat of Disguise Yule Crash: Three Heroes Pick the Same Duke",
-                                           "date":  "2026-12-08"
-                                       },
-                                       {
-                                           "id":  "ring-of-warmth-wizard-party-sold-cloaks",
-                                           "title":  "Party Sells Its Cloaks for a Ring of Warmth; Wizard Keeps It",
-                                           "date":  "2026-12-04"
-                                       },
-                                       {
-                                           "id":  "hippogriff-tariff-varnholt-customs-front-half",
-                                           "title":  "Hippogriff Tariff: Varnholt Taxes Only the Front Half",
-                                           "date":  "2026-11-30"
-                                       },
-                                       {
-                                           "id":  "healing-potions-hangover-temple-queue-last-round",
-                                           "title":  "Party Uses Healing Potions on Hangovers, Waits in Temple Queue",
-                                           "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "music-box-yule-gift-adventuring-party-ambushed",
-                                           "title":  "Yule Music Box Won\u0027t Stop; Couriers Ambushed for 9 Days",
-                                           "date":  "2026-11-28"
-                                       }
-                                   ]
-                  },
-                  {
                       "name":  "Envoy Halric Dunmere",
                       "short":  "Dunmere",
                       "type":  "person",
@@ -1916,40 +1950,6 @@
                                            "id":  "winter-wolves-baronies-hire-same-party",
                                            "title":  "Winter Wolves Block Road; Both Baronies Hire Same Party",
                                            "date":  "2026-11-16"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "Gorsewick",
-                      "short":  "Gorsewick",
-                      "type":  "place",
-                      "blurb":  "A farming village a short ride from Brindlemoor with a harvest fair, a choir that meets at the ninth bell, and forty shared Sending Stones.",
-                      "appearances":  11,
-                      "articles":  [
-                                       {
-                                           "id":  "speak-with-animals-snow-fox-lies-thornwood",
-                                           "title":  "Ranger Casts Speak with Animals; Snow Fox Lies for Fun",
-                                           "date":  "2026-12-07"
-                                       },
-                                       {
-                                           "id":  "create-food-water-gruel-30-nights-mutiny",
-                                           "title":  "Create Food and Water Gruel 30 Nights Straight; Party Mutinies",
-                                           "date":  "2026-12-05"
-                                       },
-                                       {
-                                           "id":  "ring-of-warmth-wizard-party-sold-cloaks",
-                                           "title":  "Party Sells Its Cloaks for a Ring of Warmth; Wizard Keeps It",
-                                           "date":  "2026-12-04"
-                                       },
-                                       {
-                                           "id":  "long-rest-giant-badger-den-hour-seven",
-                                           "title":  "Long Rest Ends at Hour 7: Party Slept in Giant Badger\u0027s Den",
-                                           "date":  "2026-11-24"
-                                       },
-                                       {
-                                           "id":  "cockatrice-henhouse-party-grabs-212-chickens",
-                                           "title":  "Cockatrice in Henhouse: Party Grabs 212 Chickens Bare-Handed",
-                                           "date":  "2026-11-17"
                                        }
                                    ]
                   },
@@ -2328,6 +2328,40 @@
                                    ]
                   },
                   {
+                      "name":  "the Rimeback Pass",
+                      "short":  "the Rimeback",
+                      "type":  "place",
+                      "blurb":  "The mountain pass north of Brindlemoor that carries the town\u0027s winter salt, lamp oil, and flour, with a stone toll house at its foot.",
+                      "appearances":  10,
+                      "articles":  [
+                                       {
+                                           "id":  "alarm-spell-snowflake-intruder-winter-camp",
+                                           "title":  "Wizard\u0027s Alarm Spell Treats Every Snowflake as an Intruder",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "adventuring-party-40-casks-share-one-empty",
+                                           "title":  "Adventuring Party Hauls 40 Casks Uphill, Paid One Empty Cask",
+                                           "date":  "2026-12-10"
+                                       },
+                                       {
+                                           "id":  "white-dragon-wyrmling-winter-camp-cave",
+                                           "title":  "White Dragon Wyrmling Was the Snowdrift in Party\u0027s Winter Cave",
+                                           "date":  "2026-12-07"
+                                       },
+                                       {
+                                           "id":  "adventuring-party-scenic-route-yule-caravan-spring",
+                                           "title":  "Adventuring Party Takes Scenic Route; Yule Gifts Due in Spring",
+                                           "date":  "2026-12-03"
+                                       },
+                                       {
+                                           "id":  "silent-image-campfire-bard-kindlewood-freeze",
+                                           "title":  "Bard\u0027s Silent Image Campfire Looks Great, Warms No One",
+                                           "date":  "2026-12-01"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "the Sembian Concord",
                       "short":  "the Concord",
                       "type":  "institution",
@@ -2396,40 +2430,6 @@
                                    ]
                   },
                   {
-                      "name":  "the Rimeback Pass",
-                      "short":  "the Rimeback",
-                      "type":  "place",
-                      "blurb":  "The mountain pass north of Brindlemoor that carries the town\u0027s winter salt, lamp oil, and flour, with a stone toll house at its foot.",
-                      "appearances":  9,
-                      "articles":  [
-                                       {
-                                           "id":  "adventuring-party-40-casks-share-one-empty",
-                                           "title":  "Adventuring Party Hauls 40 Casks Uphill, Paid One Empty Cask",
-                                           "date":  "2026-12-10"
-                                       },
-                                       {
-                                           "id":  "white-dragon-wyrmling-winter-camp-cave",
-                                           "title":  "White Dragon Wyrmling Was the Snowdrift in Party\u0027s Winter Cave",
-                                           "date":  "2026-12-07"
-                                       },
-                                       {
-                                           "id":  "adventuring-party-scenic-route-yule-caravan-spring",
-                                           "title":  "Adventuring Party Takes Scenic Route; Yule Gifts Due in Spring",
-                                           "date":  "2026-12-03"
-                                       },
-                                       {
-                                           "id":  "silent-image-campfire-bard-kindlewood-freeze",
-                                           "title":  "Bard\u0027s Silent Image Campfire Looks Great, Warms No One",
-                                           "date":  "2026-12-01"
-                                       },
-                                       {
-                                           "id":  "party-winter-inn-rent-doubles-day-82",
-                                           "title":  "Adventuring Party\u0027s Winter Rent Doubles; Hoard Gone by Day 82",
-                                           "date":  "2026-11-30"
-                                       }
-                                   ]
-                  },
-                  {
                       "name":  "the Truthscroll",
                       "short":  "the Truthscroll",
                       "type":  "product",
@@ -2494,6 +2494,40 @@
                                            "id":  "airline-buyout-union-pushback-apollyon-easywyvern",
                                            "title":  "5.7B-Gold Wyvern Airline Buyout Hits Union Turbulence",
                                            "date":  "2026-10-16"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Duke Osgar Wendmoor of Varnholt",
+                      "short":  "Duke Wendmoor",
+                      "type":  "person",
+                      "blurb":  "A Varnholt duke traveling to Brindlemoor\u0027s Grand Feast with eleven courtiers and nineteen trunks, one of which is shoes.",
+                      "appearances":  8,
+                      "articles":  [
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "hat-of-disguise-yule-ball-three-dukes",
+                                           "title":  "Hat of Disguise Yule Crash: Three Heroes Pick the Same Duke",
+                                           "date":  "2026-12-08"
+                                       },
+                                       {
+                                           "id":  "hippogriff-tariff-varnholt-customs-front-half",
+                                           "title":  "Hippogriff Tariff: Varnholt Taxes Only the Front Half",
+                                           "date":  "2026-11-30"
+                                       },
+                                       {
+                                           "id":  "healing-potions-hangover-temple-queue-last-round",
+                                           "title":  "Party Uses Healing Potions on Hangovers, Waits in Temple Queue",
+                                           "date":  "2026-11-28"
+                                       },
+                                       {
+                                           "id":  "music-box-yule-gift-adventuring-party-ambushed",
+                                           "title":  "Yule Music Box Won\u0027t Stop; Couriers Ambushed for 9 Days",
+                                           "date":  "2026-11-28"
                                        }
                                    ]
                   },
@@ -2698,40 +2732,6 @@
                                            "id":  "sanctions-waiver-damara-oil-tariffs-donwald",
                                            "title":  "Donwald\u0027s Sanctions Waiver Spares Damara Oil Tariffs",
                                            "date":  "2026-10-18"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "Duke Osgar Wendmoor of Varnholt",
-                      "short":  "Duke Wendmoor",
-                      "type":  "person",
-                      "blurb":  "A Varnholt duke traveling to Brindlemoor\u0027s Grand Feast with eleven courtiers and nineteen trunks, one of which is shoes.",
-                      "appearances":  7,
-                      "articles":  [
-                                       {
-                                           "id":  "hat-of-disguise-yule-ball-three-dukes",
-                                           "title":  "Hat of Disguise Yule Crash: Three Heroes Pick the Same Duke",
-                                           "date":  "2026-12-08"
-                                       },
-                                       {
-                                           "id":  "hippogriff-tariff-varnholt-customs-front-half",
-                                           "title":  "Hippogriff Tariff: Varnholt Taxes Only the Front Half",
-                                           "date":  "2026-11-30"
-                                       },
-                                       {
-                                           "id":  "healing-potions-hangover-temple-queue-last-round",
-                                           "title":  "Party Uses Healing Potions on Hangovers, Waits in Temple Queue",
-                                           "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "music-box-yule-gift-adventuring-party-ambushed",
-                                           "title":  "Yule Music Box Won\u0027t Stop; Couriers Ambushed for 9 Days",
-                                           "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "feast-bill-6100-gp-plumbrook-strong-year",
-                                           "title":  "Halfling\u0027s Feast for 2,000 Bills 6,100 gp on a 900 gp Budget",
-                                           "date":  "2026-11-27"
                                        }
                                    ]
                   },
@@ -3790,6 +3790,40 @@
                                    ]
                   },
                   {
+                      "name":  "Greymere",
+                      "short":  "Greymere",
+                      "type":  "place",
+                      "blurb":  "A duchy nine days\u0027 road from Varnholt through the Gallowfen woods, locked in a feud with Varnholt\u0027s Duke Wendmoor over a fishing weir and a remark about a hat.",
+                      "appearances":  5,
+                      "articles":  [
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "hat-of-disguise-yule-ball-three-dukes",
+                                           "title":  "Hat of Disguise Yule Crash: Three Heroes Pick the Same Duke",
+                                           "date":  "2026-12-08"
+                                       },
+                                       {
+                                           "id":  "immovable-rod-yule-tree-stand-brassbuckle",
+                                           "title":  "Immovable Rod Yule Tree Stand Works; Tree Can\u0027t Come Down",
+                                           "date":  "2026-12-04"
+                                       },
+                                       {
+                                           "id":  "hippogriff-tariff-varnholt-customs-front-half",
+                                           "title":  "Hippogriff Tariff: Varnholt Taxes Only the Front Half",
+                                           "date":  "2026-11-30"
+                                       },
+                                       {
+                                           "id":  "music-box-yule-gift-adventuring-party-ambushed",
+                                           "title":  "Yule Music Box Won\u0027t Stop; Couriers Ambushed for 9 Days",
+                                           "date":  "2026-11-28"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "Guildmaster Elon Muskrat",
                       "short":  "Muskrat",
                       "type":  "person",
@@ -4382,31 +4416,31 @@
                                    ]
                   },
                   {
-                      "name":  "Greymere",
-                      "short":  "Greymere",
-                      "type":  "place",
-                      "blurb":  "A duchy nine days\u0027 road from Varnholt through the Gallowfen woods, locked in a feud with Varnholt\u0027s Duke Wendmoor over a fishing weir and a remark about a hat.",
+                      "name":  "Duke Aldous Thistlewick of Greymere",
+                      "short":  "Thistlewick",
+                      "type":  "person",
+                      "blurb":  "The duke of Greymere and Duke Wendmoor\u0027s rival of eleven years, now the owner of a music box that only plays with the lid shut.",
                       "appearances":  4,
                       "articles":  [
                                        {
-                                           "id":  "hat-of-disguise-yule-ball-three-dukes",
-                                           "title":  "Hat of Disguise Yule Crash: Three Heroes Pick the Same Duke",
-                                           "date":  "2026-12-08"
-                                       },
-                                       {
-                                           "id":  "immovable-rod-yule-tree-stand-brassbuckle",
-                                           "title":  "Immovable Rod Yule Tree Stand Works; Tree Can\u0027t Come Down",
-                                           "date":  "2026-12-04"
-                                       },
-                                       {
-                                           "id":  "hippogriff-tariff-varnholt-customs-front-half",
-                                           "title":  "Hippogriff Tariff: Varnholt Taxes Only the Front Half",
-                                           "date":  "2026-11-30"
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
                                        },
                                        {
                                            "id":  "music-box-yule-gift-adventuring-party-ambushed",
                                            "title":  "Yule Music Box Won\u0027t Stop; Couriers Ambushed for 9 Days",
                                            "date":  "2026-11-28"
+                                       },
+                                       {
+                                           "id":  "cloaker-recall-12000-winter-cloaks-thistlewick",
+                                           "title":  "Cloaker Recall: 12,000 Winter Cloaks Found Alive",
+                                           "date":  "2026-10-30"
+                                       },
+                                       {
+                                           "id":  "bird-flu-evergreen-reach-dairy-cows-wendell",
+                                           "title":  "Bird Flu Jumps to Evergreen Reach Cows; Soup Advised",
+                                           "date":  "2026-10-13"
                                        }
                                    ]
                   },
@@ -5039,30 +5073,6 @@
                                            "id":  "state-visit-red-carpet-emperor-shi-donwald-senators",
                                            "title":  "Red-Carpet State Visit Leaves Red Oliphants Fuming",
                                            "date":  "2026-10-18"
-                                       }
-                                   ]
-                  },
-                  {
-                      "name":  "Duke Aldous Thistlewick of Greymere",
-                      "short":  "Thistlewick",
-                      "type":  "person",
-                      "blurb":  "The duke of Greymere and Duke Wendmoor\u0027s rival of eleven years, now the owner of a music box that only plays with the lid shut.",
-                      "appearances":  3,
-                      "articles":  [
-                                       {
-                                           "id":  "music-box-yule-gift-adventuring-party-ambushed",
-                                           "title":  "Yule Music Box Won\u0027t Stop; Couriers Ambushed for 9 Days",
-                                           "date":  "2026-11-28"
-                                       },
-                                       {
-                                           "id":  "cloaker-recall-12000-winter-cloaks-thistlewick",
-                                           "title":  "Cloaker Recall: 12,000 Winter Cloaks Found Alive",
-                                           "date":  "2026-10-30"
-                                       },
-                                       {
-                                           "id":  "bird-flu-evergreen-reach-dairy-cows-wendell",
-                                           "title":  "Bird Flu Jumps to Evergreen Reach Cows; Soup Advised",
-                                           "date":  "2026-10-13"
                                        }
                                    ]
                   },
@@ -7164,6 +7174,25 @@
                                            "id":  "heroes-feast-1000-gp-party-dragon-out",
                                            "title":  "Party Spends 1,000 gp on Heroes\u0027 Feast; Dragon Was Out",
                                            "date":  "2026-11-23"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Pudding",
+                      "short":  "Pudding",
+                      "type":  "creature",
+                      "blurb":  "A dairy goat who attended a Tanner\u0027s Row rally because her owner could not find a sitter. She said \u0027baa\u0027, and 900 voters agreed.",
+                      "appearances":  2,
+                      "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
+                                       },
+                                       {
+                                           "id":  "bard-suggestion-spell-900-voters-goat-rally",
+                                           "title":  "Bard\u0027s Suggestion Spell Makes 900 Voters Agree With a Goat",
+                                           "date":  "2026-11-19"
                                        }
                                    ]
                   },
@@ -9538,6 +9567,20 @@
                                    ]
                   },
                   {
+                      "name":  "Gerda Grannoch",
+                      "short":  "Grannoch",
+                      "type":  "person",
+                      "blurb":  "Barbarian of the Rusted Buckle Company, whose 212-stomp Varnholt Reel counted as 70 declarations of war under Greymere protocol.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "Glimmerfen Lantern Rest",
                       "short":  "the Lantern Rest",
                       "type":  "place",
@@ -11302,20 +11345,6 @@
                                    ]
                   },
                   {
-                      "name":  "Pudding",
-                      "short":  "Pudding",
-                      "type":  "creature",
-                      "blurb":  "A dairy goat who attended a Tanner\u0027s Row rally because her owner could not find a sitter. She said \u0027baa\u0027, and 900 voters agreed.",
-                      "appearances":  1,
-                      "articles":  [
-                                       {
-                                           "id":  "bard-suggestion-spell-900-voters-goat-rally",
-                                           "title":  "Bard\u0027s Suggestion Spell Makes 900 Voters Agree With a Goat",
-                                           "date":  "2026-11-19"
-                                       }
-                                   ]
-                  },
-                  {
                       "name":  "Pyrotorch Grimoire",
                       "short":  "Pyrotorch",
                       "type":  "product",
@@ -11508,6 +11537,20 @@
                                            "id":  "city-workers-strike-vote-portmantle-93-percent",
                                            "title":  "Portmantle City Workers Vote 93% to Strike",
                                            "date":  "2026-10-22"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "Sabeth Brightfiddle",
+                      "short":  "Brightfiddle",
+                      "type":  "person",
+                      "blurb":  "Leader of the Frostlark Carolers. Writes verses faster than anyone can pay her to stop.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
                                        }
                                    ]
                   },
@@ -12548,6 +12591,20 @@
                                    ]
                   },
                   {
+                      "name":  "the Frostlark Carolers",
+                      "short":  "the Frostlarks",
+                      "type":  "organization",
+                      "blurb":  "A Brindlemoor caroling troupe that charges 2 copper a verse and has stretched one four-verse carol to thirty-one.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "bards-yule-carols-2-copper-verse-pudding",
+                                           "title":  "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+                                           "date":  "2026-12-12"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "the Gallowfen",
                       "short":  "the Gallowfen",
                       "type":  "place",
@@ -12684,6 +12741,20 @@
                                            "id":  "city-workers-strike-corvallow-240-library",
                                            "title":  "Corvallow City Strike: 240 Walk Out, Library Left to Gargoyle",
                                            "date":  "2026-10-16"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "the Greymere Articles of Hospitality",
+                      "short":  "the Articles of Hospitality",
+                      "type":  "item",
+                      "blurb":  "Greymere\u0027s court etiquette code, older than the weir and longer, under which three stomps before the duke declare formal hostilities.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
                                        }
                                    ]
                   },
@@ -13458,6 +13529,20 @@
                                    ]
                   },
                   {
+                      "name":  "the Rusted Buckle Company",
+                      "short":  "the Rusted Buckle Company",
+                      "type":  "organization",
+                      "blurb":  "A four-member adventuring party invited as honor guard to Duke Wendmoor\u0027s Yule ball, who came in armor because armor is what they own.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
+                                       }
+                                   ]
+                  },
+                  {
                       "name":  "the Sea of Moving Ice",
                       "short":  "the Sea of Moving Ice",
                       "type":  "place",
@@ -14014,6 +14099,20 @@
                                            "id":  "robotaxi-school-zone-speeding-probe-teslarc-muskrat",
                                            "title":  "Robotaxi School-Zone Probe Hits 1,000 Teslarc Coaches",
                                            "date":  "2026-10-13"
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "the Weir Accord",
+                      "short":  "the Weir Accord",
+                      "type":  "event",
+                      "blurb":  "A nine-page treaty meant to end the eleven-year fishing weir feud between Varnholt and Greymere. It does not address the hat.",
+                      "appearances":  1,
+                      "articles":  [
+                                       {
+                                           "id":  "barbarian-yule-ball-dance-ends-weir-treaty",
+                                           "title":  "Barbarian\u0027s Yule Ball Dance Ends Treaty; Party Wore Armor",
+                                           "date":  "2026-12-12"
                                        }
                                    ]
                   },

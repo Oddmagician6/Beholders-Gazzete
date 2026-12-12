@@ -12065,6 +12065,142 @@
         "rumor": "I heard there's still a pit patch on that robe, and whoever wears it next can make the whole inn disappear down a hole."
       },
       "fiction": true
+    },
+    {
+      "id": "alarm-spell-snowflake-intruder-winter-camp",
+      "title": "Wizard's Alarm Spell Treats Every Snowflake as an Intruder",
+      "category": "Technology",
+      "author": "Nyx Spindlecoil",
+      "date": "2026-12-12",
+      "excerpt": "The Thin Blanket Company's wizard cast Alarm over its winter camp. Then it snowed. The spell counted each flake as an intruder and rang until dawn.",
+      "social": "A wizard cast Alarm over a snowy winter camp so the party could sleep safely. Then it started snowing. The spell rang for every single flake, and the bard stopped counting at 6,212. Your wizard sets the ward and the snow starts falling. What do you say?",
+      "content": "<p>Okay. OKAY. Last night the wizard of the Thin Blanket Company cast the Alarm spell over our winter camp in the Rimeback Pass, and it worked perfectly. It caught every intruder that entered the camp, and every intruder was a snowflake. It snowed from the second watch until dawn.</p>\n\n<p>Some context, because I am partly to blame and I want the credit. Regular Alarm only notices creatures, which is fine if your threats are wolves and terrible if your threats are, say, a cursed hat. So I helped Maelis Dunthorpe, our wizard, flash a new firmware glyph onto her casting: sensitivity set to \"anything at all, of any size.\" Zero runic latency and instant detection! You can probably see where this is going. I could not.</p>\n\n<p>The first ping came at a quarter past midnight. One snowflake landed on the fighter's bedroll and the camp filled with the sound of a hand bell. A second flake followed, then a few thousand more. The bell lasts ten seconds a ring, and the flakes came faster than that, so by one o'clock the rings had fused into a single endless clang, like sleeping inside a temple belfry during a wedding that never ends.</p>\n\n<p>Our bard, Tobin Reedcastle, kept a tally on the inside of his cloak until he ran out of cloak. He stopped at 6,212. \"I'd like it noted that the spell did not miss one,\" he said at breakfast, with his eyes closed. \"Not one flake. I respect it. I want to bury it in the snow it reported.\"</p>\n\n<p>Maelis tried to dismiss the ward around two. Dismissing it meant walking to the edge of the cube, and walking there meant brushing snow off the tent, which the spell logged as more snow arriving. She says the bell rang louder out of spite. I say it rang at exactly the volume I specified, which was \"maximum.\"</p>\n\n<p>My familiar, Byte, slept through all of it under my hat and woke up to announce, \"Alarm Pro: because every flake could be the one.\" Nobody laughed. The ranger threw a boot at the hat.</p>\n\n<p>The real victory was that no wolves came near us all night. The ranger says no living thing would come within a mile of that noise, so technically our security was perfect. (We had a <a href=\"/a/alarm-spell-raccoon-brass-kettle-long-rest\">similar raccoon problem with Alarm</a> last month, and I maintain that 31 false alarms was a warm-up.) Brother Tumbleberry will tell you we should simply sleep outdoors and touch grass. The grass is under three feet of snow, Wendell, and it set off the ward too.</p>\n\n<p>Rating: four out of five beholder eyes. It did exactly what I told it to, which is the problem, and the version two patch notes will mention weather.</p>\n\n<p>Damage Report: Hours slept, whole party: 0. Snowflakes reported: 6,212 and counting. Boots thrown at my familiar: 1. Eyebrows: frosted, but present.</p>\n\n<p><em>— Nyx (they/them). Damage Report below.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Bell in the Snow",
+          "text": "A mountain inn's warding bell has rung nonstop since the first snowfall, and no guest has slept in three nights. The innkeeper will pay the party to find the old ward stone buried somewhere under the drifts and quiet it before the pass closes and her winter trade walks out the door."
+        },
+        "npc": {
+          "name": "Hesper Vandry",
+          "role": "Innkeeper of a pass inn",
+          "want": "She wants the bell silenced without paying the hedge wizard who sold her the ward.",
+          "secret": "She asked the wizard to make the ward catch anything at all, because last winter a thief climbed in through the chimney.",
+          "race": "dwarf",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Drifted Lantern",
+          "text": "A stone inn halfway up a snowbound pass, where an Alarm ward rings every time a flake falls. The guests sleep in the cellar with wool in their ears, and something used the noise to dig its way into the woodshed.",
+          "tavern": true
+        },
+        "rumor": "They say the bell up at the pass only stops ringing when a winter wolf walks into the yard, because then the snow stops landing on anything."
+      },
+      "fiction": true
+    },
+    {
+      "id": "barbarian-yule-ball-dance-ends-weir-treaty",
+      "title": "Barbarian's Yule Ball Dance Ends Treaty; Party Wore Armor",
+      "category": "Politics",
+      "author": "Ottoline Vex",
+      "date": "2026-12-12",
+      "excerpt": "An adventuring party came to the duke's Yule ball in armor, the only clothes they own. Their barbarian danced. The treaty did not survive the second verse.",
+      "social": "Duke Wendmoor's Yule ball was meant to end an eleven-year feud over a fishing weir. Then an adventuring party arrived in the only clothes they own, which was armor. Their barbarian stomped 212 times during the reel, and in Greymere three stomps is a declaration of war. What does your character wear to a ball?",
+      "content": "<p>A treaty ending the eleven-year feud between Varnholt and Greymere collapsed on Thursday night at Duke Osgar Wendmoor's Yule ball, about forty minutes before signing, after a barbarian from an invited adventuring party danced. The party, the Rusted Buckle Company, had been asked to attend as honor guard. The invitation said \"formal dress.\" The company owns armor.</p>\n\n<p>I was in the gallery. I am always in the gallery. I will describe the order of business, because nobody else in that hall was following it.</p>\n\n<p>The Weir Accord was due to be signed at the stroke of ten. It runs nine pages and settles the matter of the fishing weir. It does not settle the remark about the hat; that was tabled for a later session, as it has been since the feud began. Duke Wendmoor gave the opening address. It ran longer than the treaty. The lady from Greymere, Duke Aldous Thistlewick, sat through it holding a music box with the lid shut, which some readers will recall from <a href=\"/a/music-box-yule-gift-adventuring-party-ambushed\">last Yule's gift exchange</a>.</p>\n\n<p>The gentleman from Greymere, I should say. I have checked my notes. He would want that corrected, and so would I.</p>\n\n<p>The Rusted Buckle Company entered at half past eight in full kit. The fighter wore plate and clanked through the receiving line. The rogue wore studded leather with a sprig of holly through one buckle, which the Varnholt steward accepted as a gesture. The wizard came in his only robe, which has a scorch on the left sleeve from what he calls \"a misunderstanding with a brazier.\" The barbarian, Gerda Grannoch, wore half plate and a wolf pelt. I am told the pelt was her formal one.</p>\n\n<p>At nine the musicians struck up the Varnholt Reel. Grannoch was asked to dance by a junior courtier who has since resigned. She accepted, by her account, \"with my whole heart and both boots.\" She stomped 212 times over four verses. I counted. Counting is a herald's job.</p>\n\n<p>Under the Greymere Articles of Hospitality, which are older than the weir and considerably longer, a guest who stomps three times before the duke has declared formal hostilities. Duke Thistlewick's chancellor read the clause aloud between the second and third verses. Nobody stopped the music. Grannoch, in her defense, could not hear him over herself.</p>\n\n<p>\"I wasn't angry,\" Grannoch told me afterward. \"That's just how the dance goes where I'm from. If I'd been raging, you'd know. The ceiling would know.\" A courtier who asked not to be named because they were not authorized to be awake confirmed that the chandelier is still attached.</p>\n\n<p>Thistlewick withdrew from the treaty at a quarter past nine, citing 70 separate declarations of war. He had his chancellor round down out of courtesy. Duke Wendmoor called the barbarian \"the loud one\" in his reply and asked the fighter to stop leaning on the buffet, which was bending.</p>\n\n<p>For the record, this session's tally on the Weir Accord stands at Promises Made, fourteen, and Promises Kept, one: the one about serving mulled wine, which they did. Talks resume after Yule. A motion to forbid dancing at the next round passed on a voice vote. Nobody read it.</p>\n\n<p><em>— O.V., from the gallery</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Dress Code: Formal",
+          "text": "Two feuding lords will sign a peace treaty at a winter ball, and the party is invited as honor guard on the condition that they arrive properly dressed and nobody dances. A rival's dance master wants the treaty dead and plans to goad the party's loudest member onto the floor. If the treaty fails, the river weir goes back to being fought over with crossbows."
+        },
+        "npc": {
+          "name": "Selwyn Marrow",
+          "role": "Dance Master to the Duke",
+          "want": "He wants the treaty to fail so his lord keeps the weir and he keeps his post.",
+          "secret": "He has bribed the musicians to play the one reel with a mandatory stomping chorus, and he owns a Hat of Disguise to slip into the receiving line twice.",
+          "race": "elf",
+          "gender": "male",
+          "kind": "noble"
+        },
+        "location": {
+          "name": "The Lanternfall Ballroom",
+          "text": "A long hall with a sprung oak floor that amplifies every footstep tenfold. The chandelier is hung from a single chain the steward has asked everyone not to mention.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the tailor on Wick Lane will sell you Glamoured Studded Leather that looks like a ball gown, but it only looks like one until you sit down."
+      },
+      "fiction": true
+    },
+    {
+      "id": "bards-yule-carols-2-copper-verse-pudding",
+      "title": "Bards Charge 2 Copper a Verse for Yule Carols, Paid in Pudding",
+      "category": "Events",
+      "author": "Skritch Mudwhistle",
+      "date": "2026-12-12",
+      "excerpt": "Brindlemoor's bards went door to door on caroling night charging 2 copper a verse for Yule carols. Most of Tanner's Row paid in plum pudding. Allegedly.",
+      "social": "Caroling night came to Brindlemoor, and the bards charged 2 copper a verse. A carol that had four verses last year has thirty-one now. By midnight the Frostlark Carolers were dragging 187 plum puddings home on a sled. Would you pay by the verse, or hand over the pudding and close the door?",
+      "content": "<p>At roughly the seventh bell of evening on Friday, caroling night opened in Brindlemoor, and the town's bards allegedly went door to door charging 2 copper a verse for Yule carols. Most households paid in plum pudding. By midnight the Frostlark Carolers had collected 187 puddings, 9 copper, and one button, according to their own tally, which they sang.</p>\n\n<p>Caroling is one night on Feastwarden Odo Plumbrook's 25-day <a href=\"/a/halfling-yule-festival-minus-5200-plumbrook\">Yuletide in Brindlemoor</a>, which he started planning 5,200 gp in the hole. Plumbrook says caroling night costs the town nothing. \"The bards pay themselves,\" he told me. \"In pudding. Everybody wins, except possibly the bards.\"</p>\n\n<p>Trouble allegedly began on Tanner's Row, where troupe leader Sabeth Brightfiddle announced \"Deck the Keep,\" a carol with four verses last year and thirty-one this year. \"We charge by the verse,\" said Brightfiddle, who was holding a lute and, for a while, my notebook. \"We didn't make the rules. We made the verses.\"</p>\n\n<p>\"They got to verse nineteen and the dragon in the song still hadn't shown up,\" said Corbin Ashlow, who had been shoveling the same square of snow for an hour to look busy. \"I gave them a pudding to skip to the end. They took the pudding and sang verse twenty.\"</p>\n\n<p>Over on Fish Street, Edda Fallowfield offered 4 copper for the carolers to stop. Brightfiddle told her that was the going rate for an encore, and they sang the whole thing again. A wizard two doors down cast Silence over his own doorstep. The Frostlarks finished the carol in mime and charged him mime rates, which are allegedly higher.</p>\n\n<p>The troupe's tenor carries a silver tuning fork. It is very shiny. If you tap it on a lamp post it goes \"mmmmm\" for a long time, and I know this because I tapped it eleven times. Anyway.</p>\n\n<p>The puddings rode on a borrowed sled, which gave out on Chapel Lane somewhere around pudding 190. While the bards argued about who had to carry the rest, Pudding, the dairy goat from the Tanner's Row rally, allegedly ate four puddings off the back. Her owner declined to comment beyond \"she's had a big year.\"</p>\n\n<p>City Watch scanner chatter logged 14 noise complaints by midnight, three of them from other bards who said the Frostlarks were working their streets. \"We are aware of the verses,\" said Reeve Fennick. The Watch allegedly asked for a cap of ten verses per door. Brightfiddle asked whether the cap would be paid in pudding, and the sergeant went home.</p>\n\n<p>Hollis Delvewright, who covers dungeons and once told me caroling is \"beneath the beat,\" was seen on Tanner's Row paying 2 copper for verse six. He requested verse six again. That's an encore, Hollis. That's 4 copper.</p>\n\n<p>The Frostlarks plan a second caroling night on the 19th and say they'll take coin, pudding, or, in Brightfiddle's words, \"honestly, a cart.\"</p>\n\n<p><em>— Skritch, on the beat (allegedly)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Thirty-Second Verse",
+          "text": "A troupe of carolers has camped on the doorstep of a miserly moneylender and will not leave until he pays for every verse of a carol that keeps getting longer. The moneylender hires the party to end it before dawn, while the carolers offer the party a cut of the pudding to stand guard. The town council just wants the street quiet before the Yule Market opens."
+        },
+        "npc": {
+          "name": "Marla Corlaine",
+          "role": "Leader of a caroling troupe",
+          "want": "She wants enough coin from one caroling season to buy her troupe a proper wagon.",
+          "secret": "She has been writing the new verses on the spot and has no idea how the carol ends.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Pudding Sled",
+          "text": "A borrowed toboggan stacked with nearly two hundred plum puddings, abandoned at the bottom of a steep lane. Anyone who stands near it for long is followed by a hungry goat (use the commoner's stats for the troupe if a scuffle breaks out).",
+          "tavern": false
+        },
+        "rumor": "My cousin says the carolers don't know the last verse because there isn't one, and if you pay them to finish, they just keep going until spring."
+      },
+      "fiction": true
+    },
+    {
+      "id": "ranger-forages-violet-fungus-winter-supper",
+      "title": "Ranger Forages Violet Fungus for Supper. Supper Fights Back.",
+      "category": "Health",
+      "author": "Brother Wendell Tumbleberry",
+      "date": "2026-12-12",
+      "excerpt": "Friends, a ranger foraged a violet fungus for her party's winter supper on Thursday. It lashed all four of them from the stew pot. Please buy mushrooms.",
+      "social": "A ranger told her party she would forage supper so they could save their trail rations. She came back with a violet fungus and put it in the pot. It climbed out. All four went to the clinic with welts. What does your character say when the ranger offers seconds?",
+      "content": "<p>Friends, a ranger who insisted on foraging her party's winter supper served them a violet fungus on Thursday night, and the violet fungus did not agree to be supper. All four members of the Wild Larder Company were treated at my clinic for rotting welts from its tendrils. The stew is still at large in a ditch off the Gorsewick road.</p>\n\n<p>The ranger, a cheerful half-elf named Wren Ashbourne, told me she had \"foraged in these woods for eleven winters\" and wanted to save the party's trail rations for the pass. She found the fungus under a fallen oak, a tall purple thing about the height of a dwarf. \"It was standing very still,\" she said. \"I took that as a good sign.\" Friends, it is never a good sign when a mushroom is standing.</p>\n\n<p>She hauled it back to camp in a sack, which she told me \"wriggled the normal amount.\" The party's fighter, Doran Pell, chopped it into the pot with leeks. The pieces did not stay chopped. By the time the water boiled, the fungus had pulled itself together, climbed over the rim, and given everyone at the fire a firm lashing on the forearms. The wizard set her bedroll alight trying to flambé it, which helped nobody, least of all the bedroll.</p>\n\n<p>The old herbals have a rule for this, and it is short: if it moves, call it a neighbor and leave it be. Hesper Quarle, who runs the honest herbalist's stall on Market Lane, actually counted. Of 140 \"edible finds\" brought to her stall by adventurers this autumn, she says 61 were poisonous, 23 were shriekers, and 9 tried to leave. \"The ones that try to leave,\" she said, \"you let leave.\" Some of you will remember the <a href=\"/a/shrieker-mushrooms-tanners-row-sleepless-wendell\">sack of shriekers in a Tanner's Row cellar</a> last month. I remember it every night around two in the morning.</p>\n\n<p>Ranger Ashbourne has been very gracious about all this. She has also asked me twice whether the welts mean the fungus was \"just underripe.\" Wren, it was ripe enough to fight. The Wild Larder Company now carries a written rule, signed by all four, that the ranger may forage berries and firewood, and anything with a pulse goes back where it was found.</p>\n\n<p>A word to my friend Nyx, who sent over a crystal charm this week that \"identifies any mushroom from a sketch.\" Nyx, the charm told Doran Pell his own boot was a morel. Go outside, Nyx. Look at a real mushroom. From a distance.</p>\n\n<p>For the welts: clean them, wrap them, and rest two full nights. For supper, friends, a mushroom-and-barley soup made with mushrooms from the market stall, the kind that hold still. Brown them in butter, add thyme and a little sherry, and let it simmer while you think about your choices.</p>\n\n<p><em>Rest well, friends. — Brother Wendell</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Supper Is Still Out There",
+          "text": "A forager's camp stew crawled into the woods and is now lashing travelers on the road at dusk. A cart driver who lost two mules to the scare will pay 30 gp to anyone who brings back the pot, which he says was his grandmother's. Run it as two or three violet fungi and a shrieker that warns them."
+        },
+        "npc": {
+          "name": "Wren Ashbourne",
+          "role": "Overconfident Party Forager",
+          "want": "She wants to prove she can still feed a party off the land before anyone takes her foraging privileges away for good.",
+          "secret": "She knew the fungus moved and thought it was fresher that way.",
+          "race": "elf",
+          "gender": "female",
+          "kind": "adventurer"
+        },
+        "location": {
+          "name": "The Fallen Oak Hollow",
+          "text": "A ring of purple growths stands beneath a toppled oak a half day off the road. Every morning one of them is standing somewhere slightly different.",
+          "tavern": false
+        },
+        "rumor": "They say the purple ones taste fine if you can get them to stop slapping you first."
+      },
+      "fiction": true
     }
   ]
 }
