@@ -741,6 +741,34 @@
       "hashtags": "#YuleMarket #Ashenfold #Brackwater #TurnipDiplomacy",
       "publishAt": "2026-12-11T02:30:00Z",
       "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "yule-dinner-35-gp-wizard-toast-bramblecote",
+      "release_tag": "reel-stage-dec11-wizard-toast-ig-20261211",
+      "hashtags": "#BramblecoteInn #YuleDinner #RattlepanCompany #WizardToast",
+      "publishAt": "2026-12-13T17:00:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "giant-elk-yule-sleigh-shares-ninth-lantern",
+      "release_tag": "reel-stage-dec11-elk-shares-ig-20261211",
+      "hashtags": "#NinthLantern #GiantElk #FatherYule #YuleMarket",
+      "publishAt": "2026-12-13T20:00:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "snowball-fight-adventuring-party-surrenders-children",
+      "release_tag": "reel-stage-dec11-cocoa-treaty-ig-20261211",
+      "hashtags": "#FishStreet #SnowballFight #BentPikeCompany #CocoaTreaty",
+      "publishAt": "2026-12-13T23:00:00Z",
+      "custom_artwork_confirmed": true
+    },
+    {
+      "article_id": "robe-useful-items-yule-rowboat-patch-feud",
+      "release_tag": "reel-stage-dec11-rowboat-booth-ig-20261211",
+      "hashtags": "#RobeOfUsefulItems #CopperwickCompany #DrowsyHeron #RowboatBooth",
+      "publishAt": "2026-12-14T02:00:00Z",
+      "custom_artwork_confirmed": true
     }
   ]
 }
