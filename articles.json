@@ -12201,6 +12201,142 @@
         "rumor": "They say the purple ones taste fine if you can get them to stop slapping you first."
       },
       "fiction": true
+    },
+    {
+      "id": "plus-1-longsword-scarf-yule-market-change",
+      "title": "+1 Longsword Buys a 4 sp Scarf; Yule Market Can't Make Change",
+      "category": "Economy",
+      "author": "Barnaby Tallowmere",
+      "date": "2026-12-13",
+      "excerpt": "A party paid for a 4 sp scarf at the Yule Market with a +1 longsword. The knitter owed 499 gp 6 sp in change and had 11 gp 7 sp. I did the sums.",
+      "social": "A party went Yule shopping with nothing but dungeon loot. Their fighter paid for a 4 sp scarf with a +1 longsword. The knitter had 11 gp 7 sp in her cashbox and owed 499 gp 6 sp in change. By closing, nine stalls had chipped in and the party owned a goat. What would your character have handed over for that scarf?",
+      "content": "<p>An adventuring party paid for a 4 silver scarf at the Brindlemoor Yule Market on Friday with a +1 longsword, and the knitter could not make change. Mother Ysolde Crane, who has sold scarves on the Town Green for 31 Yuletides, had 11 gp 7 sp in her cashbox. She owed the Gravelhart Company 499 gp 6 sp.</p>\n\n<p>The Gravelhart Company came up from the Undermaw on Thursday with a good haul and no coin, which is how most parties come up. They did their Yule shopping anyway. Their fighter, Tobin Rusk, wanted a red wool scarf for his mother. He reached for his purse, found a set of thieves' tools and a dead rat in it, and laid the sword on the counter instead. \"It's magic,\" he said. \"Keep the change.\"</p>\n\n<p>Mother Crane did not want to keep the change. She is honest, and she had read <a href=\"/a/adventuring-party-tips-bard-500-gp-pearl\">what happened to the bard who kept the pearl</a>. A sword of this kind fetches about 500 gp at the guild weighhouse when someone will buy it. On the Loaf Index, at 4 copper a loaf, the scarf is 10 loaves and the sword is 12,500. The change comes to 12,490 loaves. (I have checked this four times. I checked it a fifth time and had to lie down on a bale of mittens.)</p>\n\n<p>So the market tried to help. The chestnut roaster next door put in 6 gp. The mulled-wine stall gave 3 gp and a subscription. The goat man, who was not selling the goat, gave the goat. By sunset nine stalls had pooled 38 gp 2 sp, 140 scarves, 40 bags of chestnuts, the goat, and an IOU for 400 gp written on the back of a mitten pattern. I valued the chestnuts and goat at 5 gp 4 sp to make the sums come out. I am not proud of it. Mother Crane apologised for the IOU. Rusk apologised for the sword. Their wizard asked who was carrying the goat.</p>\n\n<p>The Yule Market has walked into the oldest problem in money. A magic item like this is worth a great deal and is useless for buying one scarf, because nobody at a stall holds 500 gp in small coin. In my trade we call this a liquidity problem. My aunt Marigold calls it \"why you take copper to market,\" and she takes it in a boot. Parties keep relearning it, as the <a href=\"/a/loot-split-dead-kingdoms-coin-iou-mudlark\">Mudlark Company did with three dead kingdoms' coin</a>.</p>\n\n<p>My colleague Sterling Vanmoor wrote yesterday that the market will sort itself out, and I suppose it has: Mother Crane now owns a +1 longsword, which she uses to cut yarn, and a party of four owns 140 scarves and a goat. Rusk's mother is getting her scarf, and, because nobody else will take it, the goat.</p>\n\n<p>Feastwarden Odo Plumbrook has asked the Gravelharts to do the rest of their Yule shopping in the Yule Market's change line, which does not exist yet. He says he is forming a committee.</p>\n\n<p>What this means for your pantry: if you are shopping at the Yule Market this week, bring coin. If you are a party, sell the loot first, and do it before the 14th, when the weighhouse closes for Yule.</p>\n\n<p><em>— B.T. (Loaf Index: see sidebar)</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Change for a Sword",
+          "text": "A market-stall knitter was paid with a magic longsword and now owes a party hundreds of gold in change she will never have, so she has quietly put the sword up for sale to fund it. A rival buyer wants the blade badly and cheaply, and the party has to settle the debt before the sword vanishes with the IOU still unpaid."
+        },
+        "npc": {
+          "name": "Ysolde Crane",
+          "role": "Market Scarf Knitter",
+          "want": "She wants to square her debt honestly before Yule so she can sleep.",
+          "secret": "She has grown fond of the sword and has started using it to chase off pickpockets at night.",
+          "race": "human",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Change Line",
+          "text": "A queue of rope posts on a winter market green where stallholders pool coin for customers who paid with treasure. Nobody staffs it, and the queue is already eleven parties long.",
+          "tavern": false
+        },
+        "rumor": "They say the old knitter on the Green took a magic sword for a scarf, and now every party in town is paying for mittens with daggers hoping she gives change."
+      },
+      "fiction": true
+    },
+    {
+      "id": "bard-snowed-in-mine-yule-singing-ban",
+      "title": "Bard Snowed In at Mine for Yule; Foreman Bans Singing",
+      "category": "Labor",
+      "author": "Brakka Stonesweat",
+      "date": "2026-12-13",
+      "excerpt": "An adventuring party got snowed in at the Coldseam with 22 miners for Yule. The foreman banned singing near the beams. The bard took it personally.",
+      "social": "An adventuring party went down the Coldseam silver mine to clear a gallery and got snowed in with 22 miners for six days of Yule. The foreman chalked a line on the floor. Past it, no singing. Their bard performed a 41 verse Yule ballad in mime. Bards, would you have stayed behind the chalk line?",
+      "content": "<p>Nobody sang at the Coldseam this Yule. Not even the bard.</p>\n\n<p>An adventuring party clearing the Coldseam silver mine got snowed in underground with 22 miners for six days of Yuletide. They held Yule down there, and the foreman banned singing anywhere near the support beams. The party's bard has taken this very personally.</p>\n\n<p>The party is the Second Verse Company, four of them, hired by the Honorable Company of Ore-Getters to clear the east gallery. That's the gallery that drops piercers on people, the one the Ore-Getters fixed last month <a href=\"/a/piercers-mine-guild-sends-hats-not-helmets\">by sending party hats</a>. The Company went in on a Friday. A drift came off the hill that night and buried the mine mouth behind them.</p>\n\n<p>Foreman Gudrun Pickhallow has worked the Coldseam thirty-one years. She took one look at the timbers and got out her chalk. \"Them beams are older than me and softer than my uncle,\" she said. \"Could be a loud noise brings them down. Could be a stomp. Could be a high note. I'm not finding out which.\" She drew a line across the floor fifty feet from the props. Past the line there's no singing and no whistling, and the lute stays in its case.</p>\n\n<p>The bard is Orrin Dapplewhit. He's a half-elf with a lute and very good hair. \"I have sung in a dragon's lair,\" he told me. \"I sang the dragon to sleep. Nobody chalked a line.\" He then called a grievance meeting about the ban and ran it for four hours, at a whisper.</p>\n\n<p>\"He kept stopping to say it was an outrage,\" said Tamsin Orewick, a cart-pusher. \"Very quietly. Like a kettle that's been told off.\"</p>\n\n<p>So they did Yule the miners' way. The Yule tree was a pick handle with three lamp hooks wired on. The stew had fourteen kinds of cave mushroom in it, plus one thing that turned out to be axle grease. Everybody got a candle stub in the gift swap. The cleric blessed the drinking water. It was the only drink. Dapplewhit performed his Yule ballad in mime. All forty-one verses. The miners called it the best mime they ever saw. He calls it the lowest night of his career, and he once played a goblin wedding.</p>\n\n<p>Here's the part nobody upstairs wants printed. Pickhallow asked the Ore-Getters for new timbers in spring. She asked again in autumn. Provost Ambrel Quillstone wrote back recommending \"a seasonally appropriate quiet celebration.\" That means they won't buy beams. A singing ban costs nothing and wood costs silver. Do the sums.</p>\n\n<p>And the Ore-Getters have docked all 22 miners for the six days as \"unscheduled festive downtime.\" That means they didn't pay them for being buried in the Ore-Getters' own mine.</p>\n\n<p>The Brindlemoor Shovellers' Lodge dug them out Thursday, on a hot lunch. The first thing Dapplewhit did at the mine mouth was sing. All forty-one verses, full voice. Up the hill, a snowbank let go and buried four shovellers to the hip.</p>\n\n<p>\"Told you,\" said Pickhallow.</p>\n\n<p><em>Solidarity. And stretch your back. — Brakka</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Behind the Chalk Line",
+          "text": "A snowdrift seals the party inside a silver mine with a dozen miners and a week of food. The old timbers groan at every loud noise, and something in the sealed lower gallery groans back. The shift boss wants everyone quiet until help comes; the miners want the party to find out what is answering."
+        },
+        "npc": {
+          "name": "Hessa Grimwold",
+          "role": "Shift boss of the deep gallery",
+          "want": "She wants every miner out alive without anyone so much as humming near the props.",
+          "secret": "She knows the groaning below is a gargoyle walled up by the last crew, and it wakes whenever someone casts thunderwave or raises their voice.",
+          "race": "dwarf",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Chalk Line Gallery",
+          "text": "A long silver gallery propped on timbers gone soft as cheese, with a chalk line across the floor that no miner will step over while talking. The candle stubs past the line are all burned down, as if someone keeps visiting.",
+          "tavern": false
+        },
+        "rumor": "My cousin swears the guild knew them beams were rotten in spring and sent the foreman a hymn book with the singing pages torn out."
+      },
+      "fiction": true
+    },
+    {
+      "id": "goblin-yule-embassy-gifts-stolen-ashenfold",
+      "title": "Goblin Envoys Bring Yule Gifts Stolen From Same Embassy",
+      "category": "International",
+      "author": "Grashka Ironjaw",
+      "date": "2026-12-13",
+      "excerpt": "Tundra goblins brought Ashenfold's Winter Embassy 14 Yule gifts. All 14 were stolen from the Winter Embassy. The envoy said thank you anyway.",
+      "social": "A goblin embassy came down off the tundra to give Ashenfold 14 Yule gifts. Every one of them came from the embassy it handed them to, doormat included. Now the goblins want a return gift worth 340 gold. Would you pay it?",
+      "content": "<p>A Yule embassy of tundra goblins arrived at Ashenfold's Winter Embassy on the Rimeback road yesterday carrying fourteen gifts. All fourteen goblin Yule gifts were stolen from the Winter Embassy. The embassy steward confirmed it against her own inventory, line by line, in the same order.</p>\n\n<p>The parley opened at noon. The goblin envoy, Gift-Bearer Nubbit Coldfinger of the Rimecrawl tribe, stood on a crate to reach the table. Envoy Halric Dunmere of Ashenfold offered his hand. Firm, two seconds, no hidden dagger detected. His signet ring was detected missing at a quarter past.</p>\n\n<p>The gifts came out one at a time. First a silver candelabra engraved with the Ashenfold heron. A wheel of cheese followed, the embassy pantry's chalk mark still on the rind. After that came a portrait of the Baron of Ashenfold, which Coldfinger presented as \"a picture of a man we found.\" The embassy's own Yule wreath came next, nail and all. Last was the doormat. It reads WELCOME TO ASHENFOLD. Coldfinger called it \"a sign of friendship, already written.\"</p>\n\n<p>\"Fourteen things went missing from this house since the first of the month,\" said Steward Agnes Pellow, who has kept the embassy's books for eleven winters. \"Fourteen things came back wrapped. I'd call that a return. They call it generosity. The wrapping paper is my good tablecloth.\"</p>\n\n<p>Dunmere accepted every gift, as protocol requires. Protocol was written by people who never expected to be handed their own spoons. \"Ashenfold is deeply moved by the gesture,\" he said, \"and by most of the cutlery.\" Coldfinger then asked for a return gift of equal value, as Yule custom allows. The embassy ledger puts the value of its own belongings at 340 gold. After buying a new doormat the embassy holds about 12.</p>\n\n<p>Tension holds at nine siege-days, which is low for this road. Nobody drew steel. The goblins stayed for the Yule supper and ate like a garrison coming off a winter watch. At the end of the night the guest count was correct. The spoon count was down by eleven. Pellow has already started the inventory for next year's embassy.</p>\n\n<p>Ottoline Vex covered the evening from the balcony and called it \"a charming exchange between neighbors.\" From the balcony you cannot see a ladle going up a sleeve. I sat at the table. I lost a tin of field rations, the good kind with the hard biscuit, and I want it back. I expect it next Yule, wrapped in a tablecloth, with a bow on it.</p>\n\n<p>The Rimecrawl tribe has invited Ashenfold to send its own Yule embassy to their camp on the tundra. Dunmere accepted before anyone could stop him. He says he will bring gifts. Pellow says he will bring nothing that isn't nailed down, and she is going to nail down the embassy before he leaves.</p>\n\n<p><em>Ironjaw, filed from the front.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "The Gift That Came Back",
+          "text": "A goblin tribe keeps arriving at a frontier embassy with gifts it stole from that same embassy, and the steward wants the thieves' route found before the next visit. Track the goblins to their tundra camp, recover the signet ring before it turns up on a forged treaty, and do it without starting a war on the eve of Yule."
+        },
+        "npc": {
+          "name": "Agnes Pellow",
+          "role": "Embassy Steward",
+          "want": "She wants every item on her inventory back on its shelf and the hole in the pantry wall bricked up before Yule.",
+          "secret": "She has known about the goblin tunnel under the pantry for a month and has been leaving cheese out to keep them away from the silver.",
+          "race": "human",
+          "gender": "female",
+          "kind": "commoner"
+        },
+        "location": {
+          "name": "The Heron Embassy House",
+          "text": "A stone envoy's house on a frozen mountain road, with a heron over the door and a pantry that is always one wheel of cheese short. Its cellar floor is warmer than it should be in midwinter.",
+          "tavern": false
+        },
+        "rumor": "They say the goblins only steal from the embassy because it's the one house on the road that always thanks them for the gifts."
+      },
+      "fiction": true
+    },
+    {
+      "id": "yule-bonus-experience-points-lanternfall-company",
+      "title": "Party's Yule Bonus Paid in Experience Points, Not Gold",
+      "category": "Business",
+      "author": "Sterling Vanmoor",
+      "date": "2026-12-13",
+      "excerpt": "An adventuring party's patron paid its Yule bonus in experience points, 300 each on a card. The heroes are upset. I call it equity in yourself.",
+      "social": "The Lanternfall Company opened its Yule bonus envelopes and found no gold. Their patron paid 300 experience points per hero, written on a card in gold ink. The barkeep would not take it for an ale. Would your character take the experience, or walk out of the Yule supper?",
+      "content": "<p>The Lanternfall Company, a five-hero adventuring party sponsored by the Pell &amp; Daughters Trading House, opened its Yule bonus envelopes on Friday and found no gold. The house paid the bonus in experience points: 300 per hero, written on a card in gold ink. The party calls this a pay cut. I call it the most forward-thinking compensation package of the season, and I have been to a lot of Yule suppers this month.</p>\n\n<p>Mercer Halvard Pell, who runs the trading house, announced the bonus between the soup and the goose. \"Gold gets spent in a night,\" he told the table. \"Experience stays with you forever. Also, we are a little short this quarter.\" Each card came with a note thanking the hero for \"a year of growth.\" That is synergy, people, from a patron who sees his heroes as appreciating assets. Pell calls it a pivot to non-coin compensation, and I wish I had said it first.</p>\n\n<p>The party did not see it that way. Their rogue, Corrin Fallow, tried to spend his card at a tavern on the way home. The barkeep asked whether experience came in copper, then charged him for the candle he read it by. The wizard pointed out that 300 experience points will not get anyone to the next level. Pell's paymaster said the rest would arrive next Yule, vesting over four winters, provided the wizard was still alive and still on contract.</p>\n\n<p>Hrolda Kettlebeck, the party's dwarf cleric, asked the sharpest question. She noted that the party had done the actual experiencing this year, including the wyvern-escort run through the Greyridge pass that paid the trading house 6,000 gp. The house experienced the 6,000 gp. \"Exactly,\" Pell said. \"We gave them the opportunity to experience a wyvern. Do you know what people pay for that?\" I don't, and I would like to, because there is a tour business in there somewhere.</p>\n\n<p>I once met a guildmaster at a harbor gala who paid his own chef in \"exposure to fine dining.\" The chef still talks about it constantly, mostly to a magistrate. The guildmaster told me, \"Sterling, the best wage is a story.\" I wrote that on my hand and did not wash it for a week.</p>\n\n<p>Trouble started when the party's bard began saying the word \"union\" out loud at the supper, twice, once to the goose. Pell handled it like a pro and proposed rightsizing the adventuring party: the bard's share drops to 150 experience points, paid as \"mentorship.\" Brakka Stonesweat will no doubt file a column about this, full of words like \"wages\" and \"rent.\" I will not be reading it, because I am busy growing.</p>\n\n<p>The Lanternfall Company has until the new year to sign next season's contract. The fighter has asked whether the contract can also be paid in experience, since he has a lot of it now, and Pell has asked his clerks to look into why that question makes him nervous.</p>\n\n<p>Key takeaways for the ambitious adventurer:</p>\n\n<p>&bull; A card in gold ink is still not gold. Read the ink.<br>&bull; Ask what your vesting schedule is before you fight the wyvern.<br>&bull; Never let the bard near the goose.</p>\n\n<p><em>— Sterling Vanmoor, Guild Visionary. Let's connect at the Yawning Portal.</em></p>",
+      "featured": false,
+      "facebook": true,
+      "campaign": {
+        "hook": {
+          "title": "Paid in Experience",
+          "text": "A merchant house has paid its sponsored party in experience cards instead of gold, and now it wants the same party for a dangerous escort run. The party's former paymaster quietly asks the heroes to find where the house's real gold went before the contract is signed at the new year."
+        },
+        "npc": {
+          "name": "Odessa Brannick",
+          "role": "Trading House Paymaster",
+          "want": "She wants the heroes to prove the house is hiding its profits so she can quit with her own back pay.",
+          "secret": "She designed the experience cards herself to buy time, and she knows the gold is in a locked counting room under the warehouse.",
+          "race": "halfling",
+          "gender": "female",
+          "kind": "merchant"
+        },
+        "location": {
+          "name": "The Gilt Ledger Counting House",
+          "text": "A three-story merchant hall where every clerk is also paid in experience cards. The cellar door has no handle on the outside.",
+          "tavern": false
+        },
+        "rumor": "My cousin says the merchant house paid its heroes in experience because the gold is all going into a wyvern egg they bought off a smuggler."
+      },
+      "fiction": true
     }
   ]
 }
